@@ -486,6 +486,29 @@ const later = (line: string) =>
     DM,
     { kind: "visit_note", date: "2026-07-10", text: line, tests: [{ test: "a1c", line: "A1c was 6.8 % on 07/10/2026. Needs repeat labs", date: "07/10/2026", result: "6.8 %", repeat: "3 months" }] },
   ]);
+const cervix = (line: string, state = "ruled_out") =>
+  run({ age: 52, sex: "female" }, [
+    {
+      kind: "letter",
+      text: "Total hysterectomy with removal of the cervix on 05/02/2016 for fibroids.",
+      history: [
+        { item: "hysterectomy_cervix_removed", line: "Total hysterectomy with removal of the cervix on 05/02/2016 for fibroids." },
+        { item: "cervical_high_grade", line, state },
+      ],
+    },
+  ]);
+is("a whole sentence that denies the lesion", cervix("She has no history of cervical dysplasia."), "cervical", "not_applicable");
+is("a denial that is taken back", cervix("She has no history of cervical dysplasia until the 2014 biopsy."), "cervical", "look");
+is("a denial and a lesion on one line", cervix("She has no history of cervical dysplasia, CIN 3 treated in 2014."), "cervical", "look");
+is("a denial of something else first", cervix("She has no history of cervical polyps, cervical dysplasia treated in 2014."), "cervical", "look");
+const breast = (line: string, state = "ruled_out") =>
+  run({ age: 56, sex: "female" }, [
+    { kind: "visit_note", history: [{ item: "breast_cancer", line, state }] },
+    { kind: "report", date: "2026-03-04", tests: [{ test: "mammogram", line: "Screening mammogram 03/04/2026: BI-RADS 1, negative.", date: "03/04/2026", result: "BI-RADS 1, negative" }] },
+  ]);
+is("a whole sentence that denies a cancer", breast("She has no history of breast cancer."), "breast", "up_to_date");
+is("no breast biopsy is not no breast cancer", breast("She has no history of breast biopsy, breast cancer found in 2009."), "breast", "look");
+is("a lesion that was there", cervix("She has a history of cervical dysplasia.", "has"), "cervical", "look");
 is("3 months read off the next-visit line is not a repeat", later("Return in 3 months."), "a1c", "up_to_date");
 is("3 months on a line that names the test is", later("Repeat A1c in 3 months."), "a1c", "due", "shorter_repeat");
 is(
@@ -681,6 +704,39 @@ const asked = patientFacts(aden.gap("colorectal"), aden.flags, aden.mentions, RE
 ok("asked for a colonoscopy, offers a colonoscopy", /colonoscopy/.test(asked.offer) && !/stool/.test(asked.offer), asked);
 eq("a stool test in that message fails", lines(null, "You are due for a colonoscopy or a stool test.", aden, aden.gap("colorectal")).length > 0, true);
 eq("and the app's own line passes", lines(null, fallbackPatientLine(aden.gap("colorectal"), aden.flags, aden.mentions, REVIEW).text, aden, aden.gap("colorectal")), []);
+// The request holds whatever came after it: a stool test that ran out, a refusal, a stool test that still counts.
+const recall: P = { kind: "letter", date: "2022-04-20", tests: [colo("Colonoscopy April 14, 2022. Repeat the colonoscopy in 3 years", { date: "April 14, 2022", repeat: "in 3 years" })] };
+const stool = (date: string): P => ({
+  kind: "lab_result",
+  date: `${date.slice(6)}-${date.slice(0, 2)}-${date.slice(3, 5)}`,
+  tests: [{ test: "fit", line: `FIT ${date}: negative`, date, result: "negative" }],
+});
+const onlyColo = (name: string, r: ReturnType<typeof run>, status: string) => {
+  const g = r.gap("colorectal");
+  const said = JSON.stringify([patientFacts(g, r.flags, r.mentions, REVIEW), fallbackPatientLine(g, r.flags, r.mentions, REVIEW)]);
+  ok(`${name}: only a colonoscopy`, g.status === status && g.again === "colonoscopy" && !/stool|FIT/.test(said), `${g.status} ${g.again} ${g.why} ${said}`);
+};
+for (const day of ["11/20/2024", "05/01/2025", "11/20/2025"]) onlyColo(`a stool test on ${day} that ran out`, run(W, [recall, stool(day)]), "due");
+onlyColo("a stool test that still counts", run(W, [recall, stool("06/01/2026")]), "look");
+onlyColo("a refusal after the request", run(W, [recall, { date: "2026-10-01", tests: [colo("Declined colonoscopy today", { status: "declined", date: "this visit" })] }]), "declined");
+onlyColo(
+  "an order for a stool test after the request",
+  run(W, [recall, { date: "2026-10-01", tests: [{ test: "fit", line: "FIT kit ordered today", status: "ordered", date: "this visit" }] }]),
+  "due",
+);
+const redo = (repeat: string | null): P => ({
+  kind: "report",
+  date: "2025-11-12",
+  tests: [colo("Poor prep. The exam was not completed.", { date: "11/12/2025", incomplete: true, repeat })],
+  text: "Recommendation: Repeat colonoscopy with a two-day prep.",
+});
+onlyColo("an unfinished one that asks for another", run(W, [redo("Repeat colonoscopy with a two-day prep.")]), "due");
+onlyColo("the same, with the request missed by the read", run(W, [redo(null)]), "due");
+eq(
+  "a colonoscopy done after the request ends it",
+  run(W, [recall, { kind: "report", date: "2025-06-02", tests: [colo("Colonoscopy 06/02/2025: normal", { date: "06/02/2025", result: "normal" })] }]).gap("colorectal").again,
+  undefined,
+);
 eq("an old colonoscopy with no early repeat keeps the choice", patientFacts(gapRun.gap("colorectal"), gapRun.flags, gapRun.mentions, REVIEW).offer, "a colonoscopy or a stool test");
 
 // ---------- Decisions and exports ----------

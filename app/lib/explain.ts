@@ -48,14 +48,14 @@ export type PatientFacts = { name: string; offer: string; last: string | null; o
 export function patientFacts(g: Gap, flags: Flag[], mentions: Mention[], reviewDate: string): PatientFacts {
   const rule = ruleFor(g.rule);
   const byId = new Map(mentions.map((m) => [m.id, m]));
-  const keys = new Set(g.missing.length ? g.missing : rule.counts.map((c) => c.test));
+  const keys = new Set(g.missing.length ? g.missing : g.again ? [g.again] : rule.counts.map((c) => c.test));
   const last = g.mentions
     .map((id) => byId.get(id)!)
     .filter((m) => m?.kind === "test" && m.status === "done" && !m.incomplete && !m.forOther && m.when && keys.has(m.key))
     .sort((a, b) => a.when!.to.localeCompare(b.when!.to))
     .pop();
   const orderFlag = flags.find((f) => f.gap === g.id && f.kind === "ordered");
-  const order = orderFlag?.mentions.map((id) => byId.get(id)!).find((m) => m?.status === "ordered");
+  const order = orderFlag?.mentions.map((id) => byId.get(id)!).find((m) => m?.status === "ordered" && (!g.again || m.key === g.again));
   const booked = order?.when && order.when.from > reviewDate ? whenText(order.when) : null;
   const offer = g.missing.length ? g.missing.map(testPlain).join(" and a ") : g.again ? testPlain(g.again) : rule.offer;
   return {

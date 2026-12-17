@@ -445,6 +445,14 @@ function openResult(rule: Rule, f: Facts): Answer | null {
 
 /** The answer for one set of tests (a whole rule, or one test of a rule that needs them all). */
 function answer(rule: Rule, counts: Rule["counts"], f: Facts): Answer {
+  const asked: { test?: string } = {};
+  const a = decide(rule, counts, f, asked);
+  // "Repeat the colonoscopy in 3 years" asks for a colonoscopy. A stool test, fine for most people, is not that,
+  // whatever the answer is now: due, declined or a person's call.
+  const choices = counts.filter((c) => !c.unnamed);
+  return asked.test && a.status !== "up_to_date" && !a.followUp && choices.length > 1 && choices.some((c) => c.test === asked.test) ? { ...a, again: asked.test } : a;
+}
+function decide(rule: Rule, counts: Rule["counts"], f: Facts, asked: { test?: string }): Answer {
   const keys = new Set(counts.map((c) => c.test));
   const mine = f.mentions.filter((m) => m.kind === "test" && !m.forOther);
   const flags: Draft[] = [];
@@ -514,6 +522,10 @@ function answer(rule: Rule, counts: Rule["counts"], f: Facts): Answer {
   if (recall) covers = covers.filter((c) => c === recall || day(c.m) > day(recall.m) || !c.m.when);
 
   // The page asked for this very test again and it is late: another kind of test in between does not settle it.
+  const late = recall && recall.covers !== "yes" && !covers.some((c) => c.m.key === recall.m.key && c.m.when && !loose(c.m) && day(c.m) > day(recall.m)) ? recall : undefined;
+  // So did the report of one that could not be finished: "Repeat colonoscopy with a two-day prep".
+  const unfinished = partial.filter((m) => (m.repeat || m.repeatOn || m.repeatUnclear) && !whole.some((x) => x.key === m.key && day(x) > day(m))).pop();
+  asked.test = late?.m.key ?? unfinished?.key;
   if (recall && recall.covers !== "yes") {
     const other = covers.find((c) => c.covers === "yes" && c.m.key !== recall.m.key);
     if (other && !covers.some((c) => c.covers === "yes" && c.m.key === recall.m.key))
@@ -602,12 +614,15 @@ function answer(rule: Rule, counts: Rule["counts"], f: Facts): Answer {
   }
 
   // 3. Nothing counts: due, unless the patient said no.
-  const last = covers
+  const ranOut = covers
     .filter((c) => c.covers === "no" && c.m.when)
     .sort((a, b) => (a.until ?? "").localeCompare(b.until ?? ""))
     .pop();
+  // A stool test that came after the late repeat and has run out too does not take its place.
+  const last = late?.covers === "no" ? late : ranOut;
+  const between = last && ranOut && ranOut !== last ? ranOut : undefined;
   if (last?.why) flags.push(last.why);
-  const lastDay = last ? day(last.m) : "";
+  const lastDay = [last, ranOut].map((c) => (c ? day(c.m) : "")).sort()[1];
   const plans = [...inRule.filter((m) => m.status === "ordered" || m.status === "missed"), ...future].filter((m) => day(m) >= lastDay).sort(byDate);
   // "Ordered last fall", written in a later note, is the same order: the page with the order's own date speaks for it.
   const latest = plans[plans.length - 1];
@@ -619,7 +634,7 @@ function answer(rule: Rule, counts: Rule["counts"], f: Facts): Answer {
     .pop();
   const planDay = latest ? day(latest) : "";
   const lastText = last
-    ? `The last one that counts was ${an(low(last.m.key))}, ${whenText(last.m.when)} (${f.where(last.m)})${last.until ? `; it ran out ${longDay(last.until)}` : ""}.${last.why?.kind === "shorter_repeat" ? (last.m.repeatOn ? ` The page asked for the next one in ${whenText(last.m.repeatOn)}.` : ` The page asked for a repeat in ${lengthText(last.m.repeat!)}.`) : ""}`
+    ? `The last one that counts was ${an(low(last.m.key))}, ${whenText(last.m.when)} (${f.where(last.m)})${last.until ? `; it ran out ${longDay(last.until)}` : ""}.${last.why?.kind === "shorter_repeat" ? (last.m.repeatOn ? ` The page asked for the next one in ${whenText(last.m.repeatOn)}.` : ` The page asked for a repeat in ${lengthText(last.m.repeat!)}.`) : ""}${between ? ` ${an(low(between.m.key)).replace(/^a/, "A")} came after it, ${whenText(between.m.when)}, and is a different test.` : ""}`
     : badTry
       ? `The only one in the chart could not be completed.`
       : `The chart shows no ${counts.length === 1 ? low(counts[0].test) : rule.offer.replace(/^an? /, "").replace(/ or an? /, " or ")}.`;
@@ -661,11 +676,8 @@ function answer(rule: Rule, counts: Rule["counts"], f: Facts): Answer {
       .pop();
     if (other) flags.push({ kind: "not_enough", severity: "medium", text: `${why}: "${other.written}" (${f.where(other)}).`, ms: [other] });
   }
-  const ms = [...new Set([...(last ? [last.m] : []), ...flags.flatMap((x) => x.ms)])];
-  // "Repeat the colonoscopy in 3 years" asks for a colonoscopy. A stool test, fine for most people, is not that.
-  const choices = counts.filter((c) => !c.unnamed);
-  const again = last?.why?.kind === "shorter_repeat" && choices.length > 1 && choices.some((c) => c.test === last.m.key) ? last.m.key : undefined;
-  return { status: "due", why: lastText, next: last?.until ?? null, ms, flags, ...(again ? { again } : {}) };
+  const ms = [...new Set([...(last ? [last.m] : []), ...(between ? [between.m] : []), ...flags.flatMap((x) => x.ms)])];
+  return { status: "due", why: lastText, next: last?.until ?? null, ms, flags };
 }
 const incomplete = (m: Mention, f: Facts): Draft => ({
   kind: "incomplete",
@@ -813,7 +825,7 @@ export function buildGaps(built: Built, chart: Pick<Chart, "patient" | "reviewDa
       ...(last ? { lastDone: last } : {}),
       flags: ids,
       ...(a.followUp ? { followUp: a.followUp } : {}),
-      ...(a.again && a.status === "due" ? { again: a.again } : {}),
+      ...(a.again && (a.status === "due" || a.status === "look" || a.status === "declined") ? { again: a.again } : {}),
     });
   }
   const page = (kind: FlagKind, severity: Flag["severity"], n: number, text: string) => flags.push({ id: `F${flags.length + 1}`, kind, severity, text, gap: null, mentions: [], pages: [n] });

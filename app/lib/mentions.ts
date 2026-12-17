@@ -161,6 +161,15 @@ const HCV_DISEASE = /\b(?:chronic|diagnos\w*|treated|treatment|cured?|svr|viremi
 const isHcvTest = (words: string) => HCV_TEST.test(words) && !HCV_DISEASE.test(words);
 /** The condition has to be named. "A1c 6.6, in the diabetes range" does not say the patient has diabetes. */
 const NAMED: Record<string, RegExp> = { diabetes: /diabet|\bdm\s?(?:[12]|i{1,2})?\b|\bt[12]\s?dm?\b|\bdmt[12]\b|\bn?iddm\b/i, hepatitis_c: new RegExp(`\\b${HCV}\\b`, "i"), osteoporosis: /osteopor/i };
+/** The words for a condition, used only to find the "no" in front of it when the entry is a whole sentence. */
+const SAID_AS: Record<string, RegExp> = {
+  ...NAMED,
+  breast_cancer: /\bbreast cancer\b/i,
+  colorectal_cancer: /\b(?:colon|colorectal|rectal|bowel) cancer\b/i,
+  lung_cancer: /\blung cancer\b/i,
+  cervical_cancer: /\bcervical cancer\b/i,
+  cervical_high_grade: /\b(?:(?:high[- ]grade )?cervical (?:dysplasia|lesions?|precancer)|high[- ]grade (?:lesions?|dysplasia|squamous)|cin\s?(?:[123]|i{1,3})|hsil|carcinoma in situ)\b/i,
+};
 /**
  * A surgery only closes a gap when the words say what was removed, next to the surgery itself: "hysterectomy 2009,
  * total knee replacement 2018" says nothing about the cervix. Otherwise it gets the label that keeps the gap open.
@@ -667,7 +676,15 @@ export function buildMentions(chart: Pick<Chart, "patient" | "pages" | "reviewDa
           : !s(x.repeat, 120) && x.status === "done" && ON_A_SCHEDULE.has(key)
             ? (ownWords(key, `${sentence} ${nextLines(page, at.quote ?? written, key)}`).match(IN_YEARS)?.[0] ?? laterYear(ownWords(key, sentence), when))
             : null;
-      const repeatText = s(x.repeat, 120) ?? missed;
+      // "The exam was not completed. Repeat colonoscopy with a two-day prep": the request stands a line below the finding.
+      const redo =
+        x.incomplete === true && (kindOfDoc === "letter" || kindOfDoc === "report") && !s(x.repeat, 120)
+          ? (page
+              .split(/\n|(?<=\.)\s/)
+              .find((l) => /\b(?:repeat|reschedule)\b/i.test(l) && !/\b(?:no|not|without)\b/i.test(l) && namesTest(key, l))
+              ?.trim() ?? null)
+          : null;
+      const repeatText = s(x.repeat, 120) ?? missed ?? redo;
       // "Return in 3 months" in a visit note is the next visit. "Follow up in 3 years" in a GI letter is the repeat.
       const inLetter = kindOfDoc === "report" || kindOfDoc === "letter";
       const years = /\b(?:years?|yrs?|y)\b/i.test(repeatText ?? "");
@@ -765,7 +782,18 @@ export function buildMentions(chart: Pick<Chart, "patient" | "pages" | "reviewDa
       // "No history of stroke or diabetes" rules it out. "No complications from diabetes" and "not well-controlled
       // diabetes" do not: only small words and other conditions may stand between the "no" and the condition.
       const part = sentence.split(/;\s|\.\s/).find((p) => findQuote(p, at.quote ?? written) || p.includes(written)) ?? sentence;
-      const denied = deniedIn(part, written) || deniedIn(written, written);
+      // "She has no history of cervical dysplasia": the entry is the whole sentence, so look for the "no" in front of the
+      // condition. Only when the read says it is ruled out, and the line names the condition once with nothing taken back.
+      const names = SAID_AS[key] ? [...part.matchAll(new RegExp(SAID_AS[key].source, "gi"))].map((m) => m[0]) : [];
+      const wholeLine =
+        x.state === "ruled_out" &&
+        names.length === 1 &&
+        !/\b(?:but|except|until|however|although|since|then|now|other than|besides|prior to)\b/i.test(part) &&
+        new RegExp(
+          `\\b(?:no|denies|denied|negative for|without|never had)\\s+(?:(?:a|any|known|personal|prior|past|previous|history|hx|h\\/o|evidence|diagnosis|of)\\s+)*${names[0].replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`,
+          "i",
+        ).test(part);
+      const denied = deniedIn(part, written) || deniedIn(written, written) || wholeLine;
       const named0 = NAMED[key] ? part.search(NAMED[key]) : part.indexOf(written);
       const acrossComma = !denied && named0 > 0 && /\b(?:no|denies|denied|negative for|without|never had|ruled out|not)\b/i.test(part.slice(0, named0));
       const between = part.slice(0, Math.max(named0, 0)).replace(/^.*\b(?:no|denies|denied|negative for|without|never)\b/i, "");

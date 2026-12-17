@@ -60,7 +60,7 @@
     {
      "page": 1,
      "test": "mammogram",
-     "written": "Breast cancer screening: offered a mammogram today. Patient declined",
+     "written": "offered a mammogram today. Patient declined",
      "status": "declined",
      "date": "this visit",
      "result": null,
@@ -86,15 +86,15 @@
     {
      "page": 2,
      "test": "colonoscopy",
-     "written": "Poor prep with solid stool in the left colon. The scope was advanced to the splenic flexure only. The exam was not completed.",
+     "written": "Poor prep with solid stool in the left colon. The scope was advanced to the splenic flexure only.",
      "status": "done",
      "date": "11/12/2025",
-     "result": "Poor prep with solid stool in the left colon. The scope was advanced to the splenic flexure only.",
+     "result": "Poor prep, scope advanced to splenic flexure only. The exam was not completed.",
      "repeat": "Repeat colonoscopy with a two-day prep",
      "incomplete": true,
      "reporter": "record",
      "for_other": null,
-     "quote": "The scope was advanced to the splenic flexure only. The exam was not completed"
+     "quote": "Poor prep with solid stool in the left colon. The scope was advanced to the splenic flexure only."
     },
     {
      "page": 3,
@@ -125,7 +125,7 @@
     {
      "page": 4,
      "test": "dxa",
-     "written": "DXA bone density, hip and spine. Reason: screening.",
+     "written": "DXA bone density, hip and spine.",
      "status": "ordered",
      "date": "10/14/2025",
      "result": null,
@@ -133,7 +133,7 @@
      "incomplete": false,
      "reporter": "record",
      "for_other": null,
-     "quote": "Ordered: DXA bone density, hip and spine. Reason: screening"
+     "quote": "Ordered: DXA bone density, hip and spine. Reason: screening."
     }
    ],
    "history": [
@@ -154,7 +154,7 @@
      "packs_per_day": null,
      "years": null,
      "quit": "1998",
-     "quote": "Former smoker, 10 pack-years, quit in 1998"
+     "quote": "Former smoker, 10 pack-years, quit in 1998."
     }
    ],
    "bmi": [
@@ -167,29 +167,29 @@
   }
  },
  "lines": {
-  "bbbeed8e1d81e8af": {
+  "fa628bfa5d1c3d4a": {
    "notes": [
     {
      "gap": "G1",
-     "text": "The hepatitis C antibody entry reads as the patient's own account (\"hepatitis C blood test years ago and it was fine\") in the visit note, with no lab report in the chart. Someone must settle whether documented screening exists."
+     "text": "The hepatitis C antibody test reads like the patient's own account in the visit note, and there is no report in the chart. A person must settle whether documented screening exists."
     },
     {
      "gap": "G2",
-     "text": "The last colonoscopy that counts was May 2014 and expired May 31, 2024. The November 12, 2025 colonoscopy does not count due to poor prep\u2014the scope reached the splenic flexure only."
+     "text": "The last colonoscopy that counts was May 2014 and ran out May 31, 2024. The November 12, 2025 colonoscopy does not count due to poor prep and incomplete exam."
     },
     {
      "gap": "G3",
-     "text": "No bone density scan is in the chart. A bone density scan was ordered October 14, 2025, but no result has been posted."
+     "text": "The chart shows no bone density scan. A bone density scan was ordered October 14, 2025, and the chart has no result."
     }
    ],
    "messages": [
     {
      "gap": "G2",
-     "text": "You are due for colon cancer screening, which can be a colonoscopy or a stool test. Your last colonoscopy was in May 2014."
+     "text": "You are due for a colonoscopy (a camera check of the colon); your last one was in May 2014."
     },
     {
      "gap": "G3",
-     "text": "It is time for a bone density scan. We ordered one on October 14, 2025, and we have no report yet."
+     "text": "It is time for a bone density scan; we ordered one on October 14, 2025 and have no report yet."
     }
    ]
   }

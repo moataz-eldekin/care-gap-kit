@@ -598,8 +598,10 @@ function PagePane({ chart, page, setPage, mention, onClear }: { chart: Chart; pa
         <p className="text-[14px] text-graphite">Click a page number to see the words it came from.</p>
       )}
       {showImage && p.image ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={`/api/charts/${chart.id}/pages/${p.n}`} alt={`Scan of page ${p.n}`} className="min-h-0 w-full overflow-y-auto rounded-[4px] border border-fog object-contain" />
+        <a href={`/api/charts/${chart.id}/pages/${p.n}`} target="_blank" rel="noreferrer" title="Open the scan full size" className="block min-h-0 overflow-y-auto rounded-[4px] border border-fog">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={`/api/charts/${chart.id}/pages/${p.n}`} alt={`Scan of page ${p.n}`} className="block w-full" />
+        </a>
       ) : (
         <pre className={`min-h-0 overflow-y-auto font-sans text-[15px] leading-relaxed whitespace-pre-wrap ${p.status === "other_patient" ? "opacity-50" : ""}`}>{body}</pre>
       )}

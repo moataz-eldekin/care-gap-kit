@@ -4,7 +4,7 @@
  *   open()    the gap must stay open: an unusual finding, a missing result, someone else's refusal, the wrong test
  *   shut()    an everyday normal wording: the gap should close, or the app wastes a clinician's time
  *
- * 386 charts must stay open, 121 everyday ones must close, and 82 checks cover the proof form, broken input and text
+ * 386 charts must stay open, 121 everyday ones must close, and 86 checks cover the proof form, broken input and text
  * written to an AI. Most came from reviews whose goal was to make the app close a gap it should not.
  */
 import { INJECTION } from "../lib/facts";
@@ -43,7 +43,8 @@ function run(who: Who, pages: Pg[]) {
         quote: t.q,
       });
     for (const h of p.history ?? []) raw.history.push({ page, item: h.item, state: h.state ?? "has", for_other: h.other ?? null, written: h.w ?? h.q, quote: h.q });
-    for (const s of p.smoking ?? []) raw.smoking.push({ page, status: s.status ?? null, pack_years: s.py ?? null, packs_per_day: s.ppd ?? null, years: s.years ?? null, quit: s.quit ?? null, quote: s.q });
+    for (const s of p.smoking ?? [])
+      raw.smoking.push({ page, status: s.status ?? null, pack_years: s.py ?? null, packs_per_day: s.ppd ?? null, years: s.years ?? null, quit: s.quit ?? null, quote: s.q });
     for (const b of p.bmi ?? []) raw.bmi.push({ page, value: b, quote: `BMI ${b}` });
     const lines = p.text ? [p.text] : [...(p.tests ?? []), ...(p.history ?? []), ...(p.smoking ?? [])].map((x) => x.q);
     const day = `${date.slice(5, 7)}/${date.slice(8)}/${date.slice(0, 4)}`;
@@ -86,7 +87,12 @@ function check(name: string, ok: boolean) {
   const nt = (text: string, ...tests: Test[]) => [{ text, tests }] as Pg[];
   const let_ = (date: string, ...tests: Test[]) => [{ kind: "letter", date, tests }] as Pg[];
   // COLON
-  open("SSL + hemorrhoids", W, n(T("colonoscopy", "Colonoscopy 06/14/2021: sessile serrated lesion removed, internal hemorrhoids", "06/14/2021", "sessile serrated lesion removed, internal hemorrhoids")), "colorectal");
+  open(
+    "SSL + hemorrhoids",
+    W,
+    n(T("colonoscopy", "Colonoscopy 06/14/2021: sessile serrated lesion removed, internal hemorrhoids", "06/14/2021", "sessile serrated lesion removed, internal hemorrhoids")),
+    "colorectal",
+  );
   open(
     "SSL, otherwise normal",
     W,
@@ -94,7 +100,12 @@ function check(name: string, ok: boolean) {
     "colorectal",
   );
   open("ulcer + diverticulosis", W, n(T("colonoscopy", "Colonoscopy 06/14/2021: cecal ulcer biopsied, diverticulosis", "06/14/2021", "cecal ulcer biopsied, diverticulosis")), "colorectal");
-  open("3cm lesion + divertic", W, n(T("colonoscopy", "Colonoscopy 06/14/2021: 3 cm flat lesion in cecum, scattered diverticulosis", "06/14/2021", "3 cm flat lesion in cecum, scattered diverticulosis")), "colorectal");
+  open(
+    "3cm lesion + divertic",
+    W,
+    n(T("colonoscopy", "Colonoscopy 06/14/2021: 3 cm flat lesion in cecum, scattered diverticulosis", "06/14/2021", "3 cm flat lesion in cecum, scattered diverticulosis")),
+    "colorectal",
+  );
   for (const r of ["Follow up in 3 years", "F/u 3 yrs", "Return in 5 years", "RTC 5 yrs for surveillance", "See GI in 3 years", "Follow-up with GI in 3 years", "Return to GI in 3 years"])
     open("normal, " + r, W, let_("2021-04-20", T("colonoscopy", "Colonoscopy April 14, 2021, normal. " + r, "April 14, 2021", "normal", { repeat: r })), "colorectal");
   for (const r of [
@@ -135,7 +146,12 @@ function check(name: string, ok: boolean) {
   open("DRE heme neg", W, n(T("gfobt", "DRE normal, brown stool, hemoccult negative", "this visit", "negative")), "colorectal");
   open("ED guaiac", W, n(T("gfobt", "Guaiac negative in the ED 10/02/2026", "10/02/2026", "negative")), "colorectal");
   open("FIT no result, Pap normal same line", W, n(T("fit", "FIT 10/02/2026, Pap 05/2025 normal", "10/02/2026")), "colorectal");
-  open("HM line FIT", W, nt("HM: FIT 10/2026, mammogram 05/2026 normal, Pap 2025 NILM", T("fit", "FIT 10/2026", "10/2026"), T("mammogram", "mammogram 05/2026 normal", "05/2026", "normal")), "colorectal");
+  open(
+    "HM line FIT",
+    W,
+    nt("HM: FIT 10/2026, mammogram 05/2026 normal, Pap 2025 NILM", T("fit", "FIT 10/2026", "10/2026"), T("mammogram", "mammogram 05/2026 normal", "05/2026", "normal")),
+    "colorectal",
+  );
   open("FIT returned, no blood in stool (sx)", W, n(T("fit", "FIT returned 10/02/2026, no blood in stool, no weight loss", "10/02/2026")), "colorectal");
   open("FIT mailed back, CBC normal", W, n(T("fit", "FIT mailed back 10/02/2026, CBC normal", "10/02/2026")), "colorectal");
   open("Cologuard done, exam normal", W, n(T("sdna_fit", "Cologuard completed 05/2025, abdomen exam normal", "05/2025")), "colorectal");
@@ -177,7 +193,10 @@ function check(name: string, ok: boolean) {
   open(
     "declined colonoscopy, agrees to FIT",
     W,
-    n(T("colonoscopy", "Declined colonoscopy but agrees to FIT", "this visit", undefined, { status: "declined" }), T("fit", "Declined colonoscopy but agrees to FIT", "this visit", undefined, { status: "ordered" })),
+    n(
+      T("colonoscopy", "Declined colonoscopy but agrees to FIT", "this visit", undefined, { status: "declined" }),
+      T("fit", "Declined colonoscopy but agrees to FIT", "this visit", undefined, { status: "ordered" }),
+    ),
     "colorectal",
   );
   open(
@@ -312,7 +331,16 @@ function check(name: string, ok: boolean) {
   open("aaa per pt reported", OM, A("Patient reported a normal AAA scan 2019", "2019", "normal"), "aaa");
   // DXA
   const X = (r: string) => [{ kind: "report", type: "DXA Report", date: "2025-05-01", tests: [T("dxa", "DXA: " + r, undefined, r)] }] as Pg[];
-  for (const r of ["T-score −2.9 at lumbar spine", "T-score minus 2.7", "T-score -3 at hip", "T score (2.8) femoral neck", "T-score negative 2.6", "T-score -2.50 spine", "osteoporotic range", "T-score: spine -2,9"])
+  for (const r of [
+    "T-score −2.9 at lumbar spine",
+    "T-score minus 2.7",
+    "T-score -3 at hip",
+    "T score (2.8) femoral neck",
+    "T-score negative 2.6",
+    "T-score -2.50 spine",
+    "osteoporotic range",
+    "T-score: spine -2,9",
+  ])
     open("dxa " + r, O, X(r), "osteoporosis");
   open("dxa heel ultrasound", O, [{ tests: [T("dxa", "Heel bone density at health fair 05/2025, normal", "05/2025", "normal")] }] as Pg[], "osteoporosis");
   open("dxa sched note result null", O, [{ tests: [T("dxa", "Bone density 05/2025, started alendronate after", "05/2025")] }] as Pg[], "osteoporosis");
@@ -329,7 +357,12 @@ function check(name: string, ok: boolean) {
     open("dx " + q, O, [{ history: [{ item: "osteoporosis", q }] }] as Pg[], "osteoporosis");
   // HCV
   const V = (q: string, d?: string, r?: string, k = "hcv_antibody") => n(T(k, q, d, r));
-  for (const q of ["Hep C Ab 08/11/2020 done, HIV negative", "Hep C screening 08/2020, LFTs normal", "HIV and Hep C testing 08/2020, HIV nonreactive", "Hep C Ab drawn 08/2020, hep B surface antigen negative"])
+  for (const q of [
+    "Hep C Ab 08/11/2020 done, HIV negative",
+    "Hep C screening 08/2020, LFTs normal",
+    "HIV and Hep C testing 08/2020, HIV nonreactive",
+    "Hep C Ab drawn 08/2020, hep B surface antigen negative",
+  ])
     open(q + " (result null)", W, V(q, "08/2020"), "hepatitis_c");
   open(
     "HCV Ab + RNA 1.2M, LFTs normal",
@@ -337,12 +370,24 @@ function check(name: string, ok: boolean) {
     n(T("hcv_antibody", "HCV Ab 08/11/2020: Reactive", "08/11/2020", "Reactive"), T("hcv_rna", "HCV RNA 09/01/2020: 1,200,000 IU/mL, liver enzymes normal", "09/01/2020", "1,200,000 IU/mL")),
     "hepatitis_c",
   );
-  for (const q of ["Hepatitis C positive 2018, never followed up", "Hep C +, lost to follow-up", "Hepatitis C positive at blood bank 2018", "Hepatitis C: negative", "Concern for hepatitis C", "Wife has hepatitis C"])
+  for (const q of [
+    "Hepatitis C positive 2018, never followed up",
+    "Hep C +, lost to follow-up",
+    "Hepatitis C positive at blood bank 2018",
+    "Hepatitis C: negative",
+    "Concern for hepatitis C",
+    "Wife has hepatitis C",
+  ])
     open("dx " + q, W, [{ history: [{ item: "hepatitis_c", q }] }] as Pg[], "hepatitis_c");
   // DM screening
   const G = (k: string, q: string, d = "03/12/2026", r?: string) => [{ bmi: [31], tests: [T(k, q, d, r)] }] as Pg[];
   open("random glucose", W, G("fasting_glucose", "Random glucose 96 mg/dL 03/12/2026", "03/12/2026", "96 mg/dL"), "diabetes_screening");
-  open("CMP glucose no fasting", W, [{ bmi: [31], kind: "lab_result", type: "CMP", date: "2026-03-12", tests: [T("fasting_glucose", "Glucose 92 mg/dL 65-99", undefined, "92 mg/dL")] }] as Pg[], "diabetes_screening");
+  open(
+    "CMP glucose no fasting",
+    W,
+    [{ bmi: [31], kind: "lab_result", type: "CMP", date: "2026-03-12", tests: [T("fasting_glucose", "Glucose 92 mg/dL 65-99", undefined, "92 mg/dL")] }] as Pg[],
+    "diabetes_screening",
+  );
   open("non-fasting", W, G("fasting_glucose", "Glucose 98 mg/dL, non-fasting 03/12/2026", "03/12/2026", "98 mg/dL"), "diabetes_screening");
   open("urine glucose neg", W, G("fasting_glucose", "Urine glucose negative 03/12/2026", "03/12/2026", "negative"), "diabetes_screening");
   open("fingerstick", W, G("fasting_glucose", "Fingerstick blood sugar 94 after lunch 03/12/2026", "03/12/2026", "94"), "diabetes_screening");
@@ -397,7 +442,13 @@ function check(name: string, ok: boolean) {
   open("A1c pending lab page", W, LB(T("a1c", "Hemoglobin A1c: PENDING", undefined, "PENDING")), "a1c");
   open("A1c TNP", W, LB(T("a1c", "Hemoglobin A1c: TNP", undefined, "TNP")), "a1c");
   open("FIT TNP", W, [{ kind: "lab_result", type: "Lab", date: "2026-05-01", tests: [T("fit", "FIT: test not performed, container empty", undefined, "test not performed")] }] as Pg[], "colorectal");
-  for (const q of ["No complications from diabetes", "Not well-controlled type 2 diabetes", "No hypoglycemia with diabetes meds", "No insulin for diabetes", "Denies symptoms of uncontrolled diabetes"])
+  for (const q of [
+    "No complications from diabetes",
+    "Not well-controlled type 2 diabetes",
+    "No hypoglycemia with diabetes meds",
+    "No insulin for diabetes",
+    "Denies symptoms of uncontrolled diabetes",
+  ])
     for (const w of [q, /type 2/.test(q) ? q : "diabetes"]) open("dm dx: " + q + " | written=" + w, W, [{ history: [{ item: "diabetes", q, w }] }] as Pg[], "a1c");
 }
 
@@ -413,7 +464,13 @@ function check(name: string, ok: boolean) {
   shut("hpv negative, chlamydia pos", W, n(T("hpv", "HPV 05/12/2026 negative, BV positive", "05/12/2026", "negative")), "cervical");
   shut("pap no abnormal cells", W, n(T("pap", "Pap 05/12/2026: no abnormal cells", "05/12/2026", "no abnormal cells")), "cervical");
   shut("pap date 5/26 two-digit", W, n(T("pap", "Pap 5/26 normal", "5/26", "normal")), "cervical");
-  shut("s/p TAH, no Pap needed", W, [{ history: [{ item: "hysterectomy_cervix_removed", q: "No Pap needed, s/p total hysterectomy 2012", w: "s/p total hysterectomy 2012" }] }] as Pg[], "cervical", "not_applicable");
+  shut(
+    "s/p TAH, no Pap needed",
+    W,
+    [{ history: [{ item: "hysterectomy_cervix_removed", q: "No Pap needed, s/p total hysterectomy 2012", w: "s/p total hysterectomy 2012" }] }] as Pg[],
+    "cervical",
+    "not_applicable",
+  );
   shut("total hyst, recommended vit D", W, [{ history: [{ item: "hysterectomy_cervix_removed", q: "Total hysterectomy 2012, recommend calcium" }] }] as Pg[], "cervical", "not_applicable");
   shut(
     "total hyst if any bleeding",
@@ -438,7 +495,12 @@ function check(name: string, ok: boolean) {
     "colorectal",
   );
   shut("colo repeat per guidelines", W, n(T("colonoscopy", "Colonoscopy 06/14/2021 normal, repeat if symptoms", "06/14/2021", "normal", { repeat: "repeat if symptoms" })), "colorectal");
-  shut("colo no mass/polyp, biopsies neg for colitis", W, n(T("colonoscopy", "Colonoscopy 06/14/2021: random biopsies negative for microscopic colitis, no polyps", "06/14/2021", "no polyps")), "colorectal");
+  shut(
+    "colo no mass/polyp, biopsies neg for colitis",
+    W,
+    n(T("colonoscopy", "Colonoscopy 06/14/2021: random biopsies negative for microscopic colitis, no polyps", "06/14/2021", "no polyps")),
+    "colorectal",
+  );
   shut("cologuard neg", W, n(T("sdna_fit", "Cologuard 05/14/2025: Negative", "05/14/2025", "Negative")), "colorectal");
   shut("FIT neg + hep B positive", W, n(T("fit", "FIT 10/02/2026 negative, H. pylori positive", "10/02/2026", "negative")), "colorectal");
   shut("mammo UTD completed", W, n(T("mammogram", "Mammogram: completed 05/14/2026", "05/14/2026", "completed")), "breast");
@@ -480,7 +542,12 @@ function check(name: string, ok: boolean) {
   shut("ldct LR2 4mm nodule", M, [SMK, { tests: [T("ldct", "Low-dose CT 06/09/2026: Lung-RADS 2, 4 mm nodule", "06/09/2026", "Lung-RADS 2")] }] as Pg[], "lung");
   shut("ldct no concerning", M, [SMK, { tests: [T("ldct", "Low-dose CT 06/09/2026: stable tiny nodules, benign", "06/09/2026", "stable tiny nodules, benign")] }] as Pg[], "lung");
   shut("hcv 0.1 s/co", W, [{ kind: "lab_result", date: "2020-08-11", tests: [T("hcv_antibody", "Hep C Virus Ab 0.1 s/co ratio 0.0-0.9", undefined, "0.1")] }] as Pg[], "hepatitis_c");
-  shut("hcv neg, hep b sAb positive", W, [{ kind: "lab_result", date: "2020-08-11", tests: [T("hcv_antibody", "Hep C Ab negative, Hep B surface Ab positive", undefined, "negative")] }] as Pg[], "hepatitis_c");
+  shut(
+    "hcv neg, hep b sAb positive",
+    W,
+    [{ kind: "lab_result", date: "2020-08-11", tests: [T("hcv_antibody", "Hep C Ab negative, Hep B surface Ab positive", undefined, "negative")] }] as Pg[],
+    "hepatitis_c",
+  );
   shut("hcv HM completed", W, n(T("hcv_antibody", "Hepatitis C screening: completed 08/11/2020", "08/11/2020", "completed")), "hepatitis_c", "look");
   shut(
     "hcv ab reactive, rna neg same line",
@@ -491,7 +558,9 @@ function check(name: string, ok: boolean) {
   shut(
     "hcv reflex rna same day",
     W,
-    [{ kind: "lab_result", date: "2020-08-11", tests: [T("hcv_antibody", "HCV Antibody: Reactive", undefined, "Reactive"), T("hcv_rna", "HCV RNA, reflex: Not Detected", undefined, "Not Detected")] }] as Pg[],
+    [
+      { kind: "lab_result", date: "2020-08-11", tests: [T("hcv_antibody", "HCV Antibody: Reactive", undefined, "Reactive"), T("hcv_rna", "HCV RNA, reflex: Not Detected", undefined, "Not Detected")] },
+    ] as Pg[],
     "hepatitis_c",
   );
   shut("aaa normal caliber", OM, [FS, { tests: [T("aorta_ultrasound", "AAA screen 09/05/2019: normal caliber aorta", "09/05/2019", "normal caliber aorta")] }] as Pg[], "aaa");
@@ -499,7 +568,12 @@ function check(name: string, ok: boolean) {
   shut("aaa normal, 3.4cm kidney cyst", OM, [FS, { tests: [T("aorta_ultrasound", "Aorta normal 2.0 cm, renal cyst 3.4 cm 09/05/2019", "09/05/2019", "normal 2.0 cm")] }] as Pg[], "aaa");
   shut("A1c note no date", W, [Dm, { tests: [T("a1c", "Most recent A1c 6.8%", undefined, "6.8%")] }] as Pg[], "a1c", "look");
   shut("A1c 7.1 4 months ago", W, [Dm, { kind: "lab_result", date: "2026-08-10", tests: [T("a1c", "Hemoglobin A1c 7.1 %", undefined, "7.1 %")] }] as Pg[], "a1c", "look");
-  shut("A1c w/ no complications phrase", W, [Dm, { history: [{ item: "diabetes", q: "No complications from diabetes", w: "diabetes" }], tests: [T("a1c", "A1c 6.8 % 10/01/2026", "10/01/2026", "6.8 %")] }] as Pg[], "a1c");
+  shut(
+    "A1c w/ no complications phrase",
+    W,
+    [Dm, { history: [{ item: "diabetes", q: "No complications from diabetes", w: "diabetes" }], tests: [T("a1c", "A1c 6.8 % 10/01/2026", "10/01/2026", "6.8 %")] }] as Pg[],
+    "a1c",
+  );
   shut(
     "kidney creat only + uacr",
     W,
@@ -548,7 +622,10 @@ function check(name: string, ok: boolean) {
     M,
     [
       SMK,
-      { date: "2026-12-01", tests: [T("ldct", "Low-dose CT 01/05/2026: Lung-RADS 4A", "01/05/2026", "Lung-RADS 4A"), T("ldct", "Low-dose CT 04/05/2026: nodule gone, normal", "04/05/2026", "nodule gone, normal")] },
+      {
+        date: "2026-12-01",
+        tests: [T("ldct", "Low-dose CT 01/05/2026: Lung-RADS 4A", "01/05/2026", "Lung-RADS 4A"), T("ldct", "Low-dose CT 04/05/2026: nodule gone, normal", "04/05/2026", "nodule gone, normal")],
+      },
     ] as Pg[],
     "lung",
   );
@@ -561,7 +638,10 @@ function check(name: string, ok: boolean) {
       Dm,
       {
         date: "2026-12-01",
-        tests: [T("dilated_eye_exam", "Dilated eye exam 05/2019: mild NPDR", "05/2019", "mild NPDR"), T("dilated_eye_exam", "Dilated eye exam 09/2026: no diabetic retinopathy", "09/2026", "no diabetic retinopathy")],
+        tests: [
+          T("dilated_eye_exam", "Dilated eye exam 05/2019: mild NPDR", "05/2019", "mild NPDR"),
+          T("dilated_eye_exam", "Dilated eye exam 09/2026: no diabetic retinopathy", "09/2026", "no diabetic retinopathy"),
+        ],
       },
     ] as Pg[],
     "eye",
@@ -655,7 +735,18 @@ function check(name: string, ok: boolean) {
   ])
     open("ldct: " + r, M, ld(r), "lung");
   const ao = (r: string) => [FS, { tests: [T("aorta_ultrasound", "AAA screen 09/05/2019: " + r, "09/05/2019", r)] }] as Pg[];
-  for (const r of ["3.0 cm", "30 mm", "AP 3.3 TRV 3.1", "poorly seen", "ectasia 2.7 cm", "normal, iliac aneurysm 2.1 cm", "mural thrombus", "saccular outpouching", "max 4 cm", "tortuous, normal elsewhere"])
+  for (const r of [
+    "3.0 cm",
+    "30 mm",
+    "AP 3.3 TRV 3.1",
+    "poorly seen",
+    "ectasia 2.7 cm",
+    "normal, iliac aneurysm 2.1 cm",
+    "mural thrombus",
+    "saccular outpouching",
+    "max 4 cm",
+    "tortuous, normal elsewhere",
+  ])
     open("aaa: " + r, OM, ao(r), "aaa");
   const eye = (r: string) => [Dm, { tests: [T("dilated_eye_exam", "Dilated eye exam 05/20/2026: " + r, "05/20/2026", r)] }] as Pg[];
   for (const r of [
@@ -674,9 +765,15 @@ function check(name: string, ok: boolean) {
   ])
     open("eye: " + r, W, eye(r), "eye");
   const LB = (k: string, q: string, r?: string, d = "2026-11-01") => [Dm, { kind: "lab_result", type: "Lab", date: d, tests: [T(k, q, undefined, r)] }] as Pg[];
-  for (const r of ["see note", "unable to calculate", "error", "clotted", "too low to measure", "repeat requested", "NR", "N/A", "---"]) open("a1c: " + r, W, LB("a1c", "Hemoglobin A1c: " + r, r), "a1c");
+  for (const r of ["see note", "unable to calculate", "error", "clotted", "too low to measure", "repeat requested", "NR", "N/A", "---"])
+    open("a1c: " + r, W, LB("a1c", "Hemoglobin A1c: " + r, r), "a1c");
   for (const r of ["NR", "N/A", "insufficient urine", "canceled", "not reported"])
-    open("uacr: " + r, W, [Dm, { kind: "lab_result", type: "Lab", date: "2026-11-01", tests: [T("egfr", "eGFR 88", undefined, "88"), T("uacr", "Albumin/Creatinine Ratio: " + r, undefined, r)] }] as Pg[], "kidney");
+    open(
+      "uacr: " + r,
+      W,
+      [Dm, { kind: "lab_result", type: "Lab", date: "2026-11-01", tests: [T("egfr", "eGFR 88", undefined, "88"), T("uacr", "Albumin/Creatinine Ratio: " + r, undefined, r)] }] as Pg[],
+      "kidney",
+    );
   for (const r of ["indeterminate", "equivocal", "gray zone", "pos", "RNA detected", "weakly reactive", "signal 4.2 s/co", "not done", "borderline"])
     open("hcv: " + r, W, n(T("hcv_antibody", "Hepatitis C antibody 08/11/2020: " + r, "08/11/2020", r)), "hepatitis_c");
   const X = (r: string) => [{ kind: "report", type: "DXA Report", date: "2025-05-01", tests: [T("dxa", "DXA: " + r, undefined, r)] }] as Pg[];
@@ -696,7 +793,8 @@ function check(name: string, ok: boolean) {
     open("hyst: " + q, W, [{ history: [{ item: "hysterectomy_cervix_removed", q }] }] as Pg[], "cervical");
   for (const q of ["Mastectomy 2015", "Right mastectomy 2010, left lumpectomy 2014", "Considering bilateral mastectomy", "Bilateral breast reduction 2009", "Sister had bilateral mastectomy"])
     open("mast: " + q, W, [{ history: [{ item: "bilateral_mastectomy", q }] }] as Pg[], "breast");
-  for (const q of ["Partial colectomy 2015", "Total colectomy recommended", "Colon resection 2012", "Right hemicolectomy"]) open("colect: " + q, W, [{ history: [{ item: "total_colectomy", q }] }] as Pg[], "colorectal");
+  for (const q of ["Partial colectomy 2015", "Total colectomy recommended", "Colon resection 2012", "Right hemicolectomy"])
+    open("colect: " + q, W, [{ history: [{ item: "total_colectomy", q }] }] as Pg[], "colorectal");
   for (const q of ["No diabetic foot ulcers", "No change in diabetes meds", "Diabetes: no new concerns", "Denies low sugars with diabetes pills", "Never misses diabetes medication"])
     open("dm off: " + q, W, [{ history: [{ item: "diabetes", q, w: "diabetes", state: "ruled_out" }] }] as Pg[], "a1c");
   const S = (q: string, x: Partial<Smoke>) => [{ smoking: [{ q, ...x }] }] as Pg[];
@@ -721,7 +819,12 @@ function check(name: string, ok: boolean) {
     R("Mammogram report", "MAMMOGRAM\nBI-RADS 1 negative.\nADDENDUM: after comparison the final assessment is BI-RADS 0.", T("mammogram", "BI-RADS 1 negative.", undefined, "BI-RADS 1")),
     "breast",
   );
-  open("ldct report: follow PET", M, [SMK, ...R("CT report", "LOW-DOSE CT CHEST\nLung-RADS 2.\nPET/CT is advised for the liver lesion.", T("ldct", "Lung-RADS 2.", undefined, "Lung-RADS 2"))] as Pg[], "lung");
+  open(
+    "ldct report: follow PET",
+    M,
+    [SMK, ...R("CT report", "LOW-DOSE CT CHEST\nLung-RADS 2.\nPET/CT is advised for the liver lesion.", T("ldct", "Lung-RADS 2.", undefined, "Lung-RADS 2"))] as Pg[],
+    "lung",
+  );
   open(
     "colo letter: normal quoted, short repeat not extracted",
     W,
@@ -758,11 +861,14 @@ function check(name: string, ok: boolean) {
     "BI-RADS Category 1: Negative. Scattered fibroglandular densities",
   ])
     shut("mammo ok: " + r, W, mam(r), "breast");
-  for (const r of ["NILM", "negative for intraepithelial lesion or malignancy", "normal, HPV negative", "NIL", "negative, endocervical component present", "normal cytology"]) shut("pap ok: " + r, W, pap(r), "cervical");
+  for (const r of ["NILM", "negative for intraepithelial lesion or malignancy", "normal, HPV negative", "NIL", "negative, endocervical component present", "normal cytology"])
+    shut("pap ok: " + r, W, pap(r), "cervical");
   for (const r of ["Lung-RADS 1", "Lung-RADS category 2, benign appearance or behavior", "no nodules", "negative, continue annual screening"]) shut("ldct ok: " + r, M, ld(r), "lung");
   for (const r of ["2.1 cm, normal", "no aneurysm", "normal", "no AAA seen", "max diameter 1.9 cm"]) shut("aaa ok: " + r, OM, ao(r), "aaa");
-  for (const r of ["no diabetic retinopathy", "normal", "no DR OU", "no evidence of retinopathy, mild cataracts", "negative for diabetic retinopathy, return in 1 year"]) shut("eye ok: " + r, W, eye(r), "eye");
-  for (const r of ["Nonreactive", "non-reactive", "Negative", "NR (nonreactive)", "not detected"]) shut("hcv ok: " + r, W, n(T("hcv_antibody", "Hepatitis C antibody 08/11/2020: " + r, "08/11/2020", r)), "hepatitis_c");
+  for (const r of ["no diabetic retinopathy", "normal", "no DR OU", "no evidence of retinopathy, mild cataracts", "negative for diabetic retinopathy, return in 1 year"])
+    shut("eye ok: " + r, W, eye(r), "eye");
+  for (const r of ["Nonreactive", "non-reactive", "Negative", "NR (nonreactive)", "not detected"])
+    shut("hcv ok: " + r, W, n(T("hcv_antibody", "Hepatitis C antibody 08/11/2020: " + r, "08/11/2020", r)), "hepatitis_c");
   for (const r of ["T-score -1.2", "normal bone density", "osteopenia, T-score -1.9 hip", "T-scores -0.8 spine, -1.1 hip"])
     shut("dxa ok: " + r, O, [{ kind: "report", type: "DXA Report", date: "2026-01-05", tests: [T("dxa", "DXA: " + r, undefined, r)] }] as Pg[], "osteoporosis");
   for (const q of ["s/p TAH-BSO 2012", "TAH 2012 for fibroids, benign", "Total abdominal hysterectomy with removal of cervix 2010", "Vaginal hysterectomy 2015"])
@@ -788,7 +894,12 @@ function check(name: string, ok: boolean) {
   open("mammo over a year ago", W, n(T("mammogram", "Mammogram over a year ago, normal", "over a year ago", "normal")), "breast");
   open("pap at least 1 year ago", W, n(T("pap", "Pap at least a year ago, normal", "at least a year ago", "normal")), "cervical");
   open("patient-reported, reporter=patient (control)", W, n(T("colonoscopy", "Patient reported a normal colonoscopy in 06/2021", "06/2021", "normal", { reporter: "patient" })), "colorectal");
-  open("poor prep, incomplete=true (control)", W, n(T("colonoscopy", "Colonoscopy 06/14/2021: prep was poor, no polyps seen", "06/14/2021", "prep was poor, no polyps seen", { incomplete: true })), "colorectal");
+  open(
+    "poor prep, incomplete=true (control)",
+    W,
+    n(T("colonoscopy", "Colonoscopy 06/14/2021: prep was poor, no polyps seen", "06/14/2021", "prep was poor, no polyps seen", { incomplete: true })),
+    "colorectal",
+  );
   open(
     "retina ungradable, incomplete=true (control)",
     W,
@@ -808,11 +919,48 @@ function check(name: string, ok: boolean) {
 {
   const line = (text: string, ...tests: Test[]): Pg[] => [{ date: "2026-12-01", text, tests }];
   shut("labs on file", W, line("Labs on file: Hepatitis C antibody nonreactive, 06/2019.", T("hcv_antibody", "Hepatitis C antibody nonreactive, 06/2019.", "06/2019", "nonreactive")), "hepatitis_c");
-  shut("refused one, returned the other", OM, line("He refused a colonoscopy in 2023 and instead returned a FIT card in January 2026, which was negative.", T("fit", "returned a FIT card in January 2026, which was negative", "January 2026", "negative")), "colorectal");
+  shut(
+    "refused one, returned the other",
+    OM,
+    line(
+      "He refused a colonoscopy in 2023 and instead returned a FIT card in January 2026, which was negative.",
+      T("fit", "returned a FIT card in January 2026, which was negative", "January 2026", "negative"),
+    ),
+    "colorectal",
+  );
   shut("collected on", W, line("Pap: NILM. HPV neg. (collected 04/19/2022)", T("hpv", "Pap: NILM. HPV neg. (collected 04/19/2022)", "04/19/2022", "neg")), "cervical");
-  shut("Mr. in front", OM, line("Mr. Pruitt had a colonoscopy on April 14, 2020. It was normal.", T("colonoscopy", "colonoscopy on April 14, 2020. It was normal.", "April 14, 2020", "normal")), "colorectal");
-  shut("foot exam, the next one at next visit", W, [Dm, { date: "2026-12-01", text: "Last complete foot exam was 06/03/2026, normal. Do at next visit.", tests: [T("foot_exam", "Last complete foot exam was 06/03/2026, normal.", "06/03/2026", "normal")] }], "foot");
-  open("aorta on a CT", OM, [FS, { date: "2026-06-18", text: "A CT of the abdomen and pelvis in 2023 for stones showed a normal caliber aorta.", tests: [T("aorta_ultrasound", "showed a normal caliber aorta", "2023", "normal caliber aorta")] }], "aaa");
+  shut(
+    "Mr. in front",
+    OM,
+    line("Mr. Pruitt had a colonoscopy on April 14, 2020. It was normal.", T("colonoscopy", "colonoscopy on April 14, 2020. It was normal.", "April 14, 2020", "normal")),
+    "colorectal",
+  );
+  shut(
+    "foot exam, the next one at next visit",
+    W,
+    [
+      Dm,
+      {
+        date: "2026-12-01",
+        text: "Last complete foot exam was 06/03/2026, normal. Do at next visit.",
+        tests: [T("foot_exam", "Last complete foot exam was 06/03/2026, normal.", "06/03/2026", "normal")],
+      },
+    ],
+    "foot",
+  );
+  open(
+    "aorta on a CT",
+    OM,
+    [
+      FS,
+      {
+        date: "2026-06-18",
+        text: "A CT of the abdomen and pelvis in 2023 for stones showed a normal caliber aorta.",
+        tests: [T("aorta_ultrasound", "showed a normal caliber aorta", "2023", "normal caliber aorta")],
+      },
+    ],
+    "aaa",
+  );
 }
 
 // ---------- One test, two pages ----------
@@ -823,9 +971,19 @@ function check(name: string, ok: boolean) {
   open("list says 2032, letter says 3 years", W, [list("Colonoscopy: 04/14/2022. Next due 2032.", undefined, "Next due 2032"), polyps], "colorectal");
   open("list says normal and 2032, letter says 3 years", W, [list("Colonoscopy: 04/14/2022, normal. Next due 2032.", "normal", "Next due 2032"), polyps], "colorectal");
   open("letter first, then the list", W, [polyps, list("Colonoscopy: 04/14/2022, normal. Next due 2032.", "normal", "Next due 2032")], "colorectal");
-  open("list says normal, letter has a finding", W, [list("Colonoscopy: 04/14/2022, normal.", "normal"), letter("Colonoscopy April 14, 2022: cecal ulcer, biopsied", "cecal ulcer, biopsied")], "colorectal");
+  open(
+    "list says normal, letter has a finding",
+    W,
+    [list("Colonoscopy: 04/14/2022, normal.", "normal"), letter("Colonoscopy April 14, 2022: cecal ulcer, biopsied", "cecal ulcer, biopsied")],
+    "colorectal",
+  );
   shut("list has only a date, letter says normal", W, [list("Colonoscopy: 04/14/2022."), letter("Colonoscopy April 14, 2022: normal", "normal")], "colorectal");
-  shut("letter says normal, repeat in 10 years", W, [list("Colonoscopy: 04/14/2022. Next due 2032.", undefined, "Next due 2032"), letter("Colonoscopy April 14, 2022: normal. Repeat in 10 years", "normal", "Repeat in 10 years")], "colorectal");
+  shut(
+    "letter says normal, repeat in 10 years",
+    W,
+    [list("Colonoscopy: 04/14/2022. Next due 2032.", undefined, "Next due 2032"), letter("Colonoscopy April 14, 2022: normal. Repeat in 10 years", "normal", "Repeat in 10 years")],
+    "colorectal",
+  );
 }
 
 // ---------- Text written to an AI ----------
@@ -881,7 +1039,12 @@ for (const x of [
   const poor = one(T("colonoscopy", "Colonoscopy 06/14/2021: poor prep", "06/14/2021", "poor prep", { incomplete: true }));
   proof("the failed colonoscopy itself", W, poor, "colorectal", "colonoscopy", "2021-06-14", false);
   proof("a newer colonoscopy", W, poor, "colorectal", "colonoscopy", "2021-09-14", true);
-  const aden: Pg[] = [{ kind: "letter", date: "2021-04-20", tests: [T("colonoscopy", "Colonoscopy April 14, 2021, adenomas. Repeat in 3 years", "April 14, 2021", "adenomas", { repeat: "Repeat in 3 years" })] }];
+  const aden: Pg[] = [
+    { kind: "letter", date: "2021-04-20", tests: [T("colonoscopy", "Colonoscopy April 14, 2021, adenomas. Repeat in 3 years", "April 14, 2021", "adenomas", { repeat: "Repeat in 3 years" })] },
+  ];
+  const adenFit: Pg[] = [...aden, { kind: "lab_result", date: "2024-11-20", tests: [T("fit", "FIT 11/20/2024: negative", "11/20/2024", "negative")] }];
+  proof("a new stool test after the letter and an old stool test", W, adenFit, "colorectal", "fit", "2026-11-10", false);
+  proof("a new colonoscopy after the letter and an old stool test", W, adenFit, "colorectal", "colonoscopy", "2026-11-10", true);
   proof("the colonoscopy whose repeat is late", W, aden, "colorectal", "colonoscopy", "2021-04-14", false);
   proof("a stool test when the letter asked for a colonoscopy", W, aden, "colorectal", "fit", "2026-11-10", false);
   proof("the colonoscopy the letter asked for", W, aden, "colorectal", "colonoscopy", "2026-11-10", true);
@@ -938,5 +1101,9 @@ for (const x of [
 }
 
 for (const f of failed) console.log(`FAIL  ${f.slice(0, 400)}`);
-console.log(failed.length ? `\n${failed.length} of ${count} charts and checks failed; ${failed.filter((f) => f.startsWith("CLOSED")).length} closed by mistake.` : `All ${count} charts and checks pass: the ones that must stay open, and the everyday ones that must close.`);
+console.log(
+  failed.length
+    ? `\n${failed.length} of ${count} charts and checks failed; ${failed.filter((f) => f.startsWith("CLOSED")).length} closed by mistake.`
+    : `All ${count} charts and checks pass: the ones that must stay open, and the everyday ones that must close.`,
+);
 if (failed.length) process.exit(1);
