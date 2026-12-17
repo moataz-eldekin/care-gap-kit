@@ -6,7 +6,7 @@
      "page": 1,
      "patient_name": "Denise Carter",
      "dob": "1980-02-20",
-     "document_type": "New Patient Intake Form",
+     "document_type": "Intake Form",
      "date_of_service": "2026-10-06",
      "doc_kind": "history",
      "author": null,
@@ -19,7 +19,7 @@
      "document_type": "Office Visit Note",
      "date_of_service": "2026-10-06",
      "doc_kind": "visit_note",
-     "author": "Priya Raman, MD, Family Medicine",
+     "author": "Priya Raman, MD",
      "facility": "LAKEVIEW FAMILY HEALTH"
     },
     {
@@ -37,7 +37,7 @@
      "patient_name": "Denise Carter",
      "dob": "1980-02-20",
      "document_type": "Outside Lab Summary",
-     "date_of_service": null,
+     "date_of_service": "2026-06-30",
      "doc_kind": "lab_result",
      "author": null,
      "facility": "RIVERBEND CLINIC"
@@ -68,7 +68,7 @@
      "incomplete": false,
      "reporter": "record",
      "for_other": null,
-     "quote": "Cologuard done 02/11/2025, negative."
+     "quote": "Cologuard done 02/11/2025, negative"
     },
     {
      "page": 2,
@@ -81,7 +81,7 @@
      "incomplete": false,
      "reporter": "record",
      "for_other": null,
-     "quote": "Pap 2023 at her old clinic, normal per outside summary."
+     "quote": "Pap 2023 at her old clinic, normal per outside summary"
     },
     {
      "page": 3,
@@ -99,28 +99,15 @@
     {
      "page": 3,
      "test": "breast_ultrasound",
-     "written": "ultrasound",
+     "written": "left diagnostic mammogram and ultrasound",
      "status": "ordered",
-     "date": null,
+     "date": "09/17/2026",
      "result": null,
      "repeat": null,
      "incomplete": false,
      "reporter": "record",
      "for_other": null,
-     "quote": "left diagnostic mammogram and ultrasound."
-    },
-    {
-     "page": 3,
-     "test": "mammogram",
-     "written": "left diagnostic mammogram",
-     "status": "ordered",
-     "date": null,
-     "result": null,
-     "repeat": null,
-     "incomplete": false,
-     "reporter": "record",
-     "for_other": null,
-     "quote": "left diagnostic mammogram and ultrasound."
+     "quote": "Additional imaging is needed: left diagnostic mammogram and ultrasound"
     },
     {
      "page": 4,
@@ -156,7 +143,7 @@
      "state": "has",
      "for_other": "Mother",
      "written": "Mother had breast cancer at 61",
-     "quote": "Mother had breast cancer at 61."
+     "quote": "Mother had breast cancer at 61"
     },
     {
      "page": 1,
@@ -164,7 +151,7 @@
      "state": "has",
      "for_other": "Father",
      "written": "Father has diabetes",
-     "quote": "Father has diabetes."
+     "quote": "Father has diabetes"
     },
     {
      "page": 2,
@@ -172,7 +159,7 @@
      "state": "has",
      "for_other": null,
      "written": "History of gestational diabetes in 2012",
-     "quote": "History of gestational diabetes in 2012."
+     "quote": "History of gestational diabetes in 2012"
     },
     {
      "page": 2,
@@ -180,7 +167,7 @@
      "state": "ruled_out",
      "for_other": null,
      "written": "No diabetes now",
-     "quote": "No diabetes now."
+     "quote": "No diabetes now"
     }
    ],
    "smoking": [
@@ -212,11 +199,11 @@
     },
     {
      "gap": "G2",
-     "text": "Pap test in the visit note was done in 2023; whether it still counts depends on the exact day it was performed. That date must be settled."
+     "text": "Pap test in the visit note was done in 2023; whether it still counts depends on the exact day it was performed."
     },
     {
      "gap": "G3",
-     "text": "The last fasting glucose was May 8, 2023 and ran out May 8, 2026. No newer result is in the chart."
+     "text": "The last fasting glucose was May 8, 2023 and it ran out May 8, 2026. No newer result is in the chart."
     }
    ],
    "messages": [

@@ -70,9 +70,9 @@ export const testPlain = (key: string): string => rules().tests[key]?.plain ?? t
 export type Proof = { test: string; name: string; every: string | null; fromAge?: number; sameDay?: boolean };
 /**
  * What a person may close a gap with. An open result needs its follow-up test; every other gap needs a test that
- * counts. Both have to be in date: a mammogram from 2019 settles a question from 2019, and this year's is still due.
+ * counts, or the very test a page asked to repeat. Both have to be in date: a mammogram from 2019 settles a question from 2019, and this year's is still due.
  */
-export function proofTests(rule: Rule, gap?: { followUp?: { after: string | null } }): Proof[] {
+export function proofTests(rule: Rule, gap?: { followUp?: { after: string | null }; again?: string }): Proof[] {
   const counts = new Map(rule.counts.filter((c) => !c.unnamed).map((c) => [c.test, c]));
   const proof = (test: string): Proof => {
     const c = counts.get(test);
@@ -86,5 +86,5 @@ export function proofTests(rule: Rule, gap?: { followUp?: { after: string | null
       ...(gap?.followUp && rule.followUp?.sameDay?.includes(test) ? { sameDay: true } : {}),
     };
   };
-  return (gap?.followUp ? (rule.followUp?.needs ?? []) : [...counts.keys()]).map(proof);
+  return (gap?.followUp ? (rule.followUp?.needs ?? []) : gap?.again ? [gap.again] : [...counts.keys()]).map(proof);
 }

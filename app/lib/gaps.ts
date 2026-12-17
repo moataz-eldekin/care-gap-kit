@@ -23,7 +23,7 @@ import { ageOn, parseLength, shift, type Unit } from "./when";
 import type { Chart, Flag, FlagKind, Gap, GapStatus, Mention, When } from "./types";
 
 type Draft = { kind: FlagKind; severity: Flag["severity"]; text: string; ms: Mention[] };
-type Answer = { status: GapStatus; why: string; next?: string | null; ms: Mention[]; missing?: string[]; flags: Draft[]; followUp?: { after: string | null } };
+type Answer = { status: GapStatus; why: string; next?: string | null; ms: Mention[]; missing?: string[]; flags: Draft[]; followUp?: { after: string | null }; again?: string };
 
 const add = (day: string, length: string): string => {
   const m = length.match(/^(\d+)([dwmy])$/);
@@ -662,7 +662,10 @@ function answer(rule: Rule, counts: Rule["counts"], f: Facts): Answer {
     if (other) flags.push({ kind: "not_enough", severity: "medium", text: `${why}: "${other.written}" (${f.where(other)}).`, ms: [other] });
   }
   const ms = [...new Set([...(last ? [last.m] : []), ...flags.flatMap((x) => x.ms)])];
-  return { status: "due", why: lastText, next: last?.until ?? null, ms, flags };
+  // "Repeat the colonoscopy in 3 years" asks for a colonoscopy. A stool test, fine for most people, is not that.
+  const choices = counts.filter((c) => !c.unnamed);
+  const again = last?.why?.kind === "shorter_repeat" && choices.length > 1 && choices.some((c) => c.test === last.m.key) ? last.m.key : undefined;
+  return { status: "due", why: lastText, next: last?.until ?? null, ms, flags, ...(again ? { again } : {}) };
 }
 const incomplete = (m: Mention, f: Facts): Draft => ({
   kind: "incomplete",
@@ -810,6 +813,7 @@ export function buildGaps(built: Built, chart: Pick<Chart, "patient" | "reviewDa
       ...(last ? { lastDone: last } : {}),
       flags: ids,
       ...(a.followUp ? { followUp: a.followUp } : {}),
+      ...(a.again && a.status === "due" ? { again: a.again } : {}),
     });
   }
   const page = (kind: FlagKind, severity: Flag["severity"], n: number, text: string) => flags.push({ id: `F${flags.length + 1}`, kind, severity, text, gap: null, mentions: [], pages: [n] });

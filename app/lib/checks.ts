@@ -153,7 +153,7 @@ export function runChecks({ notes, messages, team, patient, flags, mentions, rev
     const at = { gap: g.id, part: "message" as const };
     const f = patientFacts(g, flags, mentions, reviewDate);
     const pool = [f.name, f.offer, f.last, f.ordered, f.booked].filter(Boolean).join(" ");
-    const tests = new Set(g.missing.length ? g.missing : ruleFor(g.rule).counts.map((c) => c.test));
+    const tests = new Set(g.missing.length ? g.missing : g.again ? [g.again] : ruleFor(g.rule).counts.map((c) => c.test));
     issues.push(...checkText(l.text, pool, datesIn(pool), tests, at));
     const adv = l.text.match(ADVICE)?.[0];
     if (adv) issues.push({ check: "advice", ...at, text: `"${l.text}" gives advice or pressure ("${adv}"). Say what is due, nothing more.` });

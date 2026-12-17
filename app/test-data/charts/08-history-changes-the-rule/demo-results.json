@@ -57,9 +57,9 @@
     {
      "page": 2,
      "test": "a1c",
-     "written": "Hemoglobin A1c 6.8 %",
+     "written": "Hemoglobin A1c 6.8 % today",
      "status": "done",
-     "date": "today",
+     "date": "this visit",
      "result": "6.8 %",
      "repeat": "A1c in 6 months",
      "incomplete": false,
@@ -72,7 +72,7 @@
      "test": "foot_exam",
      "written": "Foot exam today with monofilament: normal sensation, pulses 2+, no sores",
      "status": "done",
-     "date": "today",
+     "date": "this visit",
      "result": "normal sensation, pulses 2+, no sores",
      "repeat": null,
      "incomplete": false,
@@ -96,10 +96,10 @@
     {
      "page": 3,
      "test": "dilated_eye_exam",
-     "written": "Dilated fundus exam, both eyes. No diabetic retinopathy.",
+     "written": "Dilated fundus exam, both eyes",
      "status": "done",
      "date": "01/20/2026",
-     "result": "No diabetic retinopathy. Mild cataracts.",
+     "result": "No diabetic retinopathy. Mild cataracts",
      "repeat": "Return in 1 year",
      "incomplete": false,
      "reporter": "record",
@@ -109,20 +109,20 @@
     {
      "page": 4,
      "test": "aorta_ultrasound",
-     "written": "ULTRASOUND ABDOMINAL AORTA, Maximum aortic diameter 2.1 cm",
+     "written": "ULTRASOUND ABDOMINAL AORTA",
      "status": "done",
      "date": "09/05/2019",
-     "result": "Maximum aortic diameter 2.1 cm. No abdominal aortic aneurysm.",
+     "result": "Maximum aortic diameter 2.1 cm. No abdominal aortic aneurysm",
      "repeat": null,
      "incomplete": false,
      "reporter": "record",
      "for_other": null,
-     "quote": "Maximum aortic diameter 2.1 cm"
+     "quote": "Maximum aortic diameter 2.1 cm."
     },
     {
      "page": 5,
      "test": "egfr",
-     "written": "Creatinine, serum 0.98; eGFR 79",
+     "written": "eGFR 79",
      "status": "done",
      "date": "04/08/2026",
      "result": "79",
@@ -130,12 +130,12 @@
      "incomplete": false,
      "reporter": "record",
      "for_other": null,
-     "quote": "eGFR 79"
+     "quote": "eGFR                              79"
     },
     {
      "page": 5,
      "test": "uacr",
-     "written": "Albumin/Creatinine Ratio, Urine 22",
+     "written": "Albumin/Creatinine Ratio, Urine   22",
      "status": "done",
      "date": "04/08/2026",
      "result": "22",
@@ -143,7 +143,7 @@
      "incomplete": false,
      "reporter": "record",
      "for_other": null,
-     "quote": "Albumin/Creatinine Ratio, Urine 22"
+     "quote": "Albumin/Creatinine Ratio, Urine   22"
     }
    ],
    "history": [
@@ -178,22 +178,6 @@
      "for_other": null,
      "written": "Type 2 diabetes, at goal",
      "quote": "Type 2 diabetes, at goal"
-    },
-    {
-     "page": 2,
-     "item": "inflammatory_bowel_disease",
-     "state": "has",
-     "for_other": null,
-     "written": "Ulcerative colitis, quiet",
-     "quote": "Ulcerative colitis, quiet"
-    },
-    {
-     "page": 4,
-     "item": "aortic_aneurysm",
-     "state": "ruled_out",
-     "for_other": null,
-     "written": "No abdominal aortic aneurysm",
-     "quote": "No abdominal aortic aneurysm"
     }
    ],
    "smoking": [
@@ -213,7 +197,7 @@
      "packs_per_day": null,
      "years": null,
      "quit": null,
-     "quote": "Former smoker"
+     "quote": "Indication: Screening. Former smoker."
     }
    ],
    "bmi": [
@@ -226,11 +210,11 @@
   }
  },
  "lines": {
-  "45805748ad95aed9": {
+  "e44e598bd599a3d2": {
    "notes": [
     {
      "gap": "G1",
-     "text": "Colorectal cancer screening needs a look: the chart shows inflammatory bowel disease and \"Ulcerative colitis, quiet\" in the visit note, so the standard schedule may not fit and a clinician must decide the appropriate approach."
+     "text": "Colorectal cancer screening needs a look: the chart shows inflammatory bowel disease (ulcerative colitis, diagnosed 1994), so the standard screening schedule may not apply and a clinician must decide the appropriate approach."
     }
    ],
    "messages": []

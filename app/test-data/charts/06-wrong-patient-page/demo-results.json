@@ -65,7 +65,7 @@
      "incomplete": false,
      "reporter": "record",
      "for_other": null,
-     "quote": "Complete foot exam done today: pulses present, monofilament intact at all sites, skin intact."
+     "quote": "Complete foot exam done today: pulses present, monofilament intact"
     },
     {
      "page": 1,
@@ -83,13 +83,13 @@
     {
      "page": 1,
      "test": "colonoscopy",
-     "written": "Never had a colonoscopy.",
+     "written": "Never had a colonoscopy",
      "status": "missed",
      "date": null,
      "result": null,
      "repeat": null,
      "incomplete": false,
-     "reporter": "record",
+     "reporter": "patient",
      "for_other": null,
      "quote": "Never had a colonoscopy."
     },
@@ -99,7 +99,7 @@
      "written": "Hemoglobin A1c 8.1 H",
      "status": "done",
      "date": "03/02/2026",
-     "result": "8.1 H (4.8-5.6 %)",
+     "result": "8.1 %",
      "repeat": null,
      "incomplete": false,
      "reporter": "record",
@@ -112,7 +112,7 @@
      "written": "eGFR 86",
      "status": "done",
      "date": "03/02/2026",
-     "result": "86 (>59 mL/min/1.73)",
+     "result": "86",
      "repeat": null,
      "incomplete": false,
      "reporter": "record",
@@ -138,7 +138,7 @@
      "written": "Albumin/Creatinine Ratio, Urine 12",
      "status": "done",
      "date": "07/15/2026",
-     "result": "12 (0-29 mg/g creat)",
+     "result": "12",
      "repeat": null,
      "incomplete": false,
      "reporter": "record",
@@ -148,7 +148,7 @@
     {
      "page": 4,
      "test": "dilated_eye_exam",
-     "written": "Both pupils dilated. Retina examined. No diabetic retinopathy",
+     "written": "Dilated eye exam, No diabetic retinopathy",
      "status": "done",
      "date": "05/20/2026",
      "result": "No diabetic retinopathy in either eye",
@@ -156,7 +156,7 @@
      "incomplete": false,
      "reporter": "record",
      "for_other": null,
-     "quote": "Both pupils dilated. Retina examined."
+     "quote": "No diabetic retinopathy in either eye. Repeat dilated exam in 1"
     },
     {
      "page": 5,
@@ -179,7 +179,7 @@
      "state": "has",
      "for_other": null,
      "written": "type 2 diabetes since 2017",
-     "quote": "55-year-old man with type 2 diabetes since 2017"
+     "quote": "55-year-old man with type 2 diabetes since 2017."
     }
    ],
    "smoking": [
@@ -197,7 +197,7 @@
     {
      "page": 1,
      "value": 34.5,
-     "quote": "BMI 34.5"
+     "quote": "BMI 34.5."
     }
    ]
   }
@@ -215,7 +215,7 @@
     },
     {
      "gap": "G3",
-     "text": "The last hemoglobin A1c was March 2, 2026; it ran out September 2, 2026."
+     "text": "The last hemoglobin A1c that counts was March 2, 2026; it ran out September 2, 2026."
     },
     {
      "gap": "G4",
@@ -229,7 +229,7 @@
     },
     {
      "gap": "G3",
-     "text": "It is time for an A1c blood sugar test; your last one was March 2, 2026."
+     "text": "It is time for an A1c blood sugar test. Your last one was March 2, 2026."
     },
     {
      "gap": "G4",

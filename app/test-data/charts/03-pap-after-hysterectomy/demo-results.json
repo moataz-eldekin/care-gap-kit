@@ -48,8 +48,8 @@
      "page": 1,
      "test": "pap",
      "written": "Pap test: OVERDUE. No record of a Pap test since 2015.",
-     "status": "missed",
-     "date": "2015",
+     "status": "suggested",
+     "date": null,
      "result": null,
      "repeat": null,
      "incomplete": false,
@@ -107,16 +107,16 @@
      "incomplete": false,
      "reporter": "patient",
      "for_other": null,
-     "quote": "Got new glasses in July 2026 after an eye exam at the mall optical shop, no drops used."
+     "quote": "Got new glasses in July 2026 after an eye exam"
     },
     {
      "page": 2,
      "test": "a1c",
-     "written": "Hemoglobin A1c 7.4 %",
+     "written": "Hemoglobin A1c 7.4 % (09/10/2026).",
      "status": "done",
      "date": "09/10/2026",
      "result": "7.4 %",
-     "repeat": "in 6 months",
+     "repeat": "Recheck A1c in 6 months",
      "incomplete": false,
      "reporter": "record",
      "for_other": null,
@@ -138,7 +138,7 @@
     {
      "page": 4,
      "test": "egfr",
-     "written": "eGFR 86",
+     "written": "eGFR 86 >59 mL/min/1.73",
      "status": "done",
      "date": "02/24/2026",
      "result": "86",
@@ -151,7 +151,7 @@
     {
      "page": 4,
      "test": "uacr",
-     "written": "Albumin/Creatinine Ratio, Urine 18",
+     "written": "Albumin/Creatinine Ratio, Urine 18 0-29 mg/g creat",
      "status": "done",
      "date": "02/24/2026",
      "result": "18",
@@ -172,20 +172,12 @@
      "quote": "52-year-old woman with type 2 diabetes."
     },
     {
-     "page": 2,
-     "item": "diabetes",
-     "state": "has",
-     "for_other": null,
-     "written": "Type 2 diabetes, above goal",
-     "quote": "Type 2 diabetes, above goal. Increase metformin."
-    },
-    {
      "page": 3,
      "item": "hysterectomy_cervix_removed",
      "state": "has",
      "for_other": null,
      "written": "total abdominal hysterectomy for fibroids and heavy bleeding. The cervix was removed with the uterus.",
-     "quote": "total abdominal hysterectomy for fibroids and heavy bleeding."
+     "quote": "total abdominal hysterectomy for fibroids and heavy bleeding. The cervix was removed with the uterus."
     }
    ],
    "smoking": [
@@ -196,7 +188,7 @@
      "packs_per_day": null,
      "years": null,
      "quit": null,
-     "quote": "Social history: Never smoker."
+     "quote": "Never smoker."
     }
    ],
    "bmi": [
@@ -217,7 +209,7 @@
     },
     {
      "gap": "G2",
-     "text": "No dilated eye exam is documented. The July 2026 mall optical shop visit used no drops and does not count as a dilated exam."
+     "text": "No dilated eye exam is documented. The July 2026 mall optical visit used no drops and does not count as a dilated exam."
     },
     {
      "gap": "G3",

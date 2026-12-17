@@ -248,6 +248,7 @@ const ON_A_SCHEDULE = new Set(["colonoscopy", "ct_colonography", "flex_sigmoidos
 /** "Return in 3 months" is the next visit. It does not say when to repeat a test. */
 const NEXT_VISIT = /\b(?:return|rtc|come back|follow[- ]?up|f\/u|see (?:me|us|you|him|her|them)|next visit)\b/i;
 const NAMES_A_TEST = /\b(?:repeat|screen\w*|stud(?:y|ies)|exam|scope|colonoscop\w*|mammo\w*|test\w*|labs?|a1c|scan|ct|dxa|pap|imaging)\b/i;
+const linesWith = (page: string, words: string): string[] => page.split(/\n/).filter((l) => l.toLowerCase().includes(words.trim().toLowerCase()));
 const WRITTEN_DATE = /\b\d{1,2}\/\d{1,2}\/\d{2,4}\b|\b\d{1,2}\/\d{4}\b|\b(?:19|20)\d{2}\b|\byears ago\b/i;
 const FAMILY = /\b(?:family history|family hx|fhx?|fam hx)\b/i;
 
@@ -670,12 +671,17 @@ export function buildMentions(chart: Pick<Chart, "patient" | "pages" | "reviewDa
       // "Return in 3 months" in a visit note is the next visit. "Follow up in 3 years" in a GI letter is the repeat.
       const inLetter = kindOfDoc === "report" || kindOfDoc === "letter";
       const years = /\b(?:years?|yrs?|y)\b/i.test(repeatText ?? "");
-      const isVisit = Boolean(
-        repeatText &&
-        NEXT_VISIT.test(repeatText) &&
-        !NAMES_A_TEST.test(repeatText) &&
-        !(ON_A_SCHEDULE.has(key) && (inLetter || (years && sentence.toLowerCase().includes(repeatText.toLowerCase().replace(/[.\s]+$/, ""))))),
-      );
+      // A bare "3 months" was read off another line: the line it came from says if it is the next visit.
+      const bareFrom = /^\W*(?:in )?\d+ ?(?:days?|weeks?|months?)\W*$/i.test(repeatText ?? "") && !sentence.toLowerCase().includes(repeatText!.toLowerCase()) ? linesWith(page, repeatText!) : [];
+      const fromVisit = !ON_A_SCHEDULE.has(key) && bareFrom.length > 0 && bareFrom.every((l) => NEXT_VISIT.test(l) && !NAMES_A_TEST.test(l));
+      const isVisit =
+        fromVisit ||
+        Boolean(
+          repeatText &&
+          NEXT_VISIT.test(repeatText) &&
+          !NAMES_A_TEST.test(repeatText) &&
+          !(ON_A_SCHEDULE.has(key) && (inLetter || (years && sentence.toLowerCase().includes(repeatText.toLowerCase().replace(/[.\s]+$/, ""))))),
+        );
       const length = isVisit ? null : parseLength(repeatText);
       const onResult = kindOfDoc === "report" || kindOfDoc === "lab_result";
       const reporter = x.reporter === "patient" || (!onResult && PATIENT_SAYS.test(sentence)) ? "patient" : "record";

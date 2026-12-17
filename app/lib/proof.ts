@@ -9,18 +9,25 @@ import { proofTests, ruleFor, testName } from "./rules";
 import type { Gap } from "./types";
 import { ageOn, parseLength, shift } from "./when";
 
+const bareName = (key: string) => testName(key).replace(/^[A-Z](?=[a-z])/, (c) => (testName(key).startsWith("Pap") ? c : c.toLowerCase()));
+
 type Given = { test: unknown; doneOn: string; note: string; bothDone: boolean };
 type On = { dob?: string | null; review: string; today: string };
 
 /** The test that closes the gap (null when two tests did), or what is wrong, in words for the form. */
-export function checkProof(g: Pick<Gap, "rule" | "followUp" | "lastDone" | "missing">, given: Given, on: On): { test: string | null } | { title: string; message: string } {
+export function checkProof(g: Pick<Gap, "rule" | "followUp" | "lastDone" | "missing" | "again">, given: Given, on: On): { test: string | null } | { title: string; message: string } {
   const { doneOn, note } = given;
   const rule = ruleFor(g.rule);
   const proof = proofTests(rule, g).find((t) => t.test === given.test);
   if (!proof && !rule.needsAll)
     return g.followUp && !proofTests(rule, g).length
       ? { title: "Nothing to close it with", message: "This result needs a clinician's plan, not another test. Mark it open, or say why the rule doesn't apply." }
-      : { title: "Pick the test", message: "Choose which test was done." };
+      : g.again && given.test
+        ? {
+            title: "Not the test that was asked for",
+            message: `A page asked for another ${bareName(g.again)}. A different test does not close this gap. If a clinician decides it is enough, mark the gap "Doesn't apply" and say why.`,
+          }
+        : { title: "Pick the test", message: "Choose which test was done." };
   if (!/^\d{4}-\d{2}-\d{2}$/.test(doneOn) || shift(doneOn, 0, "d") !== doneOn) return { title: "Add the date", message: "Closing a gap needs the day the test was done." };
   if (doneOn > on.today) return { title: "Check the date", message: "The test cannot have been done in the future." };
   if (on.dob && doneOn < on.dob) return { title: "Check the date", message: "That day is before the patient was born." };

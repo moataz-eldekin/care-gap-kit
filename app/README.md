@@ -36,7 +36,7 @@ Change both passwords before anyone else can reach the app.
 npm test
 ```
 
-1,773 offline checks: the dates, rules and exports (`tests/rules.ts`), hard wordings (`tests/hard.ts`), and charts written to fool the app, with everyday normal ones beside them (`tests/stay-open.ts`, `tests/review.ts`, `tests/review-2.ts`, `tests/review-3.ts`, `tests/review-4.ts`). Then 17,160 lines that mix findings with normal-sounding words (`tests/mixed.ts`). No keys, no cost.
+1,781 offline checks: the dates, rules and exports (`tests/rules.ts`), hard wordings (`tests/hard.ts`), and charts written to fool the app, with everyday normal ones beside them (`tests/stay-open.ts`, `tests/review.ts`, `tests/review-2.ts`, `tests/review-3.ts`, `tests/review-4.ts`). Then 17,160 lines that mix findings with normal-sounding words (`tests/mixed.ts`). No keys, no cost.
 
 ```bash
 python3 scripts/eval.py --fresh

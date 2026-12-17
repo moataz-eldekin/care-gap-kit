@@ -57,9 +57,9 @@ export function patientFacts(g: Gap, flags: Flag[], mentions: Mention[], reviewD
   const orderFlag = flags.find((f) => f.gap === g.id && f.kind === "ordered");
   const order = orderFlag?.mentions.map((id) => byId.get(id)!).find((m) => m?.status === "ordered");
   const booked = order?.when && order.when.from > reviewDate ? whenText(order.when) : null;
-  const offer = g.missing.length ? g.missing.map(testPlain).join(" and a ") : rule.offer;
+  const offer = g.missing.length ? g.missing.map(testPlain).join(" and a ") : g.again ? testPlain(g.again) : rule.offer;
   return {
-    name: g.missing.length ? testPlain(g.missing[0]) : rule.plain,
+    name: g.missing.length ? testPlain(g.missing[0]) : g.again ? testPlain(g.again) : rule.plain,
     offer: /^an? |^the /.test(offer) ? offer : `a ${offer}`,
     last: last ? `${testPlain(last.key)}, ${whenText(last.when)}` : null,
     booked: booked ? `${testPlain(order!.key)}, ${booked}` : null,

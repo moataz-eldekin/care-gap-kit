@@ -883,6 +883,8 @@ for (const x of [
   proof("a newer colonoscopy", W, poor, "colorectal", "colonoscopy", "2021-09-14", true);
   const aden: Pg[] = [{ kind: "letter", date: "2021-04-20", tests: [T("colonoscopy", "Colonoscopy April 14, 2021, adenomas. Repeat in 3 years", "April 14, 2021", "adenomas", { repeat: "Repeat in 3 years" })] }];
   proof("the colonoscopy whose repeat is late", W, aden, "colorectal", "colonoscopy", "2021-04-14", false);
+  proof("a stool test when the letter asked for a colonoscopy", W, aden, "colorectal", "fit", "2026-11-10", false);
+  proof("the colonoscopy the letter asked for", W, aden, "colorectal", "colonoscopy", "2026-11-10", true);
   const react: Pg[] = [{ kind: "lab_result", date: "2020-08-11", tests: [T("hcv_antibody", "HCV Antibody: Reactive", undefined, "Reactive")] }];
   proof("RNA test from the same sample", W, react, "hepatitis_c", "hcv_rna", "2020-08-11", true);
   proof("RNA test from before", W, react, "hepatitis_c", "hcv_rna", "2020-01-11", false);

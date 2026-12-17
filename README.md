@@ -16,7 +16,7 @@ An open-source app that reads a patient's chart (past notes, outside reports, la
 2. **Pull the facts.** Text to JSON reads about 3 pages per request. It returns every screening and test with its status (done, ordered, declined, missed, only suggested), date, result, any "repeat in 3 years", whose test it was, and the exact words. It also returns related history (a hysterectomy, diabetes, colitis), smoking and BMI.
 3. **Decide each rule in plain code.** Every quote is looked up on its page. Pages about another patient are left out, and text that gives an AI instructions is ignored. A test closes a gap only when its words are on the page, it has its own clear date (the one-time aorta and hepatitis C tests can do without), and plain code knows every word of its result and reads it as normal. A finding word next to it, a "no" that denies something else, a short follow-up or a report with no result sends it to a person. The same goes for the other ways a gap can leave the list: a refusal counts only when the sentence is a plain no to that test, and a hysterectomy only when no cervical disease is in the chart. Then each of the 12 rules gets one answer, with the reason.
 4. **Write the words.** M1 writes one line per open gap for the care team, and one line per due gap for the patient. It never sees the pages, only plain code's answers. The patient lines get a smaller set of facts: the plain name of the test, the last date and any order. No result, diagnosis or family history is sent for them. Plain code checks every line. If one fails, M1 gets one rewrite. A line that still fails is replaced by plain code's own.
-5. **Review.** Click a page number to see the quote highlighted on its page. Mark each gap open, closed with proof, declined, or doesn't apply. Closing needs the test, the date and where the proof is. A test that has already run out is refused, and so is an old test the chart already shows as not enough. The report of a test the chart only mentions is good proof. A gap that is open because of a result takes only its follow-up test, done after that result. Sign when every open gap has a decision.
+5. **Review.** Click a page number to see the quote highlighted on its page. Mark each gap open, closed with proof, declined, or doesn't apply. Closing needs the test, the date and where the proof is. A test that has already run out is refused, and so is an old test the chart already shows as not enough. The report of a test the chart only mentions is good proof. A gap that is open because of a result takes only its follow-up test, done after that result. When a page asked for the same test again ("repeat the colonoscopy in 3 years"), only that test closes the gap, and the patient's message names only that test. Sign when every open gap has a decision.
 6. **Export.** A gap list to print for the chart, a worklist across all patients (with CSV), the patient's message to copy, and a FHIR R4 Bundle. The app sends nothing and orders nothing.
 
 <p>
@@ -108,27 +108,29 @@ Eight made-up patients in [`app/test-data/charts/`](app/test-data/charts/), 4 or
 | Denise, 46 | A mammogram that asked for more pictures, a Pap dated only "2023" |
 | Robert, 74 | Ulcerative colitis, so the usual colon schedule does not fit |
 
-We ran [`app/scripts/eval.py`](app/scripts/eval.py) against the live API with the final rules and every page read fresh, twice, on December 17, 2026. A second M1 call (the judge) reads the pages and says whether each line is supported.
+We ran [`app/scripts/eval.py`](app/scripts/eval.py) against the live API with every page read fresh, twice, on December 17, 2026. A second M1 call (the judge) reads the pages and says whether each line is supported.
 
 | | Run 1 | Run 2 |
 |---|---|---|
-| Right answers | 96 of 96 | 96 of 96 |
+| Right answers | 92 of 96 | 96 of 96 |
 | Open gaps closed by mistake | 0 | 0 |
-| Planted reasons named | 13 of 13 | 13 of 13 |
-| Lines the judge did not support | 0 of 37 | 1 of 37 |
+| Planted reasons named | 12 of 13 | 13 of 13 |
+| Lines the judge did not support | 1 of 41 | 0 of 37 |
 
 Two more sets, each run once with the same rules:
 
 | | Right answers | Closed by mistake | Planted reasons | Lines not supported |
 |---|---|---|---|---|
-| [4 charts first held out](app/test-data/held-out/): shorthand, dictation, portal messages | 48 of 48 | 0 | 6 of 6 | 1 of 16 |
+| [4 charts first held out](app/test-data/held-out/): shorthand, dictation, portal messages | 46 of 48 | 0 | 6 of 6 | 0 of 18 |
 | [4 hard charts](app/test-data/hard/): abnormal results in passing, old numbers, misleading words, a very long page | 48 of 48 | 0 | 9 of 9 | 0 of 25 |
 
-The first-held-out charts were written after the first version of the code. Later fixes were checked against them and against the hard charts, so neither set is unseen any more. These numbers show that the app does what we built it to do on charts we wrote. They do not show how often it is right on real ones. Runs differ. An earlier run, hours before and without the last small fixes, scored 93 of 96 because Text to JSON returned two facts in a new shape. Those three gaps went to a person, and none closed. We read both lines the judge rejected here, and we think the judge is wrong on both: it called an A1c of 6.6 prediabetes, and it did not accept that a clinician must settle a test with no exact date. On earlier runs it rejected up to 5 lines in a run. Some of those were real mistakes, and we fixed them.
+The first-held-out charts were written after the first version of the code. Later fixes were checked against them and against the hard charts, so neither set is unseen any more. These numbers show that the app does what we built it to do on charts we wrote. They do not show how often it is right on real ones.
+
+**Runs differ, because Text to JSON does not read a page the same way every time.** Run 1 filed the line "Labs today: pending." as a diabetes history, so four diabetes rules went to a person. On the shorthand chart it marked two tests as reported by the patient, so they went to a person too. All 6 wrong answers in these runs went to a person, and none closed a gap. The judge rejected one line, and it was right: "Return in 3 months" had been read as a repeat of the A1c. We fixed that after these runs. `npm test` covers the fix, a new live run does not. On earlier runs the judge rejected up to 5 lines in a run. Some of those were real mistakes, and we fixed them.
 
 A chart of 4 or 5 pages costs about **$0.05** and takes about 9 to 12 seconds: one Text to JSON request ($0.05) and less than a cent of M1. Longer charts add one request for about every 3 full pages. A very long page is read in parts, never cut off. Checking again with the pages cached costs only M1.
 
-There are also 1,773 offline checks (`npm test`, no keys needed): 820 charts written to fool the app, which must stay open, 425 everyday ones, which must be answered, and 528 other checks of dates, rules, exports and hard wordings. On top of that, [`tests/mixed.ts`](app/tests/mixed.ts) builds 17,160 lines: findings next to normal-sounding words for each test, and 96 sentences that only sound like a refusal. None of them reads as normal or as a refusal. That file tests how one line is read, with the facts already right. It does not test whole charts.
+There are also 1,781 offline checks (`npm test`, no keys needed): 820 charts written to fool the app, which must stay open, 425 everyday ones, which must be answered, and 536 other checks of dates, rules, exports and hard wordings. On top of that, [`tests/mixed.ts`](app/tests/mixed.ts) builds 17,160 lines: findings next to normal-sounding words for each test, and 96 sentences that only sound like a refusal. None of them reads as normal or as a refusal. That file tests how one line is read, with the facts already right. It does not test whole charts.
 
 Full output: [run 1](app/eval/RESULTS-run-1.md), [run 2](app/eval/RESULTS.md), [held-out charts](app/eval/HELDOUT.md), [hard charts](app/eval/HARD.md). The same team wrote the charts and the answers, so this is a smoke test, not validation.
 
@@ -137,6 +139,7 @@ What testing fixed along the way:
 - **A list of bad words is not enough.** The first version looked for abnormal words and took the rest as normal. In our own review with AI-written trick charts, it closed 217 of 239 that should stay open. "Cecal ulcer biopsied, diverticulosis" has no bad word on any list. So a result now counts as normal only when plain code knows every word in it.
 - **Knowing a word does not make it harmless.** The next review still closed 62 of 90 new trick charts, and all 21 with a wrong or empty read: "no effusion, 14 mm solid nodule" had only known words and a "no". Finding words are no longer known words, a "no" counts only for what the test looks for, printed reference ranges are taken out first, and a report with no result goes to a person. Then we built the mixed lines.
 - **Each new review still found wording that closes a gap.** The third one closed 52 of 114 charts with the facts read right, and 41 of 60 with a wrong or empty read: "hysterectomy for abnormal Pap smears", "declined colonoscopy, agreeable to Cologuard", "3 polyps removed" on the line below the test. So refusals, surgeries and the lines below a test now work the same way as results: only known words pass. On our own next list, 10 of 49 closed on the first run. On the last review's list, 10 of 62 closed, and 28 of 77 everyday charts went to a person or stayed due when they should have been answered. We fixed most of these, and that list now gives 2 and 9. What is left is under Known limits. **Expect new wording to get through, and keep a person checking the closed gaps too.**
+- **A stool test is not a repeat colonoscopy.** A letter asked for another colonoscopy after polyps, and the message to the patient offered "a colonoscopy or a stool test". Now the message, the draft order and the close form name only the test that was asked for.
 - **"Declined" is a strong word.** "Has never refused a colonoscopy" was read as a refusal. Now the label and the words must both say that this patient said no to this test, and "not today" or "yes to the stool test" is not a no.
 - **Two pages, one colonoscopy.** A list said the next one was due in 2032, the letter said in 3 years, and on one read the list won. Now the soonest date counts.
 - **The same chart can be read two ways.** On one fresh read, "Hepatitis C antibody: REACTIVE" came back as a diagnosis instead of a test, and that closed the gap. Now the words on the page decide, not the label: a result is never a diagnosis, and a surgery only closes a gap when the page says what was removed. This is why the eval has a run with nothing cached.

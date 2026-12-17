@@ -57,7 +57,7 @@ export function toFhirBundle(chart: Chart) {
 /** One draft order per test. When the rule leaves a choice (colonoscopy or stool test), the order names the choice and has no code. */
 function ordersFor(g: Gap) {
   const rule = ruleFor(g.rule);
-  const keys = rule.needsAll ? (g.missing.length ? g.missing : rule.counts.map((c) => c.test)) : rule.counts.length === 1 ? [rule.counts[0].test] : null;
+  const keys = rule.needsAll ? (g.missing.length ? g.missing : rule.counts.map((c) => c.test)) : g.again ? [g.again] : rule.counts.length === 1 ? [rule.counts[0].test] : null;
   return keys ? keys.map((k) => ({ text: testName(k), coding: rules().tests[k].code })) : [{ text: `${rule.name}: ${rule.offer}`, coding: undefined }];
 }
 

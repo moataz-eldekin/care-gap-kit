@@ -230,6 +230,8 @@ export type Gap = {
   mentions: string[];
   /** The tests still missing, when a rule needs more than one. */
   missing: string[];
+  /** A page asked for this very test again, sooner than the rule. Another kind of test does not settle it. */
+  again?: string;
   /** Open because of a result: only a follow-up test done after this day closes it. */
   followUp?: { after: string | null };
   /** The last test that did not close the gap: proof has to be newer than this. */

@@ -305,7 +305,7 @@ function GapCard({ gap, note, info, mentions, flags, selected, onPick, readOnly,
   const open = gap.status === "due" || gap.status === "look";
   const shown = [...new Set([...gap.mentions, ...flags.flatMap((f) => f.mentions)])].map((id) => mentions.get(id)).filter((x): x is Mention => Boolean(x));
   const [action, setAction] = useState<DecisionAction | "">(gap.decision?.action ?? "");
-  const proof = (gap.followUp ? info?.afterResult : info?.proof) ?? [];
+  const proof = ((gap.followUp ? info?.afterResult : info?.proof) ?? []).filter((p) => gap.followUp || !gap.again || p.test === gap.again);
   const [test, setTest] = useState(gap.decision?.test ?? (proof.length === 1 ? proof[0].test : ""));
   const bothMissing = Boolean(info?.needsAll && gap.missing.length > 1);
   const [bothDone, setBothDone] = useState(gap.decision?.action === "close");
