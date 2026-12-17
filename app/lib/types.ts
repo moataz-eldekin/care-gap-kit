@@ -171,6 +171,8 @@ export type Mention = {
   repeatOn?: When | null;
   /** The page asks for a repeat and plain code cannot tell when. */
   repeatUnclear?: boolean;
+  /** The page lets another test do, or asks for two together: "repeat colonoscopy or CT colonography". */
+  repeatChoice?: boolean;
   /** What plain code made of the result (lib/results.ts). Only "normal" closes a gap. */
   reading?: "normal" | "abnormal" | "unclear" | "none";
   readingNote?: string;
@@ -252,7 +254,7 @@ export type Gap = {
  * history          the patient's history changes or may change the rule
  * missing_fact     the chart lacks a fact the rule needs (pack-years, BMI, sex)
  * ordered          ordered, with no result in the chart
- * old_decline      declined more than a year ago
+ * old_decline      declined more than a year ago, or a different test was declined
  * shorter_repeat   the clinician asked for it sooner than the rule
  * someone_else     the test on the page was a relative's
  * hospice          the patient is in hospice

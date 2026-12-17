@@ -9,7 +9,7 @@
      "document_type": "Office Visit Note",
      "date_of_service": "2024-10-22",
      "doc_kind": "visit_note",
-     "author": "Priya Raman, MD, Family Medicine",
+     "author": "Priya Raman, MD",
      "facility": "LAKEVIEW FAMILY HEALTH"
     },
     {
@@ -39,7 +39,7 @@
      "document_type": "Office Visit Note",
      "date_of_service": "2025-11-03",
      "doc_kind": "visit_note",
-     "author": "Priya Raman, MD, Family Medicine",
+     "author": "Priya Raman, MD",
      "facility": "LAKEVIEW FAMILY HEALTH"
     }
    ],
@@ -55,7 +55,33 @@
      "incomplete": false,
      "reporter": "record",
      "for_other": null,
-     "quote": "Colonoscopy ordered today, referral sent to Lakeview GI"
+     "quote": "Colonoscopy ordered today, referral sent to Lakeview GI."
+    },
+    {
+     "page": 1,
+     "test": "pap",
+     "written": "Pap and HPV co-test up to date (05/2023)",
+     "status": "done",
+     "date": "05/2023",
+     "result": null,
+     "repeat": null,
+     "incomplete": false,
+     "reporter": "record",
+     "for_other": null,
+     "quote": "Pap and HPV co-test up to date (05/2023)."
+    },
+    {
+     "page": 1,
+     "test": "hpv",
+     "written": "Pap and HPV co-test up to date (05/2023)",
+     "status": "done",
+     "date": "05/2023",
+     "result": null,
+     "repeat": null,
+     "incomplete": false,
+     "reporter": "record",
+     "for_other": null,
+     "quote": "Pap and HPV co-test up to date (05/2023)."
     },
     {
      "page": 1,
@@ -68,33 +94,7 @@
      "incomplete": false,
      "reporter": "patient",
      "for_other": "Brother",
-     "quote": "Brother had a colonoscopy in 2023 with two polyps removed"
-    },
-    {
-     "page": 1,
-     "test": "pap",
-     "written": "Pap and HPV co-test up to date (05/2023)",
-     "status": "done",
-     "date": "05/2023",
-     "result": null,
-     "repeat": null,
-     "incomplete": false,
-     "reporter": "record",
-     "for_other": null,
-     "quote": "Pap and HPV co-test up to date (05/2023)"
-    },
-    {
-     "page": 1,
-     "test": "hpv",
-     "written": "Pap and HPV co-test up to date (05/2023)",
-     "status": "done",
-     "date": "05/2023",
-     "result": null,
-     "repeat": null,
-     "incomplete": false,
-     "reporter": "record",
-     "for_other": null,
-     "quote": "Pap and HPV co-test up to date (05/2023)"
+     "quote": "Brother had a colonoscopy in 2023 with two polyps removed."
     },
     {
      "page": 2,
@@ -107,7 +107,7 @@
      "incomplete": false,
      "reporter": "record",
      "for_other": null,
-     "quote": "Digital screening mammogram, both breasts, with tomosynthesis"
+     "quote": "BI-RADS 1, negative. Routine screening mammogram in 2 years."
     },
     {
      "page": 3,
@@ -120,7 +120,7 @@
      "incomplete": false,
      "reporter": "record",
      "for_other": null,
-     "quote": "Pap test result: Negative for intraepithelial lesion or malignancy"
+     "quote": "Pap test result: Negative for intraepithelial lesion or malignancy."
     },
     {
      "page": 3,
@@ -133,7 +133,7 @@
      "incomplete": false,
      "reporter": "record",
      "for_other": null,
-     "quote": "High-risk HPV: Not detected"
+     "quote": "High-risk HPV: Not detected."
     },
     {
      "page": 4,
@@ -146,7 +146,7 @@
      "incomplete": false,
      "reporter": "patient",
      "for_other": null,
-     "quote": "she never heard from the GI office about the test we talked about"
+     "quote": "never heard from the GI office about the test we talked about"
     },
     {
      "page": 4,
@@ -159,7 +159,7 @@
      "incomplete": false,
      "reporter": "record",
      "for_other": null,
-     "quote": "Hepatitis C antibody nonreactive, 06/2019"
+     "quote": "Hepatitis C antibody nonreactive, 06/2019."
     }
    ],
    "history": [
@@ -168,8 +168,8 @@
      "item": "hepatitis_c",
      "state": "ruled_out",
      "for_other": null,
-     "written": "Hepatitis C antibody nonreactive, 06/2019",
-     "quote": "Hepatitis C antibody nonreactive, 06/2019"
+     "written": "Hepatitis C antibody nonreactive",
+     "quote": "Hepatitis C antibody nonreactive, 06/2019."
     }
    ],
    "smoking": [
@@ -180,7 +180,7 @@
      "packs_per_day": null,
      "years": null,
      "quit": null,
-     "quote": "Social history: Never smoker"
+     "quote": "Never smoker. One glass of wine on weekends."
     },
     {
      "page": 4,
@@ -189,19 +189,19 @@
      "packs_per_day": null,
      "years": null,
      "quit": null,
-     "quote": "Social history: Never smoker"
+     "quote": "Never smoker."
     }
    ],
    "bmi": [
     {
      "page": 1,
      "value": 24.1,
-     "quote": "BMI 24.1"
+     "quote": "BMI 24.1."
     },
     {
      "page": 4,
      "value": 24.3,
-     "quote": "BMI 24.3"
+     "quote": "BMI 24.3."
     }
    ]
   }
@@ -211,7 +211,7 @@
    "notes": [
     {
      "gap": "G1",
-     "text": "Colorectal cancer screening is due: no colonoscopy or stool test is on record. Colonoscopy was ordered October 22, 2024 with no result returned. A 2023 colonoscopy in the visit note belongs to the patient's brother and does not count."
+     "text": "No colonoscopy or stool test is recorded. Colonoscopy was ordered October 22, 2024 with no result on file. A 2023 colonoscopy in the visit note belongs to the patient's brother and does not count."
     }
    ],
    "messages": [

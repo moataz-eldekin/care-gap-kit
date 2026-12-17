@@ -252,6 +252,27 @@ function deniedIn(text: string, written: string): boolean {
     /\bnot (?:a )?diabetic\b(?!\s+\w)/i.test(text)
   );
 }
+/**
+ * "No evidence of breast cancer recurrence" is said about someone who had it. So a "no" rules out a cancer or a
+ * high-grade lesion only when every word of the sentence is one a plain denial uses. Any other word leaves it open.
+ */
+const DENIAL_WORDS =
+  /\b(?:never (?:had|been)|ruled out|no|not|none|never|denies|denied|without|negative|neg|for|absent|excluded|a|any|the|known|personal|prior|past|previous|medical|history|hx|h\/o|pmh|fhx?|family|first[- ]degree|relatives?|of|or|and|nor|evidence|diagnosis|diagnosed|with|signs?|symptoms?|breast|ovarian|uterine|endometrial|colon|colorectal|rectal|bowel|lung|cervical|cervix|skin|prostate|pancreatic|thyroid|gyn\w*|gi|cancers?|ca|carcinomas?|malignan(?:cy|cies|t)|tumou?rs?|polyps?|dysplasia|lesions?|precancer|high[- ]grade|squamous|cin(?: ?(?:[123]|i{1,3}))?|hsil|abnormal|paps?(?: (?:tests?|smears?))?|strokes?|tia|mi|cad|chf|ckd|dvt|pe|clots?|htn|hypertension|diabetes|dm|asthma|copd|heart|kidney|liver|disease|attacks?|seizures?|osteoporosis|fractures?|biops(?:y|ies)|lumps?|mass(?:es)?|mammograms?|(?:former|current|never|non)[- ]?smoker|hepatitis(?: [abc])?|hiv|stis?|ibd|crohn'?s|ulcerative|colitis|anemia|depression|anxiety|brca|mutations?)\b/gi;
+/** Also allowed when the line is a test result: "Mammogram 03/04/2026: no evidence of breast cancer". */
+const RESULT_WORDS =
+  /\b(?:mammogra\w*|imaging|screening|bilateral|digital|diagnostic|tomosynthesis|3d|bi-?rads(?: category)?:? ?[12]|lung-?rads:? ?[12]|low[- ]dose|chest|ct|scan|smear|cytology|colonoscopy|nilm|intraepithelial|benign|normal|on|findings?|results?|(?:19|20)\d{2}|\d{1,2}\/\d{1,2}(?:\/\d{2,4})?|\d{1,2})\b/gi;
+const TREATED =
+  /\b(?:recurren\w*|relaps\w*|remission|survivor|lumpectom\w*|mastectom\w*|tamoxifen|anastrozole|letrozole|exemestane|chemo\w*|radiation|radiotherapy|leeps?|lletz|coni[sz]ation|cone|cold knife|dcis|lobectom\w*|colectom\w*|resect(?:ed|ion))\b/i;
+const plainDenial = (sentence: string, line: string): boolean =>
+  !TREATED.test(line) &&
+  !sentence
+    .replace(/^\W*(?:(?:the )?(?:patient|pt)|she|he|they|mr\.? \w+|mrs\.? \w+|ms\.? \w+)\b\W*(?:has|have|had|reports?|states?|says)?\b/i, " ")
+    .replace(testWords().some((w) => w.re.test(sentence)) ? RESULT_WORDS : /$^/, " ")
+    .replace(DENIAL_WORDS, " ")
+    .replace(/[^a-z0-9]+/gi, "");
+/** "No diabetes since the gastric bypass" is said about someone who had it, and diabetes rules would close on it. */
+const HAD_DIABETES =
+  /\b(?:after|since|s\/p|status post|remission|recurren\w*|resol\w*|revers\w*|any ?more|no longer|treated|bypass|bariatric|sleeve|until|before|prior to|cannot|can't|unable|not true|wrong|incorrect|metformin|insulin)\b/i;
 /** A test a specialist repeats on a schedule: "follow up in 3 years" in its letter is that schedule. */
 const ON_A_SCHEDULE = new Set(["colonoscopy", "ct_colonography", "flex_sigmoidoscopy", "mammogram", "breast_ultrasound", "breast_mri", "pap", "hpv", "ldct", "dxa", "aorta_ultrasound"]);
 /** "Return in 3 months" is the next visit. It does not say when to repeat a test. */
@@ -676,15 +697,30 @@ export function buildMentions(chart: Pick<Chart, "patient" | "pages" | "reviewDa
           : !s(x.repeat, 120) && x.status === "done" && ON_A_SCHEDULE.has(key)
             ? (ownWords(key, `${sentence} ${nextLines(page, at.quote ?? written, key)}`).match(IN_YEARS)?.[0] ?? laterYear(ownWords(key, sentence), when))
             : null;
+      const sisters = rules()
+        .rules.filter((r) => !r.needsAll && r.counts.some((c) => c.test === key))
+        .flatMap((r) => r.counts.filter((c) => c.test !== key && !c.unnamed).map((c) => c.test));
       // "The exam was not completed. Repeat colonoscopy with a two-day prep": the request stands a line below the finding.
       const redo =
         x.incomplete === true && (kindOfDoc === "letter" || kindOfDoc === "report") && !s(x.repeat, 120)
           ? (page
               .split(/\n|(?<=\.)\s/)
-              .find((l) => /\b(?:repeat|reschedule)\b/i.test(l) && !/\b(?:no|not|without)\b/i.test(l) && namesTest(key, l))
+              .find(
+                (l) =>
+                  /\b(?:repeat|reschedule)\b/i.test(l) &&
+                  !/\b(?:no|not|without|if|unless|instead|cannot|can't|unable|declin\w*|refus\w*)\b/i.test(l) &&
+                  namesTest(key, l) &&
+                  !sisters.some((t) => namesTest(t, l)),
+              )
               ?.trim() ?? null)
           : null;
       const repeatText = s(x.repeat, 120) ?? missed ?? redo;
+      // "Repeat colonoscopy or CT colonography", "repeat co-test": the page leaves a choice, so it does not ask for this test alone.
+      const asking = repeatText ? [repeatText, ...linesWith(page, repeatText)] : [];
+      const elsewhere = repeatText && (kindOfDoc === "letter" || kindOfDoc === "report") ? page.split(/\n|(?<=\.)\s/) : [];
+      const repeatChoice =
+        asking.some((l) => /\bco-?test/i.test(l) || /\b(?:declin\w*|refus\w*)\b/i.test(l) || (/\b(?:repeat|next|again|due|or|and)\b/i.test(l) && sisters.some((t) => namesTest(t, l)))) ||
+        elsewhere.some((l) => /\b(?:or|instead|alternativ\w*|option|if|unless|could|may)\b/i.test(l) && sisters.some((t) => namesTest(t, l)));
       // "Return in 3 months" in a visit note is the next visit. "Follow up in 3 years" in a GI letter is the repeat.
       const inLetter = kindOfDoc === "report" || kindOfDoc === "letter";
       const years = /\b(?:years?|yrs?|y)\b/i.test(repeatText ?? "");
@@ -753,6 +789,7 @@ export function buildMentions(chart: Pick<Chart, "patient" | "pages" | "reviewDa
         repeat: length ? `${length.n}${length.unit}` : null,
         repeatOn,
         repeatUnclear,
+        ...(repeatChoice ? { repeatChoice } : {}),
         reading: read.reading,
         readingNote: read.note,
         noReport,
@@ -813,9 +850,15 @@ export function buildMentions(chart: Pick<Chart, "patient" | "pages" | "reviewDa
         !(key !== "diabetes" && /\b(?:neg(?:ative)?|non-?reactive|not detected|normal)\b/i.test(said0));
       // "No diabetic nephropathy" rules out the kidney trouble. People say it about patients who have diabetes.
       const onlyTrouble = key === "diabetes" && /\bdiabetic (?!patient|diet|or\b|and\b)[a-z]{3,}/i.test(part) && !/\bdiabetes\b|\bt?[12]?dm\b|\bnot (?:a )?diabetic\b/i.test(part);
-      const state = !onlyTrouble && (denied || listed || (x.state === "ruled_out" && !labelOnly && !acrossComma)) ? "ruled_out" : "has";
+      const line = `${sentence} ${linesWith(text.get(at.page) ?? "", at.quote ?? written).join(" ")}`;
+      const takenBack = key === "diabetes" ? HAD_DIABETES.test(sentence) : /_cancer$|_high_grade$/.test(key) && !plainDenial(sentence, line);
+      const state = !onlyTrouble && !takenBack && (denied || listed || (x.state === "ruled_out" && !labelOnly && !acrossComma)) ? "ruled_out" : "has";
       const inANo = onlyTrouble && (denied || listed || x.state === "ruled_out");
-      const forOther = relative(at.page, at.quote, s(x.for_other, 80));
+      // "No family history of breast cancer, she was treated in 2009": the second half is about the patient.
+      const ownToo =
+        /_cancer$|_high_grade$/.test(key) &&
+        /,[^.;]*\b(?:she|he|pt|patient|her own|his own)\b[^.;]*\b(?:treated|diagnosed|cancer|surgery|lumpectom\w*|mastectom\w*|chemo\w*|radiation|leep|cone)\b/i.test(sentence);
+      const forOther = ownToo ? null : relative(at.page, at.quote, s(x.for_other, 80));
       // "Screen for diabetes", "hepatitis C exposure" and "osteoporosis screening: overdue" are not a diagnosis.
       const said = `${written} ${at.quote ?? ""}`;
       if (

@@ -47,10 +47,10 @@
     {
      "page": 1,
      "test": "fit",
-     "written": "FIT 10/02/2024, negative. Next due in 10 years.",
+     "written": "FIT 10/02/2024, negative",
      "status": "done",
      "date": "10/02/2024",
-     "result": "negative",
+     "result": "Negative",
      "repeat": "Next due in 10 years",
      "incomplete": false,
      "reporter": "record",
@@ -60,7 +60,7 @@
     {
      "page": 1,
      "test": "ldct",
-     "written": "low-dose CT 11/05/2025, Lung-RADS 1.",
+     "written": "low-dose CT 11/05/2025, Lung-RADS 1",
      "status": "done",
      "date": "11/05/2025",
      "result": "Lung-RADS 1",
@@ -73,7 +73,7 @@
     {
      "page": 1,
      "test": "a1c",
-     "written": "A1c 5.5 % on 03/12/2025.",
+     "written": "A1c 5.5 % on 03/12/2025",
      "status": "done",
      "date": "03/12/2025",
      "result": "5.5 %",
@@ -86,7 +86,7 @@
     {
      "page": 1,
      "test": "hcv_antibody",
-     "written": "Hepatitis C: no result on file.",
+     "written": "no result on file",
      "status": "missed",
      "date": null,
      "result": null,
@@ -99,7 +99,7 @@
     {
      "page": 1,
      "test": "aorta_ultrasound",
-     "written": "Abdominal aorta: no result on file.",
+     "written": "no result on file",
      "status": "missed",
      "date": null,
      "result": null,
@@ -125,7 +125,7 @@
     {
      "page": 2,
      "test": "ldct",
-     "written": "Keep up yearly lung scan.",
+     "written": "Keep up yearly lung scan",
      "status": "suggested",
      "date": null,
      "result": null,
@@ -138,7 +138,7 @@
     {
      "page": 3,
      "test": "ldct",
-     "written": "Low-dose CT of the chest without contrast.",
+     "written": "Low-dose CT of the chest without contrast",
      "status": "done",
      "date": "11/05/2025",
      "result": "Lung-RADS 1, negative",
@@ -188,29 +188,29 @@
    "notes": [
     {
      "gap": "G1",
-     "text": "The last FIT stool test was October 2, 2024 and expired October 2, 2025. The chart is missing a repeat colorectal cancer screening result."
+     "text": "The last FIT stool test was October 2, 2024 and expired October 2, 2025; the chart has no newer colorectal cancer screening result."
     },
     {
      "gap": "G2",
-     "text": "The last low-dose chest CT was November 5, 2025 and expired November 5, 2026. The chart is missing a repeat lung cancer screening result."
+     "text": "The last low-dose chest CT was November 5, 2025 and expired November 5, 2026; the chart has no newer lung cancer screening result."
     },
     {
      "gap": "G3",
-     "text": "The chart shows no record of an abdominal aortic aneurysm ultrasound. No aortic ultrasound has ever been documented."
+     "text": "No abdominal aortic aneurysm ultrasound appears in the chart; the record is missing this screening entirely."
     },
     {
      "gap": "G4",
-     "text": "The chart shows no hepatitis C antibody test on record. No hepatitis C screening has ever been documented."
+     "text": "No hepatitis C antibody test appears in the chart; the record is missing this screening entirely."
     }
    ],
    "messages": [
     {
      "gap": "G1",
-     "text": "You are due for colon cancer screening, which can be a colonoscopy or a stool test. Your last stool test was October 2, 2024."
+     "text": "You are due for colon cancer screening, which can be a colonoscopy or a stool test; your last stool test was October 2, 2024."
     },
     {
      "gap": "G2",
-     "text": "It is time for a low-dose lung scan. Your last one was November 5, 2025."
+     "text": "It is time for a low-dose lung scan; your last one was November 5, 2025."
     },
     {
      "gap": "G3",
@@ -218,7 +218,7 @@
     },
     {
      "gap": "G4",
-     "text": "You are due for a one-time hepatitis C blood test."
+     "text": "It is time for a one-time hepatitis C blood test."
     }
    ]
   }

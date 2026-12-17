@@ -36,7 +36,8 @@ const low = (key: string): string => {
   const n = testName(key);
   return /^[A-Z][a-z]/.test(n) && !n.startsWith("Pap") ? n[0].toLowerCase() + n.slice(1) : n;
 };
-const an = (s: string) => `${/^[aeiou]/i.test(s) ? "an" : "a"} ${s}`;
+/** "an A1c", "an HPV test", "a urine albumin". */
+export const an = (s: string) => `${/^(?:[aei]|o(?!ne)|u(?!rin)|hpv\b|hcv\b|ldct\b|mri\b)/i.test(s) ? "an" : "a"} ${s}`;
 const lengthText = (l: string): string => {
   const m = l.match(/^(\d+)([dwmy])$/);
   const word = m ? { d: "day", w: "week", m: "month", y: "year" }[m[2] as Unit] : "";
@@ -524,8 +525,17 @@ function decide(rule: Rule, counts: Rule["counts"], f: Facts, asked: { test?: st
   // The page asked for this very test again and it is late: another kind of test in between does not settle it.
   const late = recall && recall.covers !== "yes" && !covers.some((c) => c.m.key === recall.m.key && c.m.when && !loose(c.m) && day(c.m) > day(recall.m)) ? recall : undefined;
   // So did the report of one that could not be finished: "Repeat colonoscopy with a two-day prep".
-  const unfinished = partial.filter((m) => (m.repeat || m.repeatOn || m.repeatUnclear) && !whole.some((x) => x.key === m.key && day(x) > day(m))).pop();
-  asked.test = late?.m.key ?? unfinished?.key;
+  // A test that lasts longer settles it: a normal colonoscopy after a stool sample the lab could not use.
+  const lasts = (key: string) => {
+    const every = counts.find((c) => c.test === key && !c.unnamed)?.every;
+    return every ? add("2000-01-01", every) : "";
+  };
+  const settled = (m: Mention) => whole.some((x) => x.when && !loose(x) && day(x) > day(m) && (x.key === m.key || lasts(x.key) > lasts(m.key)));
+  const unfinished = partial.filter((m) => (m.repeat || m.repeatOn || m.repeatUnclear) && !settled(m)).pop();
+  const request = late?.m ?? unfinished;
+  // "Repeat co-test in 1 year", or the same request on two tests of one day, asks for both.
+  const onlyOne = request && !request.repeatChoice && !settled(request) && !done.some((x) => x.key !== request.key && day(x) === day(request) && (x.repeat || x.repeatOn || x.repeatUnclear));
+  asked.test = onlyOne ? request.key : undefined;
   if (recall && recall.covers !== "yes") {
     const other = covers.find((c) => c.covers === "yes" && c.m.key !== recall.m.key);
     if (other && !covers.some((c) => c.covers === "yes" && c.m.key === recall.m.key))
@@ -549,6 +559,14 @@ function decide(rule: Rule, counts: Rule["counts"], f: Facts, asked: { test?: st
 
   if (best) {
     const m = best.m;
+    if (unfinished && asked.test === unfinished.key && m.key !== unfinished.key && day(m) > day(unfinished))
+      return {
+        status: "look",
+        why: `The ${low(unfinished.key)} of ${whenText(unfinished.when)} was not completed and its report asks for another one (${f.where(unfinished)}). The chart shows ${an(low(m.key))} (${whenText(m.when)}) instead. A clinician decides if that is enough.`,
+        next: null,
+        ms: [unfinished, m],
+        flags: [incomplete(unfinished, f)],
+      };
     const said = `${name(m)} ${m.when ? whenText(m.when) : "(no date, one time is enough)"}${m.result ? `, ${m.result.replace(/[.\s]+$/, "")}` : ""} (${f.where(m)})`;
     if (best.why) flags.push(best.why);
     if (murky)
@@ -628,10 +646,18 @@ function decide(rule: Rule, counts: Rule["counts"], f: Facts, asked: { test?: st
   const latest = plans[plans.length - 1];
   const exact = [...plans].reverse().find((m) => !m.noted && m.when && m.when.from === m.when.to);
   const plan = latest && exact && (latest.noted || latest.when!.from < latest.when!.to) ? exact : latest;
-  const no = inRule
-    .filter((m) => m.status === "declined" && !m.weak && day(m) >= lastDay)
-    .sort(byDate)
-    .pop();
+  const refused = inRule.filter((m) => m.status === "declined" && !m.weak && day(m) >= lastDay).sort(byDate);
+  // A no to a stool test is not a no to the colonoscopy a page asked for.
+  const named = (m: Mention) => !asked.test || m.key === asked.test || counts.some((c) => c.test === m.key && c.unnamed);
+  const no = refused.filter(named).pop();
+  const otherNo = refused.filter((m) => !named(m)).pop();
+  if (otherNo)
+    flags.push({
+      kind: "old_decline",
+      severity: "low",
+      text: `The patient declined ${an(low(otherNo.key))}, ${whenText(otherNo.when)} (${f.where(otherNo)}). The page asked for ${an(low(asked.test!))}, which is a different test.`,
+      ms: [otherNo],
+    });
   const planDay = latest ? day(latest) : "";
   const lastText = last
     ? `The last one that counts was ${an(low(last.m.key))}, ${whenText(last.m.when)} (${f.where(last.m)})${last.until ? `; it ran out ${longDay(last.until)}` : ""}.${last.why?.kind === "shorter_repeat" ? (last.m.repeatOn ? ` The page asked for the next one in ${whenText(last.m.repeatOn)}.` : ` The page asked for a repeat in ${lengthText(last.m.repeat!)}.`) : ""}${between ? ` ${an(low(between.m.key)).replace(/^a/, "A")} came after it, ${whenText(between.m.when)}, and is a different test.` : ""}`

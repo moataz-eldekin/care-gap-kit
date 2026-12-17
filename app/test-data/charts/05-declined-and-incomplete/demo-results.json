@@ -60,7 +60,7 @@
     {
      "page": 1,
      "test": "mammogram",
-     "written": "offered a mammogram today. Patient declined",
+     "written": "Breast cancer screening: offered a mammogram today. Patient declined",
      "status": "declined",
      "date": "this visit",
      "result": null,
@@ -81,20 +81,20 @@
      "incomplete": false,
      "reporter": "record",
      "for_other": null,
-     "quote": "DXA was ordered last fall. No report yet."
+     "quote": "DXA was ordered last fall. No report yet. Staff to check."
     },
     {
      "page": 2,
      "test": "colonoscopy",
-     "written": "Poor prep with solid stool in the left colon. The scope was advanced to the splenic flexure only.",
+     "written": "Poor prep with solid stool in the left colon. The scope was advanced to the splenic flexure only. The exam was not completed.",
      "status": "done",
      "date": "11/12/2025",
-     "result": "Poor prep, scope advanced to splenic flexure only. The exam was not completed.",
+     "result": "Poor prep with solid stool in the left colon. The scope was advanced to the splenic flexure only.",
      "repeat": "Repeat colonoscopy with a two-day prep",
      "incomplete": true,
      "reporter": "record",
      "for_other": null,
-     "quote": "Poor prep with solid stool in the left colon. The scope was advanced to the splenic flexure only."
+     "quote": "The scope was advanced to the splenic flexure only. The exam was not completed."
     },
     {
      "page": 3,
@@ -125,7 +125,7 @@
     {
      "page": 4,
      "test": "dxa",
-     "written": "DXA bone density, hip and spine.",
+     "written": "DXA bone density, hip and spine. Reason: screening.",
      "status": "ordered",
      "date": "10/14/2025",
      "result": null,
@@ -167,19 +167,19 @@
   }
  },
  "lines": {
-  "fa628bfa5d1c3d4a": {
+  "5b89b5a3cc45f1e6": {
    "notes": [
     {
      "gap": "G1",
-     "text": "The hepatitis C antibody test reads like the patient's own account in the visit note, and there is no report in the chart. A person must settle whether documented screening exists."
+     "text": "The hepatitis C antibody entry reads as the patient's own account (\"hepatitis C blood test years ago and it was fine\"), with no lab report in the chart. A clinician must settle whether documented screening exists."
     },
     {
      "gap": "G2",
-     "text": "The last colonoscopy that counts was May 2014 and ran out May 31, 2024. The November 12, 2025 colonoscopy does not count due to poor prep and incomplete exam."
+     "text": "The last completed colonoscopy was May 2014 and expired May 31, 2024. A repeat on November 12, 2025 was incomplete due to poor prep and does not count."
     },
     {
      "gap": "G3",
-     "text": "The chart shows no bone density scan. A bone density scan was ordered October 14, 2025, and the chart has no result."
+     "text": "No bone density scan is recorded. A bone density scan was ordered October 14, 2025, but no result is in the chart."
     }
    ],
    "messages": [

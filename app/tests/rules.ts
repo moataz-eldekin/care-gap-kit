@@ -8,7 +8,7 @@ import { runChecks } from "../lib/checks";
 import { worklistCsv } from "../lib/csv";
 import { cleanText, fallbackPatientLine, linesMessage, parseJson, patientFacts } from "../lib/explain";
 import { toFhirBundle } from "../lib/fhir";
-import { buildGaps } from "../lib/gaps";
+import { an, buildGaps } from "../lib/gaps";
 import { buildMentions, statusFrom } from "../lib/mentions";
 import { rules } from "../lib/rules";
 import { outreach, standing } from "../lib/status";
@@ -29,7 +29,7 @@ const eq = (name: string, got: unknown, want: unknown) => ok(name, JSON.stringif
 
 const REVIEW = "2026-12-14";
 type T = { test: string; line: string; status?: string; date?: string | null; result?: string | null; repeat?: string | null; incomplete?: boolean; reporter?: string; other?: string | null };
-type H = { item: string; line: string; state?: string; other?: string | null };
+type H = { item: string; line: string; words?: string; state?: string; other?: string | null };
 type S = { line: string; status?: string | null; py?: number | null; ppd?: number | null; years?: number | null; quit?: string | null };
 type P = { kind?: string; date?: string | null; type?: string; name?: string; dob?: string; tests?: T[]; history?: H[]; smoking?: S[]; bmi?: number[]; text?: string };
 const us = (d: string) => `${d.slice(5, 7)}/${d.slice(8)}/${d.slice(0, 4)}`;
@@ -66,7 +66,7 @@ function run(who: { age: number; sex?: string }, pages: P[]) {
         for_other: t.other ?? null,
         quote: t.line,
       });
-    for (const h of p.history ?? []) raw.history.push({ page: n, item: h.item, state: h.state ?? "has", for_other: h.other ?? null, written: h.line, quote: h.line });
+    for (const h of p.history ?? []) raw.history.push({ page: n, item: h.item, state: h.state ?? "has", for_other: h.other ?? null, written: h.words ?? h.line, quote: h.line });
     for (const s of p.smoking ?? [])
       raw.smoking.push({ page: n, status: s.status ?? null, pack_years: s.py ?? null, packs_per_day: s.ppd ?? null, years: s.years ?? null, quit: s.quit ?? null, quote: s.line });
     for (const b of p.bmi ?? []) raw.bmi.push({ page: n, value: b, quote: `BMI ${b}` });
@@ -486,14 +486,14 @@ const later = (line: string) =>
     DM,
     { kind: "visit_note", date: "2026-07-10", text: line, tests: [{ test: "a1c", line: "A1c was 6.8 % on 07/10/2026. Needs repeat labs", date: "07/10/2026", result: "6.8 %", repeat: "3 months" }] },
   ]);
-const cervix = (line: string, state = "ruled_out") =>
+const cervix = (line: string, state = "ruled_out", words = line) =>
   run({ age: 52, sex: "female" }, [
     {
       kind: "letter",
       text: "Total hysterectomy with removal of the cervix on 05/02/2016 for fibroids.",
       history: [
         { item: "hysterectomy_cervix_removed", line: "Total hysterectomy with removal of the cervix on 05/02/2016 for fibroids." },
-        { item: "cervical_high_grade", line, state },
+        { item: "cervical_high_grade", line, state, words },
       ],
     },
   ]);
@@ -501,11 +501,49 @@ is("a whole sentence that denies the lesion", cervix("She has no history of cerv
 is("a denial that is taken back", cervix("She has no history of cervical dysplasia until the 2014 biopsy."), "cervical", "look");
 is("a denial and a lesion on one line", cervix("She has no history of cervical dysplasia, CIN 3 treated in 2014."), "cervical", "look");
 is("a denial of something else first", cervix("She has no history of cervical polyps, cervical dysplasia treated in 2014."), "cervical", "look");
-const breast = (line: string, state = "ruled_out") =>
+const breast = (line: string, state = "ruled_out", words = line) =>
   run({ age: 56, sex: "female" }, [
-    { kind: "visit_note", history: [{ item: "breast_cancer", line, state }] },
+    { kind: "visit_note", history: [{ item: "breast_cancer", line, state, words }] },
     { kind: "report", date: "2026-03-04", tests: [{ test: "mammogram", line: "Screening mammogram 03/04/2026: BI-RADS 1, negative.", date: "03/04/2026", result: "BI-RADS 1, negative" }] },
   ]);
+// A "no" about someone who was treated, or one that is taken back, never takes her out.
+for (const line of [
+  "She has no history of cervical dysplasia, LEEP in 2014.",
+  "She has no history of cervical dysplasia apart from the 2014 LEEP.",
+  "It is not true that she has no history of cervical dysplasia.",
+  "We cannot confirm that she has no history of cervical dysplasia.",
+  "She has no evidence of cervical dysplasia after her 2014 cone biopsy.",
+  "No cervical dysplasia since treatment.",
+  "No cervical dysplasia on the last smear after LEEP.",
+  "No evidence of high-grade dysplasia at the margins of the cone.",
+  "Denies cervical dysplasia, records show LLETZ 2014.",
+  "No history of cervical dysplasia was documented, which is wrong.",
+])
+  for (const words of [line, /cervical dysplasia/i.exec(line)?.[0] ?? line])
+    is(`not a plain denial: ${line} [${words === line ? "line" : "words"}]`, cervix(line, "ruled_out", words), "cervical", "look");
+for (const line of ["No history of cervical dysplasia.", "No history of abnormal Pap smears, cervical dysplasia or cervical cancer.", "Denies any history of cervical dysplasia."])
+  is(`a plain denial: ${line}`, cervix(line), "cervical", "not_applicable");
+for (const line of [
+  "She has no evidence of breast cancer recurrence.",
+  "No evidence of breast cancer recurrence.",
+  "She has no breast cancer recurrence after her 2009 lumpectomy.",
+  "She has no history of breast cancer, DCIS treated in 2009.",
+  "No evidence of breast cancer at her 10 year visit, on tamoxifen.",
+  "No breast cancer on the right, left treated 2009.",
+  "No new breast cancer.",
+  "No family history of breast cancer, she was treated in 2009.",
+])
+  for (const words of [line, "breast cancer"]) is(`not a plain denial: ${line} [${words === line ? "line" : "words"}]`, breast(line, "ruled_out", words), "breast", "look");
+for (const line of [
+  "She has no history of breast cancer.",
+  "No personal history of breast cancer.",
+  "Denies personal or family history of breast, ovarian or colon cancer.",
+  "Breast cancer: No",
+  "No family history of breast cancer.",
+  "Patient denies any history of breast cancer or breast biopsy.",
+  "Mammogram 03/04/2026: no evidence of breast cancer.",
+])
+  is(`a plain denial: ${line}`, breast(line), "breast", "up_to_date");
 is("a whole sentence that denies a cancer", breast("She has no history of breast cancer."), "breast", "up_to_date");
 is("no breast biopsy is not no breast cancer", breast("She has no history of breast biopsy, breast cancer found in 2009."), "breast", "look");
 is("a lesion that was there", cervix("She has a history of cervical dysplasia.", "has"), "cervical", "look");
@@ -732,6 +770,56 @@ const redo = (repeat: string | null): P => ({
 });
 onlyColo("an unfinished one that asks for another", run(W, [redo("Repeat colonoscopy with a two-day prep.")]), "due");
 onlyColo("the same, with the request missed by the read", run(W, [redo(null)]), "due");
+const refusedFit: P = { date: "2026-10-01", tests: [{ test: "fit", line: "Patient declined FIT today", status: "declined", date: "this visit" }] };
+onlyColo("a refused stool test is not a refused colonoscopy", run(W, [recall, refusedFit]), "due");
+const twoDay = redo("Repeat colonoscopy with a two-day prep.");
+onlyColo("an unfinished one and a refused stool test", run(W, [twoDay, refusedFit]), "due");
+onlyColo("an unfinished one and a later stool test that still counts", run(W, [twoDay, stool("09/01/2026")]), "look");
+// The page leaves a choice, so every test that counts stays open.
+for (const line of [
+  "Repeat colonoscopy or CT colonography.",
+  "Patient declines repeat colonoscopy. Recommend CT colonography instead.",
+  "Repeat FIT yearly instead of colonoscopy.",
+  "CT colonography is an option if she cannot repeat the colonoscopy.",
+])
+  for (const repeat of [null, line]) {
+    const g = run(W, [{ ...redo(repeat), text: line }]).gap("colorectal");
+    ok(`the page leaves a choice: ${line} [${repeat ? "read" : "not read"}]`, g.status === "due" && g.again === undefined, `${g.status} ${g.again}`);
+  }
+const coTest = (repeat: string) =>
+  run(W, [
+    {
+      kind: "lab_result",
+      date: "2023-04-20",
+      tests: [
+        { test: "pap", line: "Pap test 04/14/2023: negative for intraepithelial lesion", date: "04/14/2023", result: "negative for intraepithelial lesion", repeat },
+        { test: "hpv", line: "HPV test 04/14/2023: not detected", date: "04/14/2023", result: "not detected", repeat },
+      ],
+      text: repeat,
+    },
+  ]).gap("cervical");
+for (const repeat of ["Repeat co-test in 1 year", "Repeat in 1 year"])
+  ok(`both tests asked for again: ${repeat}`, coTest(repeat).status === "due" && coTest(repeat).again === undefined, coTest(repeat));
+const lab: P = {
+  kind: "lab_result",
+  date: "2026-06-03",
+  tests: [{ test: "sdna_fit", line: "Cologuard 06/01/2026: sample could not be processed", date: "06/01/2026", incomplete: true, repeat: "Repeat Cologuard with a new kit" }],
+};
+is(
+  "a normal colonoscopy settles a lost stool sample",
+  run(W, [lab, { kind: "report", date: "2026-08-02", tests: [colo("Colonoscopy 08/01/2026, normal", { date: "08/01/2026", result: "normal" })] }]),
+  "colorectal",
+  "up_to_date",
+);
+for (const [words, want] of [
+  ["A1c blood sugar test", "an A1c blood sugar test"],
+  ["HPV test", "an HPV test"],
+  ["urine albumin", "a urine albumin"],
+  ["one-time test", "a one-time test"],
+  ["order", "an order"],
+  ["Pap test", "a Pap test"],
+])
+  eq(`the article for ${words}`, an(words), want);
 eq(
   "a colonoscopy done after the request ends it",
   run(W, [recall, { kind: "report", date: "2025-06-02", tests: [colo("Colonoscopy 06/02/2025: normal", { date: "06/02/2025", result: "normal" })] }]).gap("colorectal").again,

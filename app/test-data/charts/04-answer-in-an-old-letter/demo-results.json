@@ -26,7 +26,7 @@
      "page": 3,
      "patient_name": "Walter Kim",
      "dob": "1963-01-18",
-     "document_type": "Colonoscopy Report",
+     "document_type": "Letter",
      "date_of_service": "2022-04-20",
      "doc_kind": "letter",
      "author": "Omar Haddad, MD, Gastroenterology",
@@ -61,7 +61,7 @@
      "status": "done",
      "date": "04/14/2022",
      "result": null,
-     "repeat": "Next due 2032.",
+     "repeat": "Next due 2032",
      "incomplete": false,
      "reporter": "record",
      "for_other": null,
@@ -117,7 +117,7 @@
      "incomplete": false,
      "reporter": "record",
      "for_other": null,
-     "quote": "screening colonoscopy on April 14, 2022. The prep was good"
+     "quote": "screening colonoscopy on April 14, 2022"
     },
     {
      "page": 4,
@@ -125,20 +125,20 @@
      "written": "LOW-DOSE CT CHEST, LUNG CANCER SCREENING",
      "status": "done",
      "date": "06/09/2026",
-     "result": "Lung-RADS 2, benign appearance",
+     "result": "3 mm solid nodule, right upper lobe, unchanged. Lung-RADS 2, benign appearance",
      "repeat": "Continue annual screening with low-dose CT in 12 months",
      "incomplete": false,
      "reporter": "record",
      "for_other": null,
-     "quote": "Lung-RADS 2, benign appearance. Continue annual screening"
+     "quote": "Lung-RADS 2, benign appearance. Continue annual screening with low-dose CT in 12 months"
     },
     {
      "page": 5,
      "test": "a1c",
-     "written": "Hemoglobin A1c 6.6 H",
+     "written": "Hemoglobin A1c 6.6",
      "status": "done",
      "date": "01/27/2026",
-     "result": "6.6 H",
+     "result": "6.6 %",
      "repeat": null,
      "incomplete": false,
      "reporter": "record",
@@ -148,7 +148,7 @@
     {
      "page": 5,
      "test": "hcv_antibody",
-     "written": "Hepatitis C antibody, collected 08/11/2020: REACTIVE.",
+     "written": "Hepatitis C antibody, collected 08/11/2020: REACTIVE",
      "status": "done",
      "date": "08/11/2020",
      "result": "REACTIVE",
@@ -156,7 +156,7 @@
      "incomplete": false,
      "reporter": "record",
      "for_other": null,
-     "quote": "Hepatitis C antibody, collected 08/11/2020: REACTIVE."
+     "quote": "Hepatitis C antibody, collected 08/11/2020: REACTIVE"
     },
     {
      "page": 5,
@@ -172,16 +172,7 @@
      "quote": "Follow with HCV RNA test."
     }
    ],
-   "history": [
-    {
-     "page": 5,
-     "item": "hepatitis_c",
-     "state": "has",
-     "for_other": null,
-     "written": "Hepatitis C antibody REACTIVE",
-     "quote": "Hepatitis C antibody, collected 08/11/2020: REACTIVE."
-    }
-   ],
+   "history": [],
    "smoking": [
     {
      "page": 2,
@@ -190,32 +181,32 @@
      "packs_per_day": 1,
      "years": 35,
      "quit": null,
-     "quote": "Current smoker, 1 pack per day for 35 years."
+     "quote": "Current smoker, 1 pack per day for 35 years"
     }
    ],
    "bmi": [
     {
      "page": 2,
      "value": 28.8,
-     "quote": "BMI 28.8."
+     "quote": "BMI 28.8"
     }
    ]
   }
  },
  "lines": {
-  "3c58cdaffa9d626a": {
+  "86a74716cacf99e9": {
    "notes": [
     {
      "gap": "G1",
-     "text": "A reactive hepatitis C antibody from August 11, 2020 needs an RNA test or clinician's plan; the chart has neither."
+     "text": "A reactive hepatitis C antibody test from August 11, 2020 needs an RNA test or a clinician's plan to settle it. The chart shows no later test."
     },
     {
      "gap": "G2",
-     "text": "Hemoglobin A1c of 6.6 H on January 27, 2026 is in the diabetes range with no diagnosis on file; no later test settles it."
+     "text": "Hemoglobin A1c of January 27, 2026 was 6.6%, in the diabetes range, with no diabetes diagnosis. The chart shows no later test that settles it."
     },
     {
      "gap": "G3",
-     "text": "Last colonoscopy was April 14, 2022 and expired April 14, 2025; the page asked for a repeat in 3 years."
+     "text": "The last colonoscopy was April 14, 2022 and ran out April 14, 2025. The page asked for a repeat in 3 years."
     }
    ],
    "messages": [

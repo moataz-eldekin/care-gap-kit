@@ -26,7 +26,7 @@
      "page": 3,
      "patient_name": "Marisol Vega",
      "dob": "1974-07-30",
-     "document_type": "Letter to primary care",
+     "document_type": "Letter",
      "date_of_service": "2016-04-18",
      "doc_kind": "letter",
      "author": "Helen Marsh, MD, Gynecology",
@@ -48,8 +48,8 @@
      "page": 1,
      "test": "pap",
      "written": "Pap test: OVERDUE. No record of a Pap test since 2015.",
-     "status": "suggested",
-     "date": null,
+     "status": "missed",
+     "date": "2015",
      "result": null,
      "repeat": null,
      "incomplete": false,
@@ -107,7 +107,7 @@
      "incomplete": false,
      "reporter": "patient",
      "for_other": null,
-     "quote": "Got new glasses in July 2026 after an eye exam"
+     "quote": "Got new glasses in July 2026 after an eye exam at the mall optical shop"
     },
     {
      "page": 2,
@@ -116,7 +116,7 @@
      "status": "done",
      "date": "09/10/2026",
      "result": "7.4 %",
-     "repeat": "Recheck A1c in 6 months",
+     "repeat": "6 months",
      "incomplete": false,
      "reporter": "record",
      "for_other": null,
@@ -129,16 +129,29 @@
      "status": "done",
      "date": "06/03/2025",
      "result": "normal",
-     "repeat": "Do at next visit",
+     "repeat": null,
      "incomplete": false,
      "reporter": "record",
      "for_other": null,
      "quote": "Last complete foot exam was 06/03/2025, normal."
     },
     {
+     "page": 2,
+     "test": "foot_exam",
+     "written": "Do at next visit.",
+     "status": "suggested",
+     "date": null,
+     "result": null,
+     "repeat": null,
+     "incomplete": false,
+     "reporter": "record",
+     "for_other": null,
+     "quote": "Do at next visit."
+    },
+    {
      "page": 4,
      "test": "egfr",
-     "written": "eGFR 86 >59 mL/min/1.73",
+     "written": "eGFR 86",
      "status": "done",
      "date": "02/24/2026",
      "result": "86",
@@ -151,7 +164,7 @@
     {
      "page": 4,
      "test": "uacr",
-     "written": "Albumin/Creatinine Ratio, Urine 18 0-29 mg/g creat",
+     "written": "Albumin/Creatinine Ratio, Urine 18",
      "status": "done",
      "date": "02/24/2026",
      "result": "18",
@@ -169,15 +182,23 @@
      "state": "has",
      "for_other": null,
      "written": "type 2 diabetes",
-     "quote": "52-year-old woman with type 2 diabetes."
+     "quote": "52-year-old woman with type 2 diabetes"
     },
     {
      "page": 3,
      "item": "hysterectomy_cervix_removed",
      "state": "has",
      "for_other": null,
-     "written": "total abdominal hysterectomy for fibroids and heavy bleeding. The cervix was removed with the uterus.",
-     "quote": "total abdominal hysterectomy for fibroids and heavy bleeding. The cervix was removed with the uterus."
+     "written": "total abdominal hysterectomy",
+     "quote": "total abdominal hysterectomy for fibroids and heavy bleeding"
+    },
+    {
+     "page": 3,
+     "item": "cervical_high_grade",
+     "state": "ruled_out",
+     "for_other": null,
+     "written": "no history of cervical dysplasia",
+     "quote": "She has no history of cervical dysplasia."
     }
    ],
    "smoking": [
@@ -195,7 +216,7 @@
     {
      "page": 2,
      "value": 33,
-     "quote": "BMI 33.0."
+     "quote": "BMI 33.0"
     }
    ]
   }

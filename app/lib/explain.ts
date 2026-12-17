@@ -8,7 +8,7 @@
  * ordered date: no result, no diagnosis, no family history, so none of it can reach the message.
  * Plain code checks every line (lib/checks.ts), asks for one rewrite, then uses its own line.
  */
-import { bare, whenText } from "./gaps";
+import { an, bare, whenText } from "./gaps";
 import { ruleFor, testPlain } from "./rules";
 import { longDay } from "./format";
 import { M1_MODEL, SullyError, chat, type ChatMessage, type ChatRequest } from "./sully";
@@ -60,7 +60,7 @@ export function patientFacts(g: Gap, flags: Flag[], mentions: Mention[], reviewD
   const offer = g.missing.length ? g.missing.map(testPlain).join(" and a ") : g.again ? testPlain(g.again) : rule.offer;
   return {
     name: g.missing.length ? testPlain(g.missing[0]) : g.again ? testPlain(g.again) : rule.plain,
-    offer: /^an? |^the /.test(offer) ? offer : `a ${offer}`,
+    offer: /^an? |^the /.test(offer) ? offer : an(offer),
     last: last ? `${testPlain(last.key)}, ${whenText(last.when)}` : null,
     booked: booked ? `${testPlain(order!.key)}, ${booked}` : null,
     ordered: booked ? null : order?.when && !order.noted ? `${testPlain(order.key)}, ${whenText(order.when)}` : order ? testPlain(order.key) : null,

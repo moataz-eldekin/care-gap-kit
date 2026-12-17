@@ -56,19 +56,6 @@
    "tests": [
     {
      "page": 1,
-     "test": "foot_exam",
-     "written": "Complete foot exam done today",
-     "status": "done",
-     "date": "this visit",
-     "result": "pulses present, monofilament intact at all sites, skin intact",
-     "repeat": null,
-     "incomplete": false,
-     "reporter": "record",
-     "for_other": null,
-     "quote": "Complete foot exam done today: pulses present, monofilament intact"
-    },
-    {
-     "page": 1,
      "test": "a1c",
      "written": "A1c was 8.1 % on 03/02/2026",
      "status": "done",
@@ -82,6 +69,19 @@
     },
     {
      "page": 1,
+     "test": "foot_exam",
+     "written": "Complete foot exam done today",
+     "status": "done",
+     "date": "this visit",
+     "result": "pulses present, monofilament intact at all sites, skin intact",
+     "repeat": null,
+     "incomplete": false,
+     "reporter": "record",
+     "for_other": null,
+     "quote": "Complete foot exam done today: pulses present, monofilament intact at all sites, skin intact."
+    },
+    {
+     "page": 1,
      "test": "colonoscopy",
      "written": "Never had a colonoscopy",
      "status": "missed",
@@ -89,7 +89,7 @@
      "result": null,
      "repeat": null,
      "incomplete": false,
-     "reporter": "patient",
+     "reporter": "record",
      "for_other": null,
      "quote": "Never had a colonoscopy."
     },
@@ -112,7 +112,7 @@
      "written": "eGFR 86",
      "status": "done",
      "date": "03/02/2026",
-     "result": "86",
+     "result": "86 mL/min/1.73",
      "repeat": null,
      "incomplete": false,
      "reporter": "record",
@@ -138,7 +138,7 @@
      "written": "Albumin/Creatinine Ratio, Urine 12",
      "status": "done",
      "date": "07/15/2026",
-     "result": "12",
+     "result": "12 mg/g creat",
      "repeat": null,
      "incomplete": false,
      "reporter": "record",
@@ -148,7 +148,7 @@
     {
      "page": 4,
      "test": "dilated_eye_exam",
-     "written": "Dilated eye exam, No diabetic retinopathy",
+     "written": "Dilated Eye Exam Report",
      "status": "done",
      "date": "05/20/2026",
      "result": "No diabetic retinopathy in either eye",
@@ -156,7 +156,7 @@
      "incomplete": false,
      "reporter": "record",
      "for_other": null,
-     "quote": "No diabetic retinopathy in either eye. Repeat dilated exam in 1"
+     "quote": "No diabetic retinopathy in either eye. Repeat dilated exam in 1 year."
     },
     {
      "page": 5,
@@ -215,7 +215,7 @@
     },
     {
      "gap": "G3",
-     "text": "The last hemoglobin A1c that counts was March 2, 2026; it ran out September 2, 2026."
+     "text": "The last hemoglobin A1c was March 2, 2026, and it ran out September 2, 2026."
     },
     {
      "gap": "G4",
@@ -229,7 +229,7 @@
     },
     {
      "gap": "G3",
-     "text": "It is time for an A1c blood sugar test. Your last one was March 2, 2026."
+     "text": "It is time for an A1c blood sugar test; your last one was March 2, 2026."
     },
     {
      "gap": "G4",
