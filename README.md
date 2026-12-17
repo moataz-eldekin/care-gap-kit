@@ -2,6 +2,8 @@
 
 An open-source app that reads a patient's chart (past notes, outside reports, labs, letters, scanned pages) and finds the screenings and tests that are due, with the words on the page behind every answer. Built on the [Sully API](https://sully.ai/api). [Sully Text to JSON](https://docs.sully.ai/text-to-json.md) pulls every screening, test, order, refusal and related diagnosis, each with its date, page and exact quote. Plain code decides each rule: **Due, Up to date, Doesn't apply, Declined or Needs a look**. [Sully M1](https://docs.sully.ai/sully-m1.md) writes one line on why each gap is open and one line for the patient, and plain code checks both. A clinician confirms each gap, closes it with proof, or marks it declined.
 
+**Try it:** [live demo](https://sullybuild.vercel.app/care-gap) (one click to log in; capped at about 60 live Sully requests a day, after that the sample patients replay a recorded run).
+
 **The AI never decides whether something is due.** It reads and it writes. The rules are in one file you can edit.
 
 <p>
