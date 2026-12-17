@@ -1,0 +1,14 @@
+{
+  "title": "Dictated",
+  "description": "Held-out chart: written after the code.",
+  "patient": {
+    "name": "Leonard Marsh",
+    "dob": "1960-02-03",
+    "sex": "male"
+  },
+  "review": {
+    "date": "2026-12-14",
+    "reason": "Held-out"
+  },
+  "scanned": []
+}

@@ -1,0 +1,16 @@
+{
+  "title": "A history that changes the schedule",
+  "description": "Robert Haynes, 74, with diabetes and ulcerative colitis. Almost everything is up to date. The colitis means the usual colon schedule does not fit, so a clinician decides.",
+  "patient": {
+    "name": "Robert Haynes",
+    "dob": "1952-04-11",
+    "sex": "male"
+  },
+  "review": {
+    "date": "2026-12-14",
+    "reason": "Annual wellness visit prep"
+  },
+  "scanned": [
+    1
+  ]
+}

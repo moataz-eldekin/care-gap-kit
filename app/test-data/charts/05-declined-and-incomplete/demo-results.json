@@ -1,0 +1,188 @@
+{
+ "chunks": {
+  "1ec2031f2da1ecc4": {
+   "pages": [
+    {
+     "page": 1,
+     "patient_name": "Patricia Nowak",
+     "dob": "1955-10-05",
+     "document_type": "Office Visit Note",
+     "date_of_service": "2026-09-21",
+     "doc_kind": "visit_note",
+     "author": "Priya Raman, MD, Family Medicine",
+     "facility": "LAKEVIEW FAMILY HEALTH"
+    },
+    {
+     "page": 2,
+     "patient_name": "Patricia Nowak",
+     "dob": "1955-10-05",
+     "document_type": "Colonoscopy Report",
+     "date_of_service": "2025-11-12",
+     "doc_kind": "report",
+     "author": "Omar Haddad, MD",
+     "facility": "LAKEVIEW GI ASSOCIATES"
+    },
+    {
+     "page": 3,
+     "patient_name": "Patricia Nowak",
+     "dob": "1955-10-05",
+     "document_type": "Transfer of Records Summary",
+     "date_of_service": "2016-02-10",
+     "doc_kind": "history",
+     "author": "R. Castellano, MD",
+     "facility": "SPRINGFIELD MEDICAL GROUP"
+    },
+    {
+     "page": 4,
+     "patient_name": "Patricia Nowak",
+     "dob": "1955-10-05",
+     "document_type": "Order Summary",
+     "date_of_service": "2025-10-14",
+     "doc_kind": "other",
+     "author": null,
+     "facility": "LAKEVIEW FAMILY HEALTH"
+    }
+   ],
+   "tests": [
+    {
+     "page": 1,
+     "test": "mammogram",
+     "written": "offered a mammogram today. Patient declined",
+     "status": "declined",
+     "date": "this visit",
+     "result": null,
+     "repeat": null,
+     "incomplete": false,
+     "reporter": "record",
+     "for_other": null,
+     "quote": "Breast cancer screening: offered a mammogram today. Patient declined"
+    },
+    {
+     "page": 1,
+     "test": "dxa",
+     "written": "DXA was ordered last fall. No report yet",
+     "status": "ordered",
+     "date": "last fall",
+     "result": null,
+     "repeat": null,
+     "incomplete": false,
+     "reporter": "record",
+     "for_other": null,
+     "quote": "DXA was ordered last fall. No report yet."
+    },
+    {
+     "page": 1,
+     "test": "hcv_antibody",
+     "written": "hepatitis C blood test years ago and it was fine",
+     "status": "done",
+     "date": "years ago",
+     "result": "fine",
+     "repeat": null,
+     "incomplete": false,
+     "reporter": "patient",
+     "for_other": null,
+     "quote": "she had a hepatitis C blood test years ago and it was fine"
+    },
+    {
+     "page": 2,
+     "test": "colonoscopy",
+     "written": "Poor prep with solid stool in the left colon. The scope was advanced to the splenic flexure only. The exam was not completed.",
+     "status": "done",
+     "date": "11/12/2025",
+     "result": "Poor prep with solid stool in the left colon.",
+     "repeat": "Repeat colonoscopy with a two-day prep.",
+     "incomplete": true,
+     "reporter": "record",
+     "for_other": null,
+     "quote": "The scope was advanced to the splenic flexure only. The exam was not completed."
+    },
+    {
+     "page": 3,
+     "test": "colonoscopy",
+     "written": "Colonoscopy 05/2014, normal.",
+     "status": "done",
+     "date": "05/2014",
+     "result": "normal",
+     "repeat": null,
+     "incomplete": false,
+     "reporter": "record",
+     "for_other": null,
+     "quote": "Colonoscopy 05/2014, normal."
+    },
+    {
+     "page": 3,
+     "test": "mammogram",
+     "written": "Mammogram 01/2016, BI-RADS 2.",
+     "status": "done",
+     "date": "01/2016",
+     "result": "BI-RADS 2",
+     "repeat": null,
+     "incomplete": false,
+     "reporter": "record",
+     "for_other": null,
+     "quote": "Mammogram 01/2016, BI-RADS 2."
+    },
+    {
+     "page": 4,
+     "test": "dxa",
+     "written": "DXA bone density, hip and spine",
+     "status": "ordered",
+     "date": "10/14/2025",
+     "result": null,
+     "repeat": null,
+     "incomplete": false,
+     "reporter": "record",
+     "for_other": null,
+     "quote": "Ordered: DXA bone density, hip and spine. Reason: screening."
+    }
+   ],
+   "history": [],
+   "smoking": [
+    {
+     "page": 1,
+     "status": "former",
+     "pack_years": 10,
+     "packs_per_day": null,
+     "years": null,
+     "quit": "1998",
+     "quote": "Former smoker, 10 pack-years, quit in 1998."
+    }
+   ],
+   "bmi": [
+    {
+     "page": 1,
+     "value": 26.2,
+     "quote": "BMI 26.2"
+    }
+   ]
+  }
+ },
+ "lines": {
+  "6296e2c300d9838d": {
+   "notes": [
+    {
+     "gap": "G1",
+     "text": "The hepatitis C antibody entry reflects the patient's own account, not a confirmed result, and no lab report is in the chart. A person must settle whether valid screening results exist."
+    },
+    {
+     "gap": "G2",
+     "text": "The last valid colonoscopy was May 2014 and expired May 31, 2024. The November 12, 2025 colonoscopy does not count due to poor prep with solid stool in the left colon."
+    },
+    {
+     "gap": "G3",
+     "text": "No bone density scan result is in the chart. A bone density scan was ordered October 14, 2025, but no result has been received."
+    }
+   ],
+   "messages": [
+    {
+     "gap": "G2",
+     "text": "You are due for colon cancer screening \u2014 a colonoscopy or a stool test. Your last colonoscopy was May 2014."
+    },
+    {
+     "gap": "G3",
+     "text": "It is time for a bone density scan. We ordered one on October 14, 2025, and we do not have a report yet."
+    }
+   ]
+  }
+ }
+}

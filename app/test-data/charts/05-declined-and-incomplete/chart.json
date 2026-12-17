@@ -1,0 +1,16 @@
+{
+  "title": "Declined, incomplete, and one the patient remembers",
+  "description": "Patricia Nowak, 71. She declined a mammogram in September. Her last colonoscopy could not be finished. A bone scan was ordered with no result, and only her own memory says she had a hepatitis C test.",
+  "patient": {
+    "name": "Patricia Nowak",
+    "dob": "1955-10-05",
+    "sex": "female"
+  },
+  "review": {
+    "date": "2026-12-14",
+    "reason": "Annual wellness visit prep"
+  },
+  "scanned": [
+    3
+  ]
+}

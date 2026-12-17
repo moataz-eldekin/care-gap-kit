@@ -1,0 +1,16 @@
+{
+  "title": "A mammogram that asked for more pictures",
+  "description": "Denise Carter, 46. Her September mammogram asked for more views and nothing followed. Her last Pap is written only as 2023, so the month decides if it still counts.",
+  "patient": {
+    "name": "Denise Carter",
+    "dob": "1980-02-20",
+    "sex": "female"
+  },
+  "review": {
+    "date": "2026-12-14",
+    "reason": "New patient chart review"
+  },
+  "scanned": [
+    4
+  ]
+}

@@ -1,0 +1,931 @@
+{
+  "_about": "Sample rules for a build kit, written in our own words from public USPSTF and CDC pages. They are not HEDIS measures, not complete and not medical advice. USPSTF, AHRQ, HHS and CDC do not endorse this app. The source pages are free to read at the links. Have a clinician review and edit these rules before any real use.",
+  "checkedOn": "2026-12-16",
+  "askAgainAfter": "1 year",
+  "dueSoonDays": 90,
+  "tests": {
+    "colonoscopy": {
+      "name": "Colonoscopy",
+      "plain": "colonoscopy (a camera check of the colon)",
+      "words": [
+        "colonoscopy",
+        "colo",
+        "c-scope",
+        "cscope"
+      ],
+      "code": {
+        "system": "http://snomed.info/sct",
+        "code": "73761001",
+        "display": "Colonoscopy"
+      }
+    },
+    "fit": {
+      "name": "FIT stool test",
+      "plain": "yearly stool test",
+      "words": [
+        "fit",
+        "fecal immunochemical",
+        "ifobt",
+        "stool immunochemical"
+      ],
+      "code": {
+        "system": "http://loinc.org",
+        "code": "29771-3",
+        "display": "Hemoglobin [Presence] in Stool from gastrointestinal lower by Immunoassay"
+      }
+    },
+    "gfobt": {
+      "name": "Guaiac stool test",
+      "plain": "yearly stool test",
+      "words": [
+        "gfobt",
+        "guaiac",
+        "hemoccult",
+        "fecal occult blood"
+      ],
+      "code": {
+        "system": "http://loinc.org",
+        "code": "2335-8",
+        "display": "Hemoglobin [Presence] in Stool from gastrointestinal"
+      }
+    },
+    "sdna_fit": {
+      "name": "Stool DNA test",
+      "plain": "stool DNA test",
+      "words": [
+        "sdna",
+        "stool dna",
+        "cologuard",
+        "fit-dna",
+        "mt-sdna"
+      ],
+      "code": {
+        "system": "http://loinc.org",
+        "code": "77353-1",
+        "display": "Noninvasive colorectal cancer DNA and occult blood screening [Interpretation] in Stool Narrative"
+      }
+    },
+    "ct_colonography": {
+      "name": "CT colonography",
+      "plain": "CT scan of the colon",
+      "words": [
+        "ct colonography",
+        "virtual colonoscopy"
+      ],
+      "code": {
+        "system": "http://loinc.org",
+        "code": "60515-4",
+        "display": "CT Colon and Rectum W air contrast PR"
+      }
+    },
+    "flex_sigmoidoscopy": {
+      "name": "Flexible sigmoidoscopy",
+      "plain": "camera check of the lower colon",
+      "words": [
+        "sigmoidoscopy",
+        "flex sig"
+      ]
+    },
+    "colon_test_unspecified": {
+      "name": "Colon screening, test not named",
+      "plain": "colon cancer screening test",
+      "words": [
+        "colon screening",
+        "colon cancer screening",
+        "crc screening",
+        "stool test",
+        "stool cards"
+      ]
+    },
+    "mammogram": {
+      "name": "Mammogram",
+      "plain": "mammogram (a breast X-ray)",
+      "words": [
+        "mammogram",
+        "mammography",
+        "mammo",
+        "mmg",
+        "tomosynthesis"
+      ],
+      "code": {
+        "system": "http://snomed.info/sct",
+        "code": "24623002",
+        "display": "Screening mammography"
+      }
+    },
+    "breast_ultrasound": {
+      "name": "Breast ultrasound",
+      "plain": "breast ultrasound",
+      "words": [
+        "breast ultrasound",
+        "breast us"
+      ]
+    },
+    "breast_mri": {
+      "name": "Breast MRI",
+      "plain": "breast MRI",
+      "words": [
+        "breast mri"
+      ]
+    },
+    "breast_biopsy": {
+      "name": "Breast biopsy",
+      "plain": "breast biopsy",
+      "words": [
+        "breast biopsy"
+      ]
+    },
+    "pap": {
+      "name": "Pap test",
+      "plain": "Pap test",
+      "words": [
+        "pap",
+        "cytology",
+        "cervical smear"
+      ],
+      "code": {
+        "system": "http://loinc.org",
+        "code": "10524-7",
+        "display": "Microscopic observation [Identifier] in Cervix by Cyto stain"
+      }
+    },
+    "hpv": {
+      "name": "HPV test",
+      "plain": "HPV test",
+      "words": [
+        "hpv",
+        "hrhpv",
+        "papillomavirus"
+      ]
+    },
+    "colposcopy": {
+      "name": "Colposcopy",
+      "plain": "close-up check of the cervix",
+      "words": [
+        "colposcopy"
+      ]
+    },
+    "ldct": {
+      "name": "Low-dose chest CT",
+      "plain": "low-dose lung scan",
+      "words": [
+        "ldct",
+        "low-dose ct",
+        "low dose ct",
+        "lung cancer screening ct",
+        "lung screening"
+      ]
+    },
+    "chest_ct": {
+      "name": "Chest CT, not a screening scan",
+      "plain": "chest CT",
+      "words": [
+        "ct chest",
+        "chest ct",
+        "ct of the chest",
+        "ct thorax"
+      ]
+    },
+    "lung_biopsy": {
+      "name": "Lung biopsy",
+      "plain": "lung biopsy",
+      "words": [
+        "lung biopsy"
+      ]
+    },
+    "aorta_ultrasound": {
+      "name": "Ultrasound of the aorta",
+      "plain": "one-time belly ultrasound",
+      "words": [
+        "aaa",
+        "aorta",
+        "aortic"
+      ]
+    },
+    "dxa": {
+      "name": "Bone density scan",
+      "plain": "bone density scan",
+      "words": [
+        "dxa",
+        "dexa",
+        "bone density",
+        "bone densitometry"
+      ]
+    },
+    "hcv_antibody": {
+      "name": "Hepatitis C antibody test",
+      "plain": "hepatitis C blood test",
+      "words": [
+        "hepatitis c",
+        "hep c",
+        "hcv",
+        "anti-hcv"
+      ],
+      "code": {
+        "system": "http://loinc.org",
+        "code": "16128-1",
+        "display": "Hepatitis C virus Ab [Presence] in Serum"
+      }
+    },
+    "hcv_rna": {
+      "name": "Hepatitis C RNA test",
+      "plain": "hepatitis C follow-up blood test",
+      "words": [
+        "hcv rna",
+        "hepatitis c rna",
+        "hcv pcr",
+        "viral load"
+      ]
+    },
+    "a1c": {
+      "name": "Hemoglobin A1c",
+      "plain": "A1c blood sugar test",
+      "words": [
+        "a1c",
+        "hba1c",
+        "glycated hemoglobin",
+        "glycohemoglobin"
+      ],
+      "code": {
+        "system": "http://loinc.org",
+        "code": "4548-4",
+        "display": "Hemoglobin A1c/Hemoglobin.total in Blood"
+      }
+    },
+    "fasting_glucose": {
+      "name": "Fasting glucose",
+      "plain": "fasting blood sugar test",
+      "words": [
+        "fasting glucose",
+        "fasting plasma glucose",
+        "fpg",
+        "fasting blood sugar"
+      ],
+      "code": {
+        "system": "http://loinc.org",
+        "code": "1558-6",
+        "display": "Fasting glucose [Mass/volume] in Serum or Plasma"
+      }
+    },
+    "ogtt": {
+      "name": "Glucose tolerance test",
+      "plain": "glucose drink test",
+      "words": [
+        "ogtt",
+        "glucose tolerance"
+      ],
+      "code": {
+        "system": "http://loinc.org",
+        "code": "1518-0",
+        "display": "Glucose [Mass/volume] in Serum or Plasma --2 hours post 75 g glucose PO"
+      }
+    },
+    "uacr": {
+      "name": "Urine albumin (uACR)",
+      "plain": "urine test for the kidneys",
+      "words": [
+        "uacr",
+        "acr",
+        "albumin/creatinine",
+        "albumin/creat",
+        "albumin-creatinine",
+        "albumin creatinine",
+        "microalbumin",
+        "urine albumin"
+      ],
+      "code": {
+        "system": "http://loinc.org",
+        "code": "9318-7",
+        "display": "Albumin/Creatinine [Mass Ratio] in Urine"
+      }
+    },
+    "egfr": {
+      "name": "Kidney blood test (eGFR)",
+      "plain": "blood test for the kidneys",
+      "words": [
+        "egfr",
+        "gfr",
+        "creatinine"
+      ],
+      "code": {
+        "system": "http://loinc.org",
+        "code": "98979-8",
+        "display": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI 2021)/1.73 sq M"
+      }
+    },
+    "dilated_eye_exam": {
+      "name": "Dilated eye exam",
+      "plain": "yearly dilated eye exam",
+      "words": [
+        "dilated",
+        "retinal",
+        "retinopathy",
+        "fundus",
+        "diabetic eye"
+      ]
+    },
+    "eye_exam_other": {
+      "name": "Eye exam, not dilated",
+      "plain": "eye exam for glasses",
+      "words": [
+        "eye exam",
+        "vision",
+        "glasses",
+        "refraction",
+        "optometr"
+      ]
+    },
+    "foot_exam": {
+      "name": "Complete foot exam",
+      "plain": "yearly foot exam",
+      "words": [
+        "foot exam",
+        "monofilament",
+        "feet",
+        "foot check"
+      ],
+      "code": {
+        "system": "http://snomed.info/sct",
+        "code": "401191002",
+        "display": "Diabetic foot examination"
+      }
+    }
+  },
+  "historyKeys": [
+    "diabetes",
+    "prediabetes",
+    "gestational_diabetes",
+    "colorectal_cancer",
+    "total_colectomy",
+    "inflammatory_bowel_disease",
+    "colon_cancer_syndrome",
+    "breast_cancer",
+    "bilateral_mastectomy",
+    "unilateral_mastectomy",
+    "brca",
+    "chest_radiation",
+    "hysterectomy_cervix_removed",
+    "hysterectomy_cervix_kept",
+    "hysterectomy_unspecified",
+    "cervical_cancer",
+    "cervical_high_grade",
+    "hiv",
+    "des_exposure",
+    "lung_cancer",
+    "aortic_aneurysm",
+    "osteoporosis",
+    "hepatitis_c",
+    "pregnant",
+    "hospice"
+  ],
+  "rules": [
+    {
+      "key": "colorectal",
+      "name": "Colorectal cancer screening",
+      "plain": "colon cancer screening",
+      "group": "Cancer screening",
+      "who": {
+        "minAge": 45,
+        "maxAge": 75,
+        "over": "From 76 to 85 it is a case-by-case decision, so the app does not call it a gap."
+      },
+      "counts": [
+        {
+          "test": "colonoscopy",
+          "every": "10 years"
+        },
+        {
+          "test": "fit",
+          "every": "1 year"
+        },
+        {
+          "test": "gfobt",
+          "every": "1 year"
+        },
+        {
+          "test": "sdna_fit",
+          "every": "3 years"
+        },
+        {
+          "test": "ct_colonography",
+          "every": "5 years"
+        },
+        {
+          "test": "flex_sigmoidoscopy",
+          "every": "5 years"
+        },
+        {
+          "test": "colon_test_unspecified",
+          "every": "10 years",
+          "unnamed": true
+        }
+      ],
+      "doesNotApply": {
+        "total_colectomy": "The colon was removed"
+      },
+      "clinicianDecides": {
+        "colorectal_cancer": "a past colorectal cancer",
+        "inflammatory_bowel_disease": "inflammatory bowel disease",
+        "colon_cancer_syndrome": "an inherited colon cancer syndrome"
+      },
+      "followUp": {
+        "tests": [
+          "fit",
+          "gfobt",
+          "sdna_fit",
+          "colon_test_unspecified",
+          "ct_colonography",
+          "flex_sigmoidoscopy",
+          "colonoscopy"
+        ],
+        "needs": [
+          "colonoscopy"
+        ],
+        "clears": [
+          "colonoscopy"
+        ],
+        "say": "This result needs a colonoscopy or a clinician's plan"
+      },
+      "offer": "a colonoscopy or a stool test",
+      "source": {
+        "title": "USPSTF, Colorectal Cancer: Screening",
+        "url": "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/colorectal-cancer-screening",
+        "date": "May 2021"
+      },
+      "repeatNeeded": {
+        "test": "colonoscopy",
+        "pattern": "(?<!no )(?<!without )\\b(?:adenomas?|polyps?)\\b",
+        "say": "Polyps were found, and the chart does not say when to repeat the colonoscopy"
+      },
+      "ours": "USPSTF gives 1 to 3 years for stool DNA; this sample uses 3. Guaiac means the high-sensitivity kind. A colonoscopy line with a date and no result counts, and the app says that no result is given. That is this sample's choice."
+    },
+    {
+      "key": "breast",
+      "name": "Breast cancer screening",
+      "plain": "breast cancer screening (a mammogram)",
+      "group": "Cancer screening",
+      "who": {
+        "sex": "female",
+        "minAge": 40,
+        "maxAge": 74,
+        "over": "After 74 the evidence does not settle it, so the app does not call it a gap."
+      },
+      "counts": [
+        {
+          "test": "mammogram",
+          "every": "2 years"
+        }
+      ],
+      "notEnough": {
+        "breast_ultrasound": "A breast ultrasound is not a mammogram",
+        "breast_mri": "A breast MRI is not a mammogram"
+      },
+      "doesNotApply": {
+        "bilateral_mastectomy": "Both breasts were removed"
+      },
+      "clinicianDecides": {
+        "breast_cancer": "a past breast cancer",
+        "brca": "a high-risk breast cancer gene",
+        "chest_radiation": "past radiation to the chest",
+        "unilateral_mastectomy": "one breast removed"
+      },
+      "followUp": {
+        "tests": [
+          "mammogram"
+        ],
+        "needs": [
+          "mammogram",
+          "breast_ultrasound",
+          "breast_mri",
+          "breast_biopsy"
+        ],
+        "clears": [
+          "mammogram",
+          "breast_ultrasound",
+          "breast_mri"
+        ],
+        "say": "This mammogram needs a next step",
+        "twice": {
+          "unless": [
+            "BI-RADS 0"
+          ]
+        }
+      },
+      "offer": "a mammogram",
+      "source": {
+        "title": "USPSTF, Breast Cancer: Screening",
+        "url": "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/breast-cancer-screening",
+        "date": "April 2024"
+      },
+      "ours": "A line with a date and no result counts, and the app says that no result is given. That is this sample's choice. After a BI-RADS 0, one later normal exam settles it. After a 3 or higher, it takes two, on different days, or a clinician."
+    },
+    {
+      "key": "cervical",
+      "name": "Cervical cancer screening",
+      "plain": "cervical cancer screening (a Pap or HPV test)",
+      "group": "Cancer screening",
+      "who": {
+        "sex": "female",
+        "minAge": 21,
+        "maxAge": 65,
+        "over": "After 65 it stops when past screening was adequate. The app does not check that."
+      },
+      "counts": [
+        {
+          "test": "pap",
+          "every": "3 years"
+        },
+        {
+          "test": "hpv",
+          "every": "5 years",
+          "countsFromAge": 30
+        }
+      ],
+      "doesNotApply": {
+        "hysterectomy_cervix_removed": "The cervix was removed"
+      },
+      "clinicianDecides": {
+        "hysterectomy_unspecified": "a hysterectomy, but not whether the cervix was removed",
+        "cervical_cancer": "a past cervical cancer",
+        "cervical_high_grade": "a past high-grade cervical lesion",
+        "hiv": "a condition that changes the schedule (HIV)",
+        "des_exposure": "DES exposure before birth"
+      },
+      "followUp": {
+        "tests": [
+          "pap",
+          "hpv"
+        ],
+        "needs": [
+          "colposcopy",
+          "pap",
+          "hpv"
+        ],
+        "clears": [
+          "pap",
+          "hpv"
+        ],
+        "say": "This result needs follow-up",
+        "twice": {}
+      },
+      "offer": "a Pap or HPV test",
+      "source": {
+        "title": "USPSTF, Cervical Cancer: Screening",
+        "url": "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/cervical-cancer-screening",
+        "date": "August 2018 (being updated)"
+      },
+      "settledBy": {
+        "hysterectomy_unspecified": [
+          "hysterectomy_cervix_removed",
+          "hysterectomy_cervix_kept"
+        ]
+      },
+      "ours": "A line with a date and no result counts, and the app says that no result is given. That is this sample's choice. An abnormal result stays open until two later normal tests, one of them the same kind, or a clinician. That is this sample's choice: real follow-up depends on the result."
+    },
+    {
+      "key": "lung",
+      "name": "Lung cancer screening",
+      "plain": "lung cancer screening (a low-dose scan)",
+      "group": "Cancer screening",
+      "who": {
+        "minAge": 50,
+        "maxAge": 80,
+        "over": "Screening stops after 80.",
+        "smoking": {
+          "packYears": 20,
+          "quitWithinYears": 15
+        }
+      },
+      "counts": [
+        {
+          "test": "ldct",
+          "every": "1 year"
+        }
+      ],
+      "notEnough": {
+        "chest_ct": "A regular chest CT is not a low-dose screening scan"
+      },
+      "clinicianDecides": {
+        "lung_cancer": "a past lung cancer"
+      },
+      "followUp": {
+        "tests": [
+          "ldct"
+        ],
+        "needs": [
+          "ldct",
+          "chest_ct",
+          "lung_biopsy"
+        ],
+        "clears": [
+          "ldct"
+        ],
+        "say": "This scan needs a next step"
+      },
+      "offer": "a low-dose lung scan",
+      "source": {
+        "title": "USPSTF, Lung Cancer: Screening",
+        "url": "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/lung-cancer-screening",
+        "date": "March 2021"
+      },
+      "ours": "A line with a date and no result counts, and the app says that no result is given. That is this sample's choice. Pack-years from an old note are taken as a low count: up to 3 packs a day since then."
+    },
+    {
+      "key": "aaa",
+      "name": "Abdominal aortic aneurysm screening",
+      "plain": "one-time belly ultrasound",
+      "group": "Other screening",
+      "who": {
+        "sex": "male",
+        "minAge": 65,
+        "maxAge": 75,
+        "over": "The one-time check is for ages 65 to 75.",
+        "smoking": {
+          "ever": true
+        }
+      },
+      "counts": [
+        {
+          "test": "aorta_ultrasound",
+          "every": "once"
+        }
+      ],
+      "clinicianDecides": {
+        "aortic_aneurysm": "a known aortic aneurysm"
+      },
+      "followUp": {
+        "tests": [
+          "aorta_ultrasound"
+        ],
+        "needs": [
+          "aorta_ultrasound"
+        ],
+        "clears": [],
+        "say": "This scan shows a wide aorta, which needs its own follow-up"
+      },
+      "offer": "a one-time belly ultrasound",
+      "source": {
+        "title": "USPSTF, Abdominal Aortic Aneurysm: Screening",
+        "url": "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/abdominal-aortic-aneurysm-screening",
+        "date": "December 2019"
+      }
+    },
+    {
+      "key": "osteoporosis",
+      "name": "Osteoporosis screening",
+      "plain": "bone density scan",
+      "group": "Other screening",
+      "who": {
+        "sex": "female",
+        "minAge": 65,
+        "under": "Younger women past menopause with risk factors may need it too. The app does not work out that risk."
+      },
+      "counts": [
+        {
+          "test": "dxa",
+          "every": "once",
+          "countsFromAge": 65
+        }
+      ],
+      "doesNotApply": {
+        "osteoporosis": "Osteoporosis is already diagnosed, so this is treatment follow-up, not screening"
+      },
+      "offer": "a bone density scan",
+      "source": {
+        "title": "USPSTF, Osteoporosis to Prevent Fractures: Screening",
+        "url": "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/osteoporosis-screening",
+        "date": "January 2025"
+      },
+      "followUp": {
+        "tests": [
+          "dxa"
+        ],
+        "needs": [],
+        "clears": [],
+        "say": "This scan is in the osteoporosis range and the chart has no osteoporosis diagnosis"
+      },
+      "ours": "USPSTF sets no interval for repeat scans. One scan from age 65 is this sample's choice."
+    },
+    {
+      "key": "hepatitis_c",
+      "name": "Hepatitis C screening",
+      "plain": "one-time hepatitis C blood test",
+      "group": "Other screening",
+      "who": {
+        "minAge": 18,
+        "maxAge": 79,
+        "over": "The one-time test is for ages 18 to 79."
+      },
+      "counts": [
+        {
+          "test": "hcv_antibody",
+          "every": "once"
+        }
+      ],
+      "doesNotApply": {
+        "hepatitis_c": "Hepatitis C is already diagnosed"
+      },
+      "followUp": {
+        "tests": [
+          "hcv_antibody",
+          "hcv_rna"
+        ],
+        "needs": [
+          "hcv_rna"
+        ],
+        "clears": [
+          "hcv_rna"
+        ],
+        "say": "A positive hepatitis C test needs an RNA test or a clinician's plan",
+        "sameDay": [
+          "hcv_rna"
+        ]
+      },
+      "offer": "a one-time hepatitis C blood test",
+      "source": {
+        "title": "USPSTF, Hepatitis C Virus Infection in Adolescents and Adults: Screening",
+        "url": "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/hepatitis-c-screening",
+        "date": "March 2020"
+      },
+      "ours": "One test for most adults. USPSTF asks for repeat tests when the risk goes on, and the app does not work out that risk."
+    },
+    {
+      "key": "diabetes_screening",
+      "name": "Diabetes screening",
+      "plain": "blood sugar check",
+      "group": "Other screening",
+      "who": {
+        "minAge": 35,
+        "maxAge": 70,
+        "over": "The rule is for ages 35 to 70.",
+        "minBmi": 25,
+        "not": [
+          "diabetes",
+          "pregnant"
+        ]
+      },
+      "counts": [
+        {
+          "test": "a1c",
+          "every": "3 years"
+        },
+        {
+          "test": "fasting_glucose",
+          "every": "3 years"
+        },
+        {
+          "test": "ogtt",
+          "every": "3 years"
+        }
+      ],
+      "clinicianDecides": {
+        "prediabetes": "prediabetes, which is usually checked more often"
+      },
+      "offer": "a blood sugar check",
+      "source": {
+        "title": "USPSTF, Prediabetes and Type 2 Diabetes: Screening",
+        "url": "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/screening-for-prediabetes-and-type-2-diabetes",
+        "date": "August 2021"
+      },
+      "followUp": {
+        "tests": [
+          "a1c",
+          "fasting_glucose",
+          "ogtt"
+        ],
+        "needs": [
+          "a1c",
+          "fasting_glucose",
+          "ogtt"
+        ],
+        "clears": [
+          "a1c",
+          "fasting_glucose",
+          "ogtt"
+        ],
+        "say": "This result is outside the normal range",
+        "notes": {
+          "diabetes": "This result is in the diabetes range and the chart has no diabetes diagnosis",
+          "prediabetes": "This result is in the prediabetes range, which is usually checked more often"
+        }
+      },
+      "ours": "USPSTF says every 3 years may be reasonable after a normal result. A BMI under 25 counts for 2 years. That is this sample's choice."
+    },
+    {
+      "key": "a1c",
+      "name": "Diabetes: A1c",
+      "plain": "A1c blood sugar test",
+      "group": "Diabetes care",
+      "who": {
+        "has": "diabetes"
+      },
+      "counts": [
+        {
+          "test": "a1c",
+          "every": "6 months"
+        }
+      ],
+      "offer": "an A1c blood sugar test",
+      "source": {
+        "title": "CDC, Your Diabetes Care Schedule",
+        "url": "https://www.cdc.gov/diabetes/treatment/your-diabetes-care-schedule.html",
+        "date": "May 2024"
+      },
+      "sooner": {
+        "test": "a1c",
+        "above": 7,
+        "every": "3 months",
+        "say": "CDC asks for A1c every 3 months when treatment changed or goals are not met"
+      },
+      "ours": "CDC says every 6 months, or every 3 months when treatment changed or goals are not met. The app uses 3 months above 7%, which is this sample's cut-off."
+    },
+    {
+      "key": "eye",
+      "name": "Diabetes: dilated eye exam",
+      "plain": "yearly dilated eye exam",
+      "group": "Diabetes care",
+      "who": {
+        "has": "diabetes"
+      },
+      "counts": [
+        {
+          "test": "dilated_eye_exam",
+          "every": "1 year"
+        }
+      ],
+      "notEnough": {
+        "eye_exam_other": "An eye exam for glasses is not a dilated eye exam"
+      },
+      "offer": "a dilated eye exam",
+      "source": {
+        "title": "CDC, Your Diabetes Care Schedule",
+        "url": "https://www.cdc.gov/diabetes/treatment/your-diabetes-care-schedule.html",
+        "date": "May 2024"
+      },
+      "followUp": {
+        "tests": [
+          "dilated_eye_exam"
+        ],
+        "needs": [
+          "dilated_eye_exam"
+        ],
+        "clears": [
+          "dilated_eye_exam"
+        ],
+        "say": "The exam found diabetic eye disease, so the eye doctor sets the next date"
+      },
+      "ours": "A line with a date and no result counts, and the app says that no result is given. That is this sample's choice."
+    },
+    {
+      "key": "kidney",
+      "name": "Diabetes: kidney tests",
+      "plain": "yearly kidney tests (blood and urine)",
+      "group": "Diabetes care",
+      "who": {
+        "has": "diabetes"
+      },
+      "counts": [
+        {
+          "test": "uacr",
+          "every": "1 year"
+        },
+        {
+          "test": "egfr",
+          "every": "1 year"
+        }
+      ],
+      "needsAll": true,
+      "offer": "the yearly blood and urine kidney tests",
+      "source": {
+        "title": "CDC, Your Diabetes Care Schedule",
+        "url": "https://www.cdc.gov/diabetes/treatment/your-diabetes-care-schedule.html",
+        "date": "May 2024"
+      },
+      "ours": "CDC asks for kidney tests once a year and does not name them. Urine albumin plus eGFR is this sample's choice."
+    },
+    {
+      "key": "foot",
+      "name": "Diabetes: foot exam",
+      "plain": "yearly foot exam",
+      "group": "Diabetes care",
+      "who": {
+        "has": "diabetes"
+      },
+      "counts": [
+        {
+          "test": "foot_exam",
+          "every": "1 year"
+        }
+      ],
+      "offer": "a complete foot exam",
+      "source": {
+        "title": "CDC, Your Diabetes Care Schedule",
+        "url": "https://www.cdc.gov/diabetes/treatment/your-diabetes-care-schedule.html",
+        "date": "May 2024"
+      },
+      "ours": "CDC asks for a complete foot exam. A line that says foot exam, monofilament or sensation counts here."
+    }
+  ],
+  "askAgainNote": "That is this sample's choice, not from a source.",
+  "dueSoonNote": "That is this sample's choice too."
+}

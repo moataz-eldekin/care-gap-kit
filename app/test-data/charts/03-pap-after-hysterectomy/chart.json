@@ -1,0 +1,16 @@
+{
+  "title": "A Pap test listed as overdue after a hysterectomy",
+  "description": "Marisol Vega, 52, with type 2 diabetes. A reminder list calls her Pap test overdue, but a scanned 2016 letter says the cervix was removed. Her eye exam was for glasses, so it does not count.",
+  "patient": {
+    "name": "Marisol Vega",
+    "dob": "1974-07-30",
+    "sex": "female"
+  },
+  "review": {
+    "date": "2026-12-14",
+    "reason": "Diabetes visit prep"
+  },
+  "scanned": [
+    3
+  ]
+}

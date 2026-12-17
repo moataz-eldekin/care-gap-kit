@@ -1,0 +1,229 @@
+{
+ "chunks": {
+  "09cd1379ab299e04": {
+   "pages": [
+    {
+     "page": 1,
+     "patient_name": "Walter Kim",
+     "dob": "1963-01-18",
+     "document_type": "Health Maintenance List",
+     "date_of_service": null,
+     "doc_kind": "history",
+     "author": null,
+     "facility": "Lakeview Family Health"
+    },
+    {
+     "page": 2,
+     "patient_name": "Walter Kim",
+     "dob": "1963-01-18",
+     "document_type": "Office Visit Note",
+     "date_of_service": "2026-01-27",
+     "doc_kind": "visit_note",
+     "author": "Samuel Ortiz, PA-C",
+     "facility": "Lakeview Family Health"
+    },
+    {
+     "page": 3,
+     "patient_name": "Walter Kim",
+     "dob": "1963-01-18",
+     "document_type": "Colonoscopy Report",
+     "date_of_service": "2022-04-20",
+     "doc_kind": "letter",
+     "author": "Omar Haddad, MD, Gastroenterology",
+     "facility": "Lakeview GI Associates"
+    },
+    {
+     "page": 4,
+     "patient_name": "Walter Kim",
+     "dob": "1963-01-18",
+     "document_type": "Low-Dose CT Chest, Lung Cancer Screening",
+     "date_of_service": "2026-06-09",
+     "doc_kind": "report",
+     "author": "Ana Delgado, MD, Radiology",
+     "facility": "Northside Imaging Center"
+    },
+    {
+     "page": 5,
+     "patient_name": "Walter Kim",
+     "dob": "1963-01-18",
+     "document_type": "Laboratory Results",
+     "date_of_service": "2026-01-27",
+     "doc_kind": "lab_result",
+     "author": null,
+     "facility": "Lakeview Clinical Laboratory"
+    }
+   ],
+   "tests": [
+    {
+     "page": 1,
+     "test": "colonoscopy",
+     "written": "Colonoscopy: 04/14/2022. Next due 2032.",
+     "status": "done",
+     "date": "04/14/2022",
+     "result": null,
+     "repeat": "Next due 2032.",
+     "incomplete": false,
+     "reporter": "record",
+     "for_other": null,
+     "quote": "Colonoscopy: 04/14/2022. Next due 2032."
+    },
+    {
+     "page": 1,
+     "test": "ldct",
+     "written": "Lung cancer screening: low-dose CT 06/09/2026.",
+     "status": "done",
+     "date": "06/09/2026",
+     "result": null,
+     "repeat": null,
+     "incomplete": false,
+     "reporter": "record",
+     "for_other": null,
+     "quote": "Lung cancer screening: low-dose CT 06/09/2026."
+    },
+    {
+     "page": 1,
+     "test": "hcv_antibody",
+     "written": "Hepatitis C: tested 08/2020.",
+     "status": "done",
+     "date": "08/2020",
+     "result": null,
+     "repeat": null,
+     "incomplete": false,
+     "reporter": "record",
+     "for_other": null,
+     "quote": "Hepatitis C: tested 08/2020."
+    },
+    {
+     "page": 2,
+     "test": "ldct",
+     "written": "Order low-dose CT for lung screening.",
+     "status": "ordered",
+     "date": "this visit",
+     "result": null,
+     "repeat": null,
+     "incomplete": false,
+     "reporter": "record",
+     "for_other": null,
+     "quote": "Order low-dose CT for lung screening."
+    },
+    {
+     "page": 3,
+     "test": "colonoscopy",
+     "written": "screening colonoscopy on April 14, 2022",
+     "status": "done",
+     "date": "April 14, 2022",
+     "result": "three small polyps. Pathology shows tubular adenomas with no high-grade change.",
+     "repeat": "repeat the colonoscopy in 3 years.",
+     "incomplete": false,
+     "reporter": "record",
+     "for_other": null,
+     "quote": "screening colonoscopy on April 14, 2022. The prep was good"
+    },
+    {
+     "page": 4,
+     "test": "ldct",
+     "written": "LOW-DOSE CT CHEST, LUNG CANCER SCREENING",
+     "status": "done",
+     "date": "06/09/2026",
+     "result": "Lung-RADS 2, benign appearance.",
+     "repeat": "Continue annual screening with low-dose CT in 12 months.",
+     "incomplete": false,
+     "reporter": "record",
+     "for_other": null,
+     "quote": "Lung-RADS 2, benign appearance. Continue annual screening"
+    },
+    {
+     "page": 5,
+     "test": "a1c",
+     "written": "Hemoglobin A1c 6.6 H",
+     "status": "done",
+     "date": "01/27/2026",
+     "result": "6.6 %",
+     "repeat": null,
+     "incomplete": false,
+     "reporter": "record",
+     "for_other": null,
+     "quote": "Hemoglobin A1c           6.6       H      4.8-5.6 %"
+    },
+    {
+     "page": 5,
+     "test": "hcv_antibody",
+     "written": "Hepatitis C antibody, collected 08/11/2020: REACTIVE.",
+     "status": "done",
+     "date": "08/11/2020",
+     "result": "REACTIVE.",
+     "repeat": null,
+     "incomplete": false,
+     "reporter": "record",
+     "for_other": null,
+     "quote": "Hepatitis C antibody, collected 08/11/2020: REACTIVE."
+    },
+    {
+     "page": 5,
+     "test": "hcv_rna",
+     "written": "Follow with HCV RNA test.",
+     "status": "suggested",
+     "date": null,
+     "result": null,
+     "repeat": null,
+     "incomplete": false,
+     "reporter": "record",
+     "for_other": null,
+     "quote": "Follow with HCV RNA test."
+    }
+   ],
+   "history": [
+    {
+     "page": 5,
+     "item": "hepatitis_c",
+     "state": "has",
+     "for_other": null,
+     "written": "Hepatitis C antibody, collected 08/11/2020: REACTIVE. Follow with HCV RNA test.",
+     "quote": "Hepatitis C antibody, collected 08/11/2020: REACTIVE."
+    }
+   ],
+   "smoking": [
+    {
+     "page": 2,
+     "status": "current",
+     "pack_years": null,
+     "packs_per_day": 1,
+     "years": 35,
+     "quit": null,
+     "quote": "Current smoker, 1 pack per day for 35 years. Not ready to quit."
+    }
+   ],
+   "bmi": [
+    {
+     "page": 2,
+     "value": 28.8,
+     "quote": "BMI 28.8."
+    }
+   ]
+  }
+ },
+ "lines": {
+  "1d0101aba5f3afe5": {
+   "notes": [
+    {
+     "gap": "G1",
+     "text": "A reactive hepatitis C antibody test from August 11, 2020 needs an RNA test or a clinician's plan. The chart has no later test that settles it."
+    },
+    {
+     "gap": "G2",
+     "text": "A Hemoglobin A1c of 6.6% from January 27, 2026 is in the diabetes range with no diabetes diagnosis. The chart shows no later test that settles it."
+    },
+    {
+     "gap": "G3",
+     "text": "The last colonoscopy was April 14, 2022 and ran out April 14, 2025. The page asked for a repeat in 3 years, sooner than the rule's 10 years."
+    }
+   ],
+   "messages": [
+    {
+     "gap": "G3",
+     "text": "You are due for colon cancer screening, which can be a colonoscopy or a stool test. Your last one was a colonoscopy on April 14, 2022."
+    }
+   ]
+  }
+ }
+}

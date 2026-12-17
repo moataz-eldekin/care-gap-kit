@@ -1,0 +1,37 @@
+{
+  "name": "care-gaps",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "eval": "python3 scripts/eval.py",
+    "test": "tsx tests/rules.ts && tsx tests/hard.ts && tsx tests/stay-open.ts && tsx tests/review.ts && tsx tests/review-2.ts && tsx tests/review-3.ts && tsx tests/review-4.ts && tsx tests/mixed.ts"
+  },
+  "dependencies": {
+    "@tesseract.js-data/eng": "1.0.0",
+    "lucide-react": "1.71.0",
+    "next": "16.4.6",
+    "pdf-to-img": "7.0.2",
+    "pdfjs-dist": "^6.4.299",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-markdown": "10.1.0",
+    "remark-gfm": "4.0.1",
+    "sharp": "0.35.5",
+    "tesseract.js": "7.0.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.6",
+    "tailwindcss": "4.3.3",
+    "tsx": "^4.23.16",
+    "typescript": "^5"
+  }
+}

@@ -1,0 +1,241 @@
+{
+ "chunks": {
+  "8529f0f9713e4e4b": {
+   "pages": [
+    {
+     "page": 1,
+     "patient_name": "James O'Connor",
+     "dob": "1971-08-12",
+     "document_type": "Office Visit Note",
+     "date_of_service": "2026-11-09",
+     "doc_kind": "visit_note",
+     "author": "Samuel Ortiz, PA-C",
+     "facility": "LAKEVIEW FAMILY HEALTH"
+    },
+    {
+     "page": 2,
+     "patient_name": "James O'Connor",
+     "dob": "1971-08-12",
+     "document_type": "Laboratory Results",
+     "date_of_service": "2026-03-02",
+     "doc_kind": "lab_result",
+     "author": null,
+     "facility": "LAKEVIEW CLINICAL LABORATORY"
+    },
+    {
+     "page": 3,
+     "patient_name": "James Connors",
+     "dob": "1966-02-28",
+     "document_type": "Laboratory Results",
+     "date_of_service": "2026-07-15",
+     "doc_kind": "lab_result",
+     "author": null,
+     "facility": "LAKEVIEW CLINICAL LABORATORY"
+    },
+    {
+     "page": 4,
+     "patient_name": "James O'Connor",
+     "dob": "1971-08-12",
+     "document_type": "Dilated Eye Exam Report",
+     "date_of_service": "2026-05-20",
+     "doc_kind": "report",
+     "author": "Grace Lin, OD",
+     "facility": "SPRINGFIELD EYE CARE"
+    },
+    {
+     "page": 5,
+     "patient_name": "James O'Connor",
+     "dob": "1971-08-12",
+     "document_type": "Records Cover Sheet",
+     "date_of_service": "2026-11-02",
+     "doc_kind": "other",
+     "author": null,
+     "facility": null
+    }
+   ],
+   "tests": [
+    {
+     "page": 1,
+     "test": "foot_exam",
+     "written": "Complete foot exam done today",
+     "status": "done",
+     "date": "this visit",
+     "result": "pulses present, monofilament intact at all sites, skin intact",
+     "repeat": null,
+     "incomplete": false,
+     "reporter": "record",
+     "for_other": null,
+     "quote": "Complete foot exam done today: pulses present, monofilament intact at all sites, skin intact."
+    },
+    {
+     "page": 1,
+     "test": "a1c",
+     "written": "A1c was 8.1 % on 03/02/2026",
+     "status": "done",
+     "date": "03/02/2026",
+     "result": "8.1 %",
+     "repeat": null,
+     "incomplete": false,
+     "reporter": "record",
+     "for_other": null,
+     "quote": "A1c was 8.1 % on 03/02/2026. Needs repeat labs."
+    },
+    {
+     "page": 1,
+     "test": "colonoscopy",
+     "written": "Never had a colonoscopy.",
+     "status": "missed",
+     "date": null,
+     "result": null,
+     "repeat": null,
+     "incomplete": false,
+     "reporter": "record",
+     "for_other": null,
+     "quote": "Never had a colonoscopy."
+    },
+    {
+     "page": 2,
+     "test": "a1c",
+     "written": "Hemoglobin A1c 8.1 H",
+     "status": "done",
+     "date": "03/02/2026",
+     "result": "8.1 H (4.8-5.6 %)",
+     "repeat": null,
+     "incomplete": false,
+     "reporter": "record",
+     "for_other": null,
+     "quote": "Hemoglobin A1c           8.1       H      4.8-5.6 %"
+    },
+    {
+     "page": 2,
+     "test": "egfr",
+     "written": "eGFR 86",
+     "status": "done",
+     "date": "03/02/2026",
+     "result": "86 (>59 mL/min/1.73)",
+     "repeat": null,
+     "incomplete": false,
+     "reporter": "record",
+     "for_other": null,
+     "quote": "eGFR                     86               >59 mL/min/1.73"
+    },
+    {
+     "page": 3,
+     "test": "fit",
+     "written": "Fecal immunochemical test (FIT) Negative",
+     "status": "done",
+     "date": "07/15/2026",
+     "result": "Negative",
+     "repeat": null,
+     "incomplete": false,
+     "reporter": "record",
+     "for_other": null,
+     "quote": "Fecal immunochemical test (FIT)      Negative    Negative"
+    },
+    {
+     "page": 3,
+     "test": "uacr",
+     "written": "Albumin/Creatinine Ratio, Urine 12",
+     "status": "done",
+     "date": "07/15/2026",
+     "result": "12 (0-29 mg/g creat)",
+     "repeat": null,
+     "incomplete": false,
+     "reporter": "record",
+     "for_other": null,
+     "quote": "Albumin/Creatinine Ratio, Urine      12          0-29 mg/g creat"
+    },
+    {
+     "page": 4,
+     "test": "dilated_eye_exam",
+     "written": "Both pupils dilated. Retina examined. No diabetic retinopathy",
+     "status": "done",
+     "date": "05/20/2026",
+     "result": "No diabetic retinopathy in either eye",
+     "repeat": "Repeat dilated exam in 1 year",
+     "incomplete": false,
+     "reporter": "record",
+     "for_other": null,
+     "quote": "Both pupils dilated. Retina examined."
+    },
+    {
+     "page": 5,
+     "test": "hcv_antibody",
+     "written": "Hepatitis C antibody: nonreactive, 04/18/2022",
+     "status": "done",
+     "date": "04/18/2022",
+     "result": "nonreactive",
+     "repeat": null,
+     "incomplete": false,
+     "reporter": "record",
+     "for_other": null,
+     "quote": "Hepatitis C antibody: nonreactive, 04/18/2022."
+    }
+   ],
+   "history": [
+    {
+     "page": 1,
+     "item": "diabetes",
+     "state": "has",
+     "for_other": null,
+     "written": "type 2 diabetes since 2017",
+     "quote": "55-year-old man with type 2 diabetes since 2017"
+    }
+   ],
+   "smoking": [
+    {
+     "page": 1,
+     "status": "former",
+     "pack_years": null,
+     "packs_per_day": null,
+     "years": null,
+     "quit": "2019",
+     "quote": "Former smoker, quit in 2019."
+    }
+   ],
+   "bmi": [
+    {
+     "page": 1,
+     "value": 34.5,
+     "quote": "BMI 34.5"
+    }
+   ]
+  }
+ },
+ "lines": {
+  "d907a94ceaa89d13": {
+   "notes": [
+    {
+     "gap": "G1",
+     "text": "The patient used to smoke, but the chart does not say how much. A person must settle how many packs a day and for how many years, since the rule needs 20 pack-years."
+    },
+    {
+     "gap": "G2",
+     "text": "The chart shows no colonoscopy or stool test."
+    },
+    {
+     "gap": "G3",
+     "text": "The last hemoglobin A1c was March 2, 2026; it ran out September 2, 2026."
+    },
+    {
+     "gap": "G4",
+     "text": "The chart shows no urine albumin (uACR). Kidney blood test (eGFR) is up to date."
+    }
+   ],
+   "messages": [
+    {
+     "gap": "G2",
+     "text": "You are due for colon cancer screening, which can be a colonoscopy or a stool test."
+    },
+    {
+     "gap": "G3",
+     "text": "It is time for an A1c blood sugar test; your last one was March 2, 2026."
+    },
+    {
+     "gap": "G4",
+     "text": "You are due for a urine test for the kidneys."
+    }
+   ]
+  }
+ }
+}

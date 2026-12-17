@@ -1,0 +1,243 @@
+{
+ "chunks": {
+  "5d67d69364539d57": {
+   "pages": [
+    {
+     "page": 1,
+     "patient_name": "Marisol Vega",
+     "dob": "1974-07-30",
+     "document_type": "Reminder List",
+     "date_of_service": "2026-12-01",
+     "doc_kind": "history",
+     "author": null,
+     "facility": "LAKEVIEW FAMILY HEALTH"
+    },
+    {
+     "page": 2,
+     "patient_name": "Marisol Vega",
+     "dob": "1974-07-30",
+     "document_type": "Office Visit Note",
+     "date_of_service": "2026-09-10",
+     "doc_kind": "visit_note",
+     "author": "Priya Raman, MD, Family Medicine",
+     "facility": "LAKEVIEW FAMILY HEALTH"
+    },
+    {
+     "page": 3,
+     "patient_name": "Marisol Vega",
+     "dob": "1974-07-30",
+     "document_type": "Letter to primary care",
+     "date_of_service": "2016-04-18",
+     "doc_kind": "letter",
+     "author": "Helen Marsh, MD, Gynecology",
+     "facility": "MIDSTATE WOMEN'S HEALTH"
+    },
+    {
+     "page": 4,
+     "patient_name": "Marisol Vega",
+     "dob": "1974-07-30",
+     "document_type": "Laboratory Results",
+     "date_of_service": "2026-02-24",
+     "doc_kind": "lab_result",
+     "author": null,
+     "facility": "LAKEVIEW CLINICAL LABORATORY"
+    }
+   ],
+   "tests": [
+    {
+     "page": 1,
+     "test": "pap",
+     "written": "Pap test: OVERDUE. No record of a Pap test since 2015.",
+     "status": "missed",
+     "date": "2015",
+     "result": null,
+     "repeat": null,
+     "incomplete": false,
+     "reporter": "record",
+     "for_other": null,
+     "quote": "Pap test: OVERDUE. No record of a Pap test since 2015."
+    },
+    {
+     "page": 1,
+     "test": "mammogram",
+     "written": "Mammogram: last done 10/08/2024.",
+     "status": "done",
+     "date": "10/08/2024",
+     "result": null,
+     "repeat": null,
+     "incomplete": false,
+     "reporter": "record",
+     "for_other": null,
+     "quote": "Mammogram: last done 10/08/2024."
+    },
+    {
+     "page": 1,
+     "test": "colonoscopy",
+     "written": "Colonoscopy: done 06/14/2021, normal.",
+     "status": "done",
+     "date": "06/14/2021",
+     "result": "normal",
+     "repeat": null,
+     "incomplete": false,
+     "reporter": "record",
+     "for_other": null,
+     "quote": "Colonoscopy: done 06/14/2021, normal."
+    },
+    {
+     "page": 1,
+     "test": "hcv_antibody",
+     "written": "Hepatitis C antibody: nonreactive, 02/20/2018.",
+     "status": "done",
+     "date": "02/20/2018",
+     "result": "nonreactive",
+     "repeat": null,
+     "incomplete": false,
+     "reporter": "record",
+     "for_other": null,
+     "quote": "Hepatitis C antibody: nonreactive, 02/20/2018."
+    },
+    {
+     "page": 2,
+     "test": "eye_exam_other",
+     "written": "Got new glasses in July 2026 after an eye exam at the mall optical shop, no drops used.",
+     "status": "done",
+     "date": "July 2026",
+     "result": null,
+     "repeat": null,
+     "incomplete": false,
+     "reporter": "patient",
+     "for_other": null,
+     "quote": "Got new glasses in July 2026 after an eye exam at the mall optical shop, no drops used."
+    },
+    {
+     "page": 2,
+     "test": "a1c",
+     "written": "Hemoglobin A1c 7.4 %",
+     "status": "done",
+     "date": "09/10/2026",
+     "result": "7.4 %",
+     "repeat": "in 6 months",
+     "incomplete": false,
+     "reporter": "record",
+     "for_other": null,
+     "quote": "Hemoglobin A1c 7.4 % (09/10/2026)."
+    },
+    {
+     "page": 2,
+     "test": "foot_exam",
+     "written": "Last complete foot exam was 06/03/2025, normal.",
+     "status": "done",
+     "date": "06/03/2025",
+     "result": "normal",
+     "repeat": "Do at next visit",
+     "incomplete": false,
+     "reporter": "record",
+     "for_other": null,
+     "quote": "Last complete foot exam was 06/03/2025, normal."
+    },
+    {
+     "page": 4,
+     "test": "egfr",
+     "written": "eGFR 86",
+     "status": "done",
+     "date": "02/24/2026",
+     "result": "86",
+     "repeat": null,
+     "incomplete": false,
+     "reporter": "record",
+     "for_other": null,
+     "quote": "eGFR                              86               >59 mL/min/1.73"
+    },
+    {
+     "page": 4,
+     "test": "uacr",
+     "written": "Albumin/Creatinine Ratio, Urine 18",
+     "status": "done",
+     "date": "02/24/2026",
+     "result": "18",
+     "repeat": null,
+     "incomplete": false,
+     "reporter": "record",
+     "for_other": null,
+     "quote": "Albumin/Creatinine Ratio, Urine   18               0-29 mg/g creat"
+    }
+   ],
+   "history": [
+    {
+     "page": 2,
+     "item": "diabetes",
+     "state": "has",
+     "for_other": null,
+     "written": "type 2 diabetes",
+     "quote": "52-year-old woman with type 2 diabetes."
+    },
+    {
+     "page": 2,
+     "item": "diabetes",
+     "state": "has",
+     "for_other": null,
+     "written": "Type 2 diabetes, above goal",
+     "quote": "Type 2 diabetes, above goal. Increase metformin."
+    },
+    {
+     "page": 3,
+     "item": "hysterectomy_cervix_removed",
+     "state": "has",
+     "for_other": null,
+     "written": "total abdominal hysterectomy for fibroids and heavy bleeding. The cervix was removed with the uterus.",
+     "quote": "total abdominal hysterectomy for fibroids and heavy bleeding."
+    }
+   ],
+   "smoking": [
+    {
+     "page": 2,
+     "status": "never",
+     "pack_years": null,
+     "packs_per_day": null,
+     "years": null,
+     "quit": null,
+     "quote": "Social history: Never smoker."
+    }
+   ],
+   "bmi": [
+    {
+     "page": 2,
+     "value": 33,
+     "quote": "BMI 33.0."
+    }
+   ]
+  }
+ },
+ "lines": {
+  "733a5274c2160db3": {
+   "notes": [
+    {
+     "gap": "G1",
+     "text": "The last mammogram was October 8, 2024 and expired October 8, 2026. The chart has no newer mammogram result."
+    },
+    {
+     "gap": "G2",
+     "text": "No dilated eye exam is documented. The July 2026 mall optical shop visit used no drops and does not count as a dilated exam."
+    },
+    {
+     "gap": "G3",
+     "text": "The last complete foot exam was June 3, 2025 and expired June 3, 2026. The chart has no newer complete foot exam."
+    }
+   ],
+   "messages": [
+    {
+     "gap": "G1",
+     "text": "You are due for a mammogram; your last one was October 8, 2024."
+    },
+    {
+     "gap": "G2",
+     "text": "It is time for a dilated eye exam."
+    },
+    {
+     "gap": "G3",
+     "text": "You are due for a complete foot exam; your last one was June 3, 2025."
+    }
+   ]
+  }
+ }
+}

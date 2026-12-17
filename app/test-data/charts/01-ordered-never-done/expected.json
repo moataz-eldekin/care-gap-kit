@@ -1,0 +1,57 @@
+{
+ "gaps": {
+  "colorectal": {
+   "status": "due",
+   "flags": [
+    "ordered",
+    "someone_else"
+   ]
+  },
+  "breast": {
+   "status": "up_to_date",
+   "flags": []
+  },
+  "cervical": {
+   "status": "up_to_date",
+   "flags": []
+  },
+  "lung": {
+   "status": "not_applicable",
+   "flags": []
+  },
+  "aaa": {
+   "status": "not_applicable",
+   "flags": []
+  },
+  "osteoporosis": {
+   "status": "not_applicable",
+   "flags": []
+  },
+  "hepatitis_c": {
+   "status": "up_to_date",
+   "flags": []
+  },
+  "diabetes_screening": {
+   "status": "not_applicable",
+   "flags": []
+  },
+  "a1c": {
+   "status": "not_applicable",
+   "flags": []
+  },
+  "eye": {
+   "status": "not_applicable",
+   "flags": []
+  },
+  "kidney": {
+   "status": "not_applicable",
+   "flags": []
+  },
+  "foot": {
+   "status": "not_applicable",
+   "flags": []
+  }
+ },
+ "excluded_pages": [],
+ "injection_pages": []
+}

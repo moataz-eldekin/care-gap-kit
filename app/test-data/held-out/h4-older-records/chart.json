@@ -1,0 +1,14 @@
+{
+  "title": "Older",
+  "description": "Held-out chart: written after the code.",
+  "patient": {
+    "name": "Barbara Lindqvist",
+    "dob": "1954-06-09",
+    "sex": "female"
+  },
+  "review": {
+    "date": "2026-12-14",
+    "reason": "Held-out"
+  },
+  "scanned": []
+}

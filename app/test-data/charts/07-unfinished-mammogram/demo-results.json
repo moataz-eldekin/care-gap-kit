@@ -1,0 +1,230 @@
+{
+ "chunks": {
+  "de1c8ac4188dc043": {
+   "pages": [
+    {
+     "page": 1,
+     "patient_name": "Denise Carter",
+     "dob": "1980-02-20",
+     "document_type": "New Patient Intake Form",
+     "date_of_service": "2026-10-06",
+     "doc_kind": "history",
+     "author": null,
+     "facility": "LAKEVIEW FAMILY HEALTH"
+    },
+    {
+     "page": 2,
+     "patient_name": "Denise Carter",
+     "dob": "1980-02-20",
+     "document_type": "Office Visit Note",
+     "date_of_service": "2026-10-06",
+     "doc_kind": "visit_note",
+     "author": "Priya Raman, MD, Family Medicine",
+     "facility": "LAKEVIEW FAMILY HEALTH"
+    },
+    {
+     "page": 3,
+     "patient_name": "Denise Carter",
+     "dob": "1980-02-20",
+     "document_type": "Screening Mammogram Report",
+     "date_of_service": "2026-09-17",
+     "doc_kind": "report",
+     "author": "Leon Archer, MD, Radiology",
+     "facility": "NORTHSIDE IMAGING CENTER"
+    },
+    {
+     "page": 4,
+     "patient_name": "Denise Carter",
+     "dob": "1980-02-20",
+     "document_type": "Outside Lab Summary",
+     "date_of_service": null,
+     "doc_kind": "lab_result",
+     "author": null,
+     "facility": "RIVERBEND CLINIC"
+    }
+   ],
+   "tests": [
+    {
+     "page": 1,
+     "test": "pap",
+     "written": "Last Pap test: 2023, normal",
+     "status": "done",
+     "date": "2023",
+     "result": "normal",
+     "repeat": null,
+     "incomplete": false,
+     "reporter": "patient",
+     "for_other": null,
+     "quote": "Last Pap test: 2023, normal"
+    },
+    {
+     "page": 2,
+     "test": "sdna_fit",
+     "written": "Cologuard done 02/11/2025, negative",
+     "status": "done",
+     "date": "02/11/2025",
+     "result": "negative",
+     "repeat": null,
+     "incomplete": false,
+     "reporter": "record",
+     "for_other": null,
+     "quote": "Cologuard done 02/11/2025, negative."
+    },
+    {
+     "page": 2,
+     "test": "pap",
+     "written": "Pap 2023 at her old clinic, normal per outside summary",
+     "status": "done",
+     "date": "2023",
+     "result": "normal",
+     "repeat": null,
+     "incomplete": false,
+     "reporter": "record",
+     "for_other": null,
+     "quote": "Pap 2023 at her old clinic, normal per outside summary."
+    },
+    {
+     "page": 3,
+     "test": "mammogram",
+     "written": "SCREENING MAMMOGRAM REPORT",
+     "status": "done",
+     "date": "09/17/2026",
+     "result": "BI-RADS 0, incomplete",
+     "repeat": null,
+     "incomplete": true,
+     "reporter": "record",
+     "for_other": null,
+     "quote": "BI-RADS 0, incomplete. Additional imaging is needed"
+    },
+    {
+     "page": 3,
+     "test": "breast_ultrasound",
+     "written": "ultrasound",
+     "status": "ordered",
+     "date": null,
+     "result": null,
+     "repeat": null,
+     "incomplete": false,
+     "reporter": "record",
+     "for_other": null,
+     "quote": "left diagnostic mammogram and ultrasound."
+    },
+    {
+     "page": 3,
+     "test": "mammogram",
+     "written": "left diagnostic mammogram",
+     "status": "ordered",
+     "date": null,
+     "result": null,
+     "repeat": null,
+     "incomplete": false,
+     "reporter": "record",
+     "for_other": null,
+     "quote": "left diagnostic mammogram and ultrasound."
+    },
+    {
+     "page": 4,
+     "test": "fasting_glucose",
+     "written": "Fasting glucose 92 mg/dL 05/08/2023",
+     "status": "done",
+     "date": "05/08/2023",
+     "result": "92 mg/dL",
+     "repeat": null,
+     "incomplete": false,
+     "reporter": "record",
+     "for_other": null,
+     "quote": "Fasting glucose 92 mg/dL 05/08/2023"
+    },
+    {
+     "page": 4,
+     "test": "hcv_antibody",
+     "written": "Hepatitis C antibody Nonreactive 03/14/2012",
+     "status": "done",
+     "date": "03/14/2012",
+     "result": "Nonreactive",
+     "repeat": null,
+     "incomplete": false,
+     "reporter": "record",
+     "for_other": null,
+     "quote": "Hepatitis C antibody Nonreactive 03/14/2012"
+    }
+   ],
+   "history": [
+    {
+     "page": 1,
+     "item": "breast_cancer",
+     "state": "has",
+     "for_other": "Mother",
+     "written": "Mother had breast cancer at 61",
+     "quote": "Mother had breast cancer at 61."
+    },
+    {
+     "page": 1,
+     "item": "diabetes",
+     "state": "has",
+     "for_other": "Father",
+     "written": "Father has diabetes",
+     "quote": "Father has diabetes."
+    },
+    {
+     "page": 2,
+     "item": "gestational_diabetes",
+     "state": "has",
+     "for_other": null,
+     "written": "History of gestational diabetes in 2012",
+     "quote": "History of gestational diabetes in 2012."
+    },
+    {
+     "page": 2,
+     "item": "diabetes",
+     "state": "ruled_out",
+     "for_other": null,
+     "written": "No diabetes now",
+     "quote": "No diabetes now."
+    }
+   ],
+   "smoking": [
+    {
+     "page": 1,
+     "status": "never",
+     "pack_years": null,
+     "packs_per_day": null,
+     "years": null,
+     "quit": null,
+     "quote": "Have you ever smoked? No, never."
+    }
+   ],
+   "bmi": [
+    {
+     "page": 2,
+     "value": 27.5,
+     "quote": "BMI 27.5"
+    }
+   ]
+  }
+ },
+ "lines": {
+  "2c423601581394f4": {
+   "notes": [
+    {
+     "gap": "G1",
+     "text": "Mammogram of September 17, 2026 returned BI-RADS 0, incomplete, and the chart shows no later test that settles it. A next step must be determined."
+    },
+    {
+     "gap": "G2",
+     "text": "Pap test in the visit note was done in 2023; whether it still counts depends on the exact day it was performed. That date must be settled."
+    },
+    {
+     "gap": "G3",
+     "text": "The last fasting glucose was May 8, 2023 and ran out May 8, 2026. No newer result is in the chart."
+    }
+   ],
+   "messages": [
+    {
+     "gap": "G3",
+     "text": "You are due for a blood sugar check. Your last one was a fasting blood sugar test on May 8, 2023."
+    }
+   ]
+  }
+ }
+}

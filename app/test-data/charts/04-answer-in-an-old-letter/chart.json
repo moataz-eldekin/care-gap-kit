@@ -1,0 +1,16 @@
+{
+  "title": "The answer is in an old scanned letter",
+  "description": "Walter Kim, 63. His list says the 2022 colonoscopy is good until 2032. The scanned GI letter says polyps were removed and to repeat it in 3 years, so it ran out in 2025.",
+  "patient": {
+    "name": "Walter Kim",
+    "dob": "1963-01-18",
+    "sex": "male"
+  },
+  "review": {
+    "date": "2026-12-14",
+    "reason": "Annual visit prep"
+  },
+  "scanned": [
+    3
+  ]
+}

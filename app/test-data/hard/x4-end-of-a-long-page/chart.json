@@ -1,0 +1,14 @@
+{
+  "title": "End of a long page",
+  "description": "Hard chart: ordinary wording that once closed a gap by mistake.",
+  "patient": {
+    "name": "Victor Salas",
+    "dob": "1959-05-20",
+    "sex": "male"
+  },
+  "review": {
+    "date": "2026-12-14",
+    "reason": "Hard chart"
+  },
+  "scanned": []
+}

@@ -1,0 +1,239 @@
+{
+ "chunks": {
+  "1a96c5893691b4e0": {
+   "pages": [
+    {
+     "page": 1,
+     "patient_name": "Robert Haynes",
+     "dob": "1952-04-11",
+     "document_type": "Problem List",
+     "date_of_service": "2026-10-15",
+     "doc_kind": "history",
+     "author": null,
+     "facility": "LAKEVIEW FAMILY HEALTH"
+    },
+    {
+     "page": 2,
+     "patient_name": "Robert Haynes",
+     "dob": "1952-04-11",
+     "document_type": "Office Visit Note",
+     "date_of_service": "2026-10-15",
+     "doc_kind": "visit_note",
+     "author": "Priya Raman, MD, Family Medicine",
+     "facility": "LAKEVIEW FAMILY HEALTH"
+    },
+    {
+     "page": 3,
+     "patient_name": "Robert Haynes",
+     "dob": "1952-04-11",
+     "document_type": "Dilated Eye Exam Report",
+     "date_of_service": "2026-01-20",
+     "doc_kind": "report",
+     "author": "Grace Lin, OD",
+     "facility": "SPRINGFIELD EYE CARE"
+    },
+    {
+     "page": 4,
+     "patient_name": "Robert Haynes",
+     "dob": "1952-04-11",
+     "document_type": "Ultrasound Abdominal Aorta",
+     "date_of_service": "2019-09-05",
+     "doc_kind": "report",
+     "author": "Ana Delgado, MD, Radiology",
+     "facility": "NORTHSIDE IMAGING CENTER"
+    },
+    {
+     "page": 5,
+     "patient_name": "Robert Haynes",
+     "dob": "1952-04-11",
+     "document_type": "Laboratory Results",
+     "date_of_service": "2026-04-08",
+     "doc_kind": "lab_result",
+     "author": null,
+     "facility": "LAKEVIEW CLINICAL LABORATORY"
+    }
+   ],
+   "tests": [
+    {
+     "page": 2,
+     "test": "a1c",
+     "written": "Hemoglobin A1c 6.8 %",
+     "status": "done",
+     "date": "today",
+     "result": "6.8 %",
+     "repeat": "A1c in 6 months",
+     "incomplete": false,
+     "reporter": "record",
+     "for_other": null,
+     "quote": "Hemoglobin A1c 6.8 % today"
+    },
+    {
+     "page": 2,
+     "test": "foot_exam",
+     "written": "Foot exam today with monofilament: normal sensation, pulses 2+, no sores",
+     "status": "done",
+     "date": "today",
+     "result": "normal sensation, pulses 2+, no sores",
+     "repeat": null,
+     "incomplete": false,
+     "reporter": "record",
+     "for_other": null,
+     "quote": "Foot exam today with monofilament: normal sensation, pulses 2+, no sores"
+    },
+    {
+     "page": 2,
+     "test": "colonoscopy",
+     "written": "Last colonoscopy 03/2024, no dysplasia",
+     "status": "done",
+     "date": "03/2024",
+     "result": "no dysplasia",
+     "repeat": null,
+     "incomplete": false,
+     "reporter": "record",
+     "for_other": null,
+     "quote": "Last colonoscopy 03/2024, no dysplasia"
+    },
+    {
+     "page": 3,
+     "test": "dilated_eye_exam",
+     "written": "Dilated fundus exam, both eyes. No diabetic retinopathy.",
+     "status": "done",
+     "date": "01/20/2026",
+     "result": "No diabetic retinopathy. Mild cataracts.",
+     "repeat": "Return in 1 year",
+     "incomplete": false,
+     "reporter": "record",
+     "for_other": null,
+     "quote": "Dilated fundus exam, both eyes"
+    },
+    {
+     "page": 4,
+     "test": "aorta_ultrasound",
+     "written": "ULTRASOUND ABDOMINAL AORTA, Maximum aortic diameter 2.1 cm",
+     "status": "done",
+     "date": "09/05/2019",
+     "result": "Maximum aortic diameter 2.1 cm. No abdominal aortic aneurysm.",
+     "repeat": null,
+     "incomplete": false,
+     "reporter": "record",
+     "for_other": null,
+     "quote": "Maximum aortic diameter 2.1 cm"
+    },
+    {
+     "page": 5,
+     "test": "egfr",
+     "written": "Creatinine, serum 0.98; eGFR 79",
+     "status": "done",
+     "date": "04/08/2026",
+     "result": "79",
+     "repeat": null,
+     "incomplete": false,
+     "reporter": "record",
+     "for_other": null,
+     "quote": "eGFR 79"
+    },
+    {
+     "page": 5,
+     "test": "uacr",
+     "written": "Albumin/Creatinine Ratio, Urine 22",
+     "status": "done",
+     "date": "04/08/2026",
+     "result": "22",
+     "repeat": null,
+     "incomplete": false,
+     "reporter": "record",
+     "for_other": null,
+     "quote": "Albumin/Creatinine Ratio, Urine 22"
+    }
+   ],
+   "history": [
+    {
+     "page": 1,
+     "item": "diabetes",
+     "state": "has",
+     "for_other": null,
+     "written": "Type 2 diabetes mellitus",
+     "quote": "Type 2 diabetes mellitus"
+    },
+    {
+     "page": 1,
+     "item": "inflammatory_bowel_disease",
+     "state": "has",
+     "for_other": null,
+     "written": "Ulcerative colitis, diagnosed 1994",
+     "quote": "Ulcerative colitis, diagnosed 1994"
+    },
+    {
+     "page": 1,
+     "item": "hepatitis_c",
+     "state": "has",
+     "for_other": null,
+     "written": "Hepatitis C, treated and cured 2017",
+     "quote": "Hepatitis C, treated and cured 2017"
+    },
+    {
+     "page": 2,
+     "item": "diabetes",
+     "state": "has",
+     "for_other": null,
+     "written": "Type 2 diabetes, at goal",
+     "quote": "Type 2 diabetes, at goal"
+    },
+    {
+     "page": 2,
+     "item": "inflammatory_bowel_disease",
+     "state": "has",
+     "for_other": null,
+     "written": "Ulcerative colitis, quiet",
+     "quote": "Ulcerative colitis, quiet"
+    },
+    {
+     "page": 4,
+     "item": "aortic_aneurysm",
+     "state": "ruled_out",
+     "for_other": null,
+     "written": "No abdominal aortic aneurysm",
+     "quote": "No abdominal aortic aneurysm"
+    }
+   ],
+   "smoking": [
+    {
+     "page": 1,
+     "status": "former",
+     "pack_years": 40,
+     "packs_per_day": null,
+     "years": null,
+     "quit": "2008",
+     "quote": "Former smoker, 40 pack-years, quit 2008"
+    },
+    {
+     "page": 4,
+     "status": "former",
+     "pack_years": null,
+     "packs_per_day": null,
+     "years": null,
+     "quit": null,
+     "quote": "Former smoker"
+    }
+   ],
+   "bmi": [
+    {
+     "page": 2,
+     "value": 27.9,
+     "quote": "BMI 27.9"
+    }
+   ]
+  }
+ },
+ "lines": {
+  "45805748ad95aed9": {
+   "notes": [
+    {
+     "gap": "G1",
+     "text": "Colorectal cancer screening needs a look: the chart shows inflammatory bowel disease and \"Ulcerative colitis, quiet\" in the visit note, so the standard schedule may not fit and a clinician must decide the appropriate approach."
+    }
+   ],
+   "messages": []
+  }
+ }
+}

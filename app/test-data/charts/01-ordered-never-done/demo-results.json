@@ -1,0 +1,225 @@
+{
+ "chunks": {
+  "48ec5cbd0bc4e5d0": {
+   "pages": [
+    {
+     "page": 1,
+     "patient_name": "Gloria Whitfield",
+     "dob": "1968-03-09",
+     "document_type": "Office Visit Note",
+     "date_of_service": "2024-10-22",
+     "doc_kind": "visit_note",
+     "author": "Priya Raman, MD",
+     "facility": "LAKEVIEW FAMILY HEALTH"
+    },
+    {
+     "page": 2,
+     "patient_name": "Gloria Whitfield",
+     "dob": "1968-03-09",
+     "document_type": "Screening Mammogram Report",
+     "date_of_service": "2025-08-19",
+     "doc_kind": "report",
+     "author": "Leon Archer, MD, Radiology",
+     "facility": "NORTHSIDE IMAGING CENTER"
+    },
+    {
+     "page": 3,
+     "patient_name": "Gloria Whitfield",
+     "dob": "1968-03-09",
+     "document_type": "Cervical Cytology and HPV Report",
+     "date_of_service": "2023-05-16",
+     "doc_kind": "lab_result",
+     "author": "T. Okafor, CT(ASCP)",
+     "facility": "MIDSTATE WOMEN'S HEALTH LAB"
+    },
+    {
+     "page": 4,
+     "patient_name": "Gloria Whitfield",
+     "dob": "1968-03-09",
+     "document_type": "Office Visit Note",
+     "date_of_service": "2025-11-03",
+     "doc_kind": "visit_note",
+     "author": "Priya Raman, MD",
+     "facility": "LAKEVIEW FAMILY HEALTH"
+    }
+   ],
+   "tests": [
+    {
+     "page": 1,
+     "test": "colonoscopy",
+     "written": "Colonoscopy ordered today",
+     "status": "ordered",
+     "date": "this visit",
+     "result": null,
+     "repeat": null,
+     "incomplete": false,
+     "reporter": "record",
+     "for_other": null,
+     "quote": "Colonoscopy ordered today, referral sent to Lakeview GI."
+    },
+    {
+     "page": 1,
+     "test": "colonoscopy",
+     "written": "Brother had a colonoscopy in 2023 with two polyps removed",
+     "status": "done",
+     "date": "2023",
+     "result": "two polyps removed",
+     "repeat": null,
+     "incomplete": false,
+     "reporter": "record",
+     "for_other": "Brother",
+     "quote": "Brother had a colonoscopy in 2023 with two polyps removed."
+    },
+    {
+     "page": 1,
+     "test": "pap",
+     "written": "Pap and HPV co-test up to date (05/2023)",
+     "status": "done",
+     "date": "05/2023",
+     "result": null,
+     "repeat": null,
+     "incomplete": false,
+     "reporter": "record",
+     "for_other": null,
+     "quote": "Pap and HPV co-test up to date (05/2023)."
+    },
+    {
+     "page": 1,
+     "test": "hpv",
+     "written": "Pap and HPV co-test up to date (05/2023)",
+     "status": "done",
+     "date": "05/2023",
+     "result": null,
+     "repeat": null,
+     "incomplete": false,
+     "reporter": "record",
+     "for_other": null,
+     "quote": "Pap and HPV co-test up to date (05/2023)."
+    },
+    {
+     "page": 2,
+     "test": "mammogram",
+     "written": "Digital screening mammogram, both breasts, with tomosynthesis",
+     "status": "done",
+     "date": "08/19/2025",
+     "result": "BI-RADS 1, negative",
+     "repeat": "Routine screening mammogram in 2 years",
+     "incomplete": false,
+     "reporter": "record",
+     "for_other": null,
+     "quote": "BI-RADS 1, negative. Routine screening mammogram in 2 years."
+    },
+    {
+     "page": 3,
+     "test": "pap",
+     "written": "Pap test result: Negative for intraepithelial lesion or malignancy",
+     "status": "done",
+     "date": "05/16/2023",
+     "result": "Negative for intraepithelial lesion or malignancy",
+     "repeat": null,
+     "incomplete": false,
+     "reporter": "record",
+     "for_other": null,
+     "quote": "Pap test result: Negative for intraepithelial lesion or malignancy."
+    },
+    {
+     "page": 3,
+     "test": "hpv",
+     "written": "High-risk HPV: Not detected",
+     "status": "done",
+     "date": "05/16/2023",
+     "result": "Not detected",
+     "repeat": null,
+     "incomplete": false,
+     "reporter": "record",
+     "for_other": null,
+     "quote": "High-risk HPV: Not detected."
+    },
+    {
+     "page": 4,
+     "test": "hcv_antibody",
+     "written": "Hepatitis C antibody nonreactive, 06/2019",
+     "status": "done",
+     "date": "06/2019",
+     "result": "nonreactive",
+     "repeat": null,
+     "incomplete": false,
+     "reporter": "record",
+     "for_other": null,
+     "quote": "Hepatitis C antibody nonreactive, 06/2019."
+    },
+    {
+     "page": 4,
+     "test": "colonoscopy",
+     "written": "never heard from the GI office about the test we talked about last year",
+     "status": "missed",
+     "date": null,
+     "result": null,
+     "repeat": null,
+     "incomplete": false,
+     "reporter": "patient",
+     "for_other": null,
+     "quote": "never heard from the GI office about the test we talked about last year"
+    }
+   ],
+   "history": [
+    {
+     "page": 4,
+     "item": "hepatitis_c",
+     "state": "ruled_out",
+     "for_other": null,
+     "written": "Hepatitis C antibody nonreactive",
+     "quote": "Hepatitis C antibody nonreactive, 06/2019."
+    }
+   ],
+   "smoking": [
+    {
+     "page": 1,
+     "status": "never",
+     "pack_years": null,
+     "packs_per_day": null,
+     "years": null,
+     "quit": null,
+     "quote": "Never smoker. One glass of wine on weekends."
+    },
+    {
+     "page": 4,
+     "status": "never",
+     "pack_years": null,
+     "packs_per_day": null,
+     "years": null,
+     "quit": null,
+     "quote": "Never smoker."
+    }
+   ],
+   "bmi": [
+    {
+     "page": 1,
+     "value": 24.1,
+     "quote": "BMI 24.1"
+    },
+    {
+     "page": 4,
+     "value": 24.3,
+     "quote": "BMI 24.3"
+    }
+   ]
+  }
+ },
+ "lines": {
+  "3979eeea2d831a54": {
+   "notes": [
+    {
+     "gap": "G1",
+     "text": "No colonoscopy or stool test is recorded. Colonoscopy was ordered October 22, 2024 with no result returned. A colonoscopy noted in 2023 belongs to the patient's brother and does not count."
+    }
+   ],
+   "messages": [
+    {
+     "gap": "G1",
+     "text": "You are due for colon cancer screening, which can be a colonoscopy or a stool test. We ordered a colonoscopy on October 22, 2024 and have no report yet."
+    }
+   ]
+  }
+ }
+}

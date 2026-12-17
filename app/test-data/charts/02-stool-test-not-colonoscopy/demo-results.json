@@ -1,0 +1,226 @@
+{
+ "chunks": {
+  "92efbe6bdfefb0df": {
+   "pages": [
+    {
+     "page": 1,
+     "patient_name": "Harold Jennings",
+     "dob": "1959-05-22",
+     "document_type": "Health Maintenance List",
+     "date_of_service": null,
+     "doc_kind": "history",
+     "author": null,
+     "facility": "LAKEVIEW FAMILY HEALTH"
+    },
+    {
+     "page": 2,
+     "patient_name": "Harold Jennings",
+     "dob": "1959-05-22",
+     "document_type": "Office Visit Note",
+     "date_of_service": "2025-03-12",
+     "doc_kind": "visit_note",
+     "author": "Samuel Ortiz, PA-C",
+     "facility": "LAKEVIEW FAMILY HEALTH"
+    },
+    {
+     "page": 3,
+     "patient_name": "Harold Jennings",
+     "dob": "1959-05-22",
+     "document_type": "Low-Dose CT Chest, Lung Cancer Screening",
+     "date_of_service": "2025-11-05",
+     "doc_kind": "report",
+     "author": "Ana Delgado, MD, Radiology",
+     "facility": "NORTHSIDE IMAGING CENTER"
+    },
+    {
+     "page": 4,
+     "patient_name": "Harold Jennings",
+     "dob": "1959-05-22",
+     "document_type": "Laboratory Results",
+     "date_of_service": "2024-10-02",
+     "doc_kind": "lab_result",
+     "author": null,
+     "facility": "LAKEVIEW CLINICAL LABORATORY"
+    }
+   ],
+   "tests": [
+    {
+     "page": 1,
+     "test": "fit",
+     "written": "FIT 10/02/2024, negative",
+     "status": "done",
+     "date": "10/02/2024",
+     "result": "negative",
+     "repeat": "Next due in 10 years",
+     "incomplete": false,
+     "reporter": "record",
+     "for_other": null,
+     "quote": "FIT 10/02/2024, negative. Next due in 10 years."
+    },
+    {
+     "page": 1,
+     "test": "ldct",
+     "written": "low-dose CT 11/05/2025, Lung-RADS 1",
+     "status": "done",
+     "date": "11/05/2025",
+     "result": "Lung-RADS 1",
+     "repeat": null,
+     "incomplete": false,
+     "reporter": "record",
+     "for_other": null,
+     "quote": "low-dose CT 11/05/2025, Lung-RADS 1."
+    },
+    {
+     "page": 1,
+     "test": "a1c",
+     "written": "A1c 5.5 % on 03/12/2025",
+     "status": "done",
+     "date": "03/12/2025",
+     "result": "5.5 %",
+     "repeat": null,
+     "incomplete": false,
+     "reporter": "record",
+     "for_other": null,
+     "quote": "A1c 5.5 % on 03/12/2025."
+    },
+    {
+     "page": 1,
+     "test": "hcv_antibody",
+     "written": "Hepatitis C: no result on file",
+     "status": "missed",
+     "date": null,
+     "result": null,
+     "repeat": null,
+     "incomplete": false,
+     "reporter": "record",
+     "for_other": null,
+     "quote": "Hepatitis C: no result on file."
+    },
+    {
+     "page": 1,
+     "test": "aorta_ultrasound",
+     "written": "Abdominal aorta: no result on file",
+     "status": "missed",
+     "date": null,
+     "result": null,
+     "repeat": null,
+     "incomplete": false,
+     "reporter": "record",
+     "for_other": null,
+     "quote": "Abdominal aorta: no result on file."
+    },
+    {
+     "page": 2,
+     "test": "a1c",
+     "written": "Hemoglobin A1c 5.5 %",
+     "status": "done",
+     "date": "this visit",
+     "result": "5.5 %",
+     "repeat": null,
+     "incomplete": false,
+     "reporter": "record",
+     "for_other": null,
+     "quote": "Results today: Hemoglobin A1c 5.5 %."
+    },
+    {
+     "page": 2,
+     "test": "ldct",
+     "written": "Keep up yearly lung scan",
+     "status": "suggested",
+     "date": null,
+     "result": null,
+     "repeat": "yearly",
+     "incomplete": false,
+     "reporter": "record",
+     "for_other": null,
+     "quote": "Keep up yearly lung scan."
+    },
+    {
+     "page": 3,
+     "test": "ldct",
+     "written": "Low-dose CT of the chest without contrast",
+     "status": "done",
+     "date": "11/05/2025",
+     "result": "Lung-RADS 1, negative",
+     "repeat": "Continue annual low-dose CT screening in 12 months",
+     "incomplete": false,
+     "reporter": "record",
+     "for_other": null,
+     "quote": "Impression: Lung-RADS 1, negative. Continue annual low-dose CT screening in 12 months."
+    },
+    {
+     "page": 4,
+     "test": "fit",
+     "written": "Fecal immunochemical test (FIT) Negative",
+     "status": "done",
+     "date": "10/02/2024",
+     "result": "Negative",
+     "repeat": null,
+     "incomplete": false,
+     "reporter": "record",
+     "for_other": null,
+     "quote": "Fecal immunochemical test (FIT)      Negative    Negative"
+    }
+   ],
+   "history": [],
+   "smoking": [
+    {
+     "page": 2,
+     "status": "former",
+     "pack_years": 30,
+     "packs_per_day": null,
+     "years": null,
+     "quit": "2015",
+     "quote": "Former smoker, 30 pack-years, quit in 2015."
+    }
+   ],
+   "bmi": [
+    {
+     "page": 2,
+     "value": 29.4,
+     "quote": "BMI 29.4."
+    }
+   ]
+  }
+ },
+ "lines": {
+  "d47242ff0d28bcdb": {
+   "notes": [
+    {
+     "gap": "G1",
+     "text": "The last FIT stool test was October 2, 2024 and coverage ran out October 2, 2025. The chart has no newer colorectal cancer screening result."
+    },
+    {
+     "gap": "G2",
+     "text": "The last low-dose chest CT was November 5, 2025 and coverage ran out November 5, 2026. The chart has no newer lung cancer screening result."
+    },
+    {
+     "gap": "G3",
+     "text": "No abdominal aortic aneurysm screening appears in the chart. An aortic ultrasound result is missing."
+    },
+    {
+     "gap": "G4",
+     "text": "No hepatitis C screening appears in the chart. A hepatitis C antibody test result is missing."
+    }
+   ],
+   "messages": [
+    {
+     "gap": "G1",
+     "text": "You are due for colon cancer screening, which can be a colonoscopy or a stool test. Your last stool test was October 2, 2024."
+    },
+    {
+     "gap": "G2",
+     "text": "It is time for a low-dose lung scan. Your last one was November 5, 2025."
+    },
+    {
+     "gap": "G3",
+     "text": "You are due for a one-time belly ultrasound."
+    },
+    {
+     "gap": "G4",
+     "text": "You are due for a one-time hepatitis C blood test."
+    }
+   ]
+  }
+ }
+}

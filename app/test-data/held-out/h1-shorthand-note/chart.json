@@ -1,0 +1,14 @@
+{
+  "title": "Shorthand",
+  "description": "Held-out chart: written after the code.",
+  "patient": {
+    "name": "Teresa Boyd",
+    "dob": "1967-05-11",
+    "sex": "female"
+  },
+  "review": {
+    "date": "2026-12-14",
+    "reason": "Held-out"
+  },
+  "scanned": []
+}

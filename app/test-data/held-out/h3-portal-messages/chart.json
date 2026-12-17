@@ -1,0 +1,14 @@
+{
+  "title": "Portal",
+  "description": "Held-out chart: written after the code.",
+  "patient": {
+    "name": "Angela Ruiz",
+    "dob": "1977-08-25",
+    "sex": "female"
+  },
+  "review": {
+    "date": "2026-12-14",
+    "reason": "Held-out"
+  },
+  "scanned": []
+}
