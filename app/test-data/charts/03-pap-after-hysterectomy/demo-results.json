@@ -7,7 +7,7 @@
      "patient_name": "Marisol Vega",
      "dob": "1974-07-30",
      "document_type": "Reminder List",
-     "date_of_service": "2026-12-01",
+     "date_of_service": null,
      "doc_kind": "history",
      "author": null,
      "facility": "LAKEVIEW FAMILY HEALTH"
@@ -48,8 +48,8 @@
      "page": 1,
      "test": "pap",
      "written": "Pap test: OVERDUE. No record of a Pap test since 2015.",
-     "status": "missed",
-     "date": "2015",
+     "status": "suggested",
+     "date": null,
      "result": null,
      "repeat": null,
      "incomplete": false,
@@ -98,6 +98,19 @@
     },
     {
      "page": 2,
+     "test": "a1c",
+     "written": "Hemoglobin A1c 7.4 % (09/10/2026).",
+     "status": "done",
+     "date": "09/10/2026",
+     "result": "7.4 %",
+     "repeat": "Recheck A1c in 6 months.",
+     "incomplete": false,
+     "reporter": "record",
+     "for_other": null,
+     "quote": "Hemoglobin A1c 7.4 % (09/10/2026)."
+    },
+    {
+     "page": 2,
      "test": "eye_exam_other",
      "written": "Got new glasses in July 2026 after an eye exam at the mall optical shop, no drops used.",
      "status": "done",
@@ -107,20 +120,7 @@
      "incomplete": false,
      "reporter": "patient",
      "for_other": null,
-     "quote": "Got new glasses in July 2026 after an eye exam at the mall optical shop"
-    },
-    {
-     "page": 2,
-     "test": "a1c",
-     "written": "Hemoglobin A1c 7.4 % (09/10/2026).",
-     "status": "done",
-     "date": "09/10/2026",
-     "result": "7.4 %",
-     "repeat": "6 months",
-     "incomplete": false,
-     "reporter": "record",
-     "for_other": null,
-     "quote": "Hemoglobin A1c 7.4 % (09/10/2026)."
+     "quote": "Got new glasses in July 2026 after an eye exam"
     },
     {
      "page": 2,
@@ -129,24 +129,11 @@
      "status": "done",
      "date": "06/03/2025",
      "result": "normal",
-     "repeat": null,
+     "repeat": "Do at next visit.",
      "incomplete": false,
      "reporter": "record",
      "for_other": null,
      "quote": "Last complete foot exam was 06/03/2025, normal."
-    },
-    {
-     "page": 2,
-     "test": "foot_exam",
-     "written": "Do at next visit.",
-     "status": "suggested",
-     "date": null,
-     "result": null,
-     "repeat": null,
-     "incomplete": false,
-     "reporter": "record",
-     "for_other": null,
-     "quote": "Do at next visit."
     },
     {
      "page": 4,
@@ -181,16 +168,16 @@
      "item": "diabetes",
      "state": "has",
      "for_other": null,
-     "written": "type 2 diabetes",
-     "quote": "52-year-old woman with type 2 diabetes"
+     "written": "Type 2 diabetes",
+     "quote": "52-year-old woman with type 2 diabetes."
     },
     {
      "page": 3,
      "item": "hysterectomy_cervix_removed",
      "state": "has",
      "for_other": null,
-     "written": "total abdominal hysterectomy",
-     "quote": "total abdominal hysterectomy for fibroids and heavy bleeding"
+     "written": "total abdominal hysterectomy for fibroids and heavy bleeding. The cervix was removed with the uterus.",
+     "quote": "total abdominal hysterectomy for fibroids and heavy bleeding. The cervix was removed"
     },
     {
      "page": 3,
@@ -209,14 +196,14 @@
      "packs_per_day": null,
      "years": null,
      "quit": null,
-     "quote": "Never smoker."
+     "quote": "Social history: Never smoker."
     }
    ],
    "bmi": [
     {
      "page": 2,
      "value": 33,
-     "quote": "BMI 33.0"
+     "quote": "BMI 33.0."
     }
    ]
   }

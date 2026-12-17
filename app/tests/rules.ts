@@ -539,6 +539,10 @@ for (const line of [
   "No personal history of breast cancer.",
   "Denies personal or family history of breast, ovarian or colon cancer.",
   "Breast cancer: No",
+  "No history of breast cancer noted.",
+  "She does not have a history of breast cancer.",
+  "PMH: no breast cancer, HTN, GERD.",
+  "She has never been diagnosed with breast cancer.",
   "No family history of breast cancer.",
   "Patient denies any history of breast cancer or breast biopsy.",
   "Mammogram 03/04/2026: no evidence of breast cancer.",
@@ -786,6 +790,22 @@ for (const line of [
     const g = run(W, [{ ...redo(repeat), text: line }]).gap("colorectal");
     ok(`the page leaves a choice: ${line} [${repeat ? "read" : "not read"}]`, g.status === "due" && g.again === undefined, `${g.status} ${g.again}`);
   }
+// "No diabetes now" says the patient does not have it.
+eq("no diabetes now", run(W, [{ history: [{ item: "diabetes", line: "No diabetes now.", state: "ruled_out" }] }]).gap("a1c").status, "not_applicable");
+// A letter that warns against the other test, or only names it, leaves no choice.
+for (const line of [
+  "A stool test such as FIT or Cologuard is not a substitute for colonoscopy.",
+  "Do not use FIT or Cologuard in place of this.",
+  "Indication: positive Cologuard or FIT.",
+  "She may have had a FIT in the past.",
+  "Repeat colonoscopy instead of FIT.",
+]) {
+  onlyColo(`a letter that adds: ${line}`, run(W, [{ ...recall, text: line }]), "due");
+  onlyColo(`the same and a refused stool test: ${line}`, run(W, [{ ...recall, text: line }, refusedFit]), "due");
+}
+ok("a letter that offers another test", run(W, [{ ...recall, text: "CT colonography can be used if she cannot have a colonoscopy." }]).gap("colorectal").again === undefined);
+for (const line of ["No diabetes following weight loss.", "No current diabetes, on Ozempic.", "No uncontrolled diabetes.", "Type 2 diabetes, no family history."])
+  ok(`the diabetes rules stay on: ${line}`, run(W, [{ history: [{ item: "diabetes", line, state: line.startsWith("No") ? "ruled_out" : "has" }] }]).gap("a1c").status === "due");
 const coTest = (repeat: string) =>
   run(W, [
     {

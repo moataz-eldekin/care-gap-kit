@@ -60,7 +60,7 @@
     {
      "page": 1,
      "test": "mammogram",
-     "written": "Breast cancer screening: offered a mammogram today. Patient declined",
+     "written": "offered a mammogram today. Patient declined",
      "status": "declined",
      "date": "this visit",
      "result": null,
@@ -81,7 +81,7 @@
      "incomplete": false,
      "reporter": "record",
      "for_other": null,
-     "quote": "DXA was ordered last fall. No report yet. Staff to check."
+     "quote": "DXA was ordered last fall. No report yet."
     },
     {
      "page": 2,
@@ -94,7 +94,7 @@
      "incomplete": true,
      "reporter": "record",
      "for_other": null,
-     "quote": "The scope was advanced to the splenic flexure only. The exam was not completed."
+     "quote": "Poor prep with solid stool in the left colon. The scope was advanced to the splenic flexure only."
     },
     {
      "page": 3,
@@ -143,7 +143,7 @@
      "state": "ruled_out",
      "for_other": null,
      "written": "hepatitis C blood test years ago and it was fine",
-     "quote": "hepatitis C blood test years ago and it was fine"
+     "quote": "Patient reports she had a hepatitis C blood test years ago and it was fine"
     }
    ],
    "smoking": [
@@ -171,15 +171,15 @@
    "notes": [
     {
      "gap": "G1",
-     "text": "The hepatitis C antibody entry reads as the patient's own account (\"hepatitis C blood test years ago and it was fine\"), with no lab report in the chart. A clinician must settle whether documented screening exists."
+     "text": "The hepatitis C antibody note reflects the patient's own account, not a confirmed result; there is no lab report in the chart. Someone must settle whether documented screening exists."
     },
     {
      "gap": "G2",
-     "text": "The last completed colonoscopy was May 2014 and expired May 31, 2024. A repeat on November 12, 2025 was incomplete due to poor prep and does not count."
+     "text": "The last valid colonoscopy was May 2014 and expired May 31, 2024. The November 12, 2025 colonoscopy does not count due to poor prep and incomplete scope to the splenic flexure only."
     },
     {
      "gap": "G3",
-     "text": "No bone density scan is recorded. A bone density scan was ordered October 14, 2025, but no result is in the chart."
+     "text": "No bone density scan result is in the chart. A bone density scan was ordered October 14, 2025, but no report has been returned."
     }
    ],
    "messages": [
@@ -189,7 +189,7 @@
     },
     {
      "gap": "G3",
-     "text": "It is time for a bone density scan; we ordered one on October 14, 2025 and have no report yet."
+     "text": "It is time for a bone density scan; we ordered one on October 14, 2025, and we do not have a report yet."
     }
    ]
   }

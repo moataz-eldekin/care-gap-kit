@@ -257,7 +257,7 @@ function deniedIn(text: string, written: string): boolean {
  * high-grade lesion only when every word of the sentence is one a plain denial uses. Any other word leaves it open.
  */
 const DENIAL_WORDS =
-  /\b(?:never (?:had|been)|ruled out|no|not|none|never|denies|denied|without|negative|neg|for|absent|excluded|a|any|the|known|personal|prior|past|previous|medical|history|hx|h\/o|pmh|fhx?|family|first[- ]degree|relatives?|of|or|and|nor|evidence|diagnosis|diagnosed|with|signs?|symptoms?|breast|ovarian|uterine|endometrial|colon|colorectal|rectal|bowel|lung|cervical|cervix|skin|prostate|pancreatic|thyroid|gyn\w*|gi|cancers?|ca|carcinomas?|malignan(?:cy|cies|t)|tumou?rs?|polyps?|dysplasia|lesions?|precancer|high[- ]grade|squamous|cin(?: ?(?:[123]|i{1,3}))?|hsil|abnormal|paps?(?: (?:tests?|smears?))?|strokes?|tia|mi|cad|chf|ckd|dvt|pe|clots?|htn|hypertension|diabetes|dm|asthma|copd|heart|kidney|liver|disease|attacks?|seizures?|osteoporosis|fractures?|biops(?:y|ies)|lumps?|mass(?:es)?|mammograms?|(?:former|current|never|non)[- ]?smoker|hepatitis(?: [abc])?|hiv|stis?|ibd|crohn'?s|ulcerative|colitis|anemia|depression|anxiety|brca|mutations?)\b/gi;
+  /\b(?:never (?:had|been)|ruled out|(?:does|did) not have|(?:doesn't|didn't) have|has|have|been|noted|reported|on file|no|not|none|never|denies|denied|without|negative|neg|for|absent|excluded|a|any|the|known|personal|prior|past|previous|medical|history|hx|h\/o|pmh|fhx?|family|first[- ]degree|relatives?|of|or|and|nor|evidence|diagnosis|diagnosed|with|signs?|symptoms?|breast|ovarian|uterine|endometrial|colon|colorectal|rectal|bowel|lung|cervical|cervix|skin|prostate|pancreatic|thyroid|gyn\w*|gi|cancers?|ca|carcinomas?|malignan(?:cy|cies|t)|tumou?rs?|polyps?|dysplasia|lesions?|precancer|high[- ]grade|squamous|cin(?: ?(?:[123](?:\/[123])?|i{1,3}))?|hsil|abnormal|paps?(?: (?:tests?|smears?))?|strokes?|tia|mi|cad|chf|ckd|dvt|pe|clots?|htn|hypertension|diabetes|dm|asthma|copd|heart|kidney|liver|disease|attacks?|seizures?|osteoporosis|fractures?|biops(?:y|ies)|lumps?|mass(?:es)?|mammograms?|(?:former|current|never|non)[- ]?smoker|hepatitis(?: [abc])?|hiv|stis?|ibd|crohn'?s|inflammatory|ulcerative|colitis|crohn|gerd|benign|pathology|patient|anemia|depression|anxiety|brca|mutations?)\b/gi;
 /** Also allowed when the line is a test result: "Mammogram 03/04/2026: no evidence of breast cancer". */
 const RESULT_WORDS =
   /\b(?:mammogra\w*|imaging|screening|bilateral|digital|diagnostic|tomosynthesis|3d|bi-?rads(?: category)?:? ?[12]|lung-?rads:? ?[12]|low[- ]dose|chest|ct|scan|smear|cytology|colonoscopy|nilm|intraepithelial|benign|normal|on|findings?|results?|(?:19|20)\d{2}|\d{1,2}\/\d{1,2}(?:\/\d{2,4})?|\d{1,2})\b/gi;
@@ -266,13 +266,86 @@ const TREATED =
 const plainDenial = (sentence: string, line: string): boolean =>
   !TREATED.test(line) &&
   !sentence
+    .replace(/\b(?:total )?(?:abdominal |vaginal |laparoscopic )?hysterectomy\b(?:,? (?:in )?(?:19|20)\d{2})? (?:for|due to) (?:uterine )?(?:fibroids?|bleeding|prolapse|benign disease)\b/gi, " ")
+    .replace(/^\W*[A-Z][a-z]+ (?=has no\b|denies\b)/, " ")
     .replace(/^\W*(?:(?:the )?(?:patient|pt)|she|he|they|mr\.? \w+|mrs\.? \w+|ms\.? \w+)\b\W*(?:has|have|had|reports?|states?|says)?\b/i, " ")
     .replace(testWords().some((w) => w.re.test(sentence)) ? RESULT_WORDS : /$^/, " ")
     .replace(DENIAL_WORDS, " ")
     .replace(/[^a-z0-9]+/gi, "");
 /** "No diabetes since the gastric bypass" is said about someone who had it, and diabetes rules would close on it. */
 const HAD_DIABETES =
-  /\b(?:after|since|s\/p|status post|remission|recurren\w*|resol\w*|revers\w*|any ?more|no longer|treated|bypass|bariatric|sleeve|until|before|prior to|cannot|can't|unable|not true|wrong|incorrect|metformin|insulin)\b/i;
+  /\b(?:after|since|s\/p|status post|remission|recurren\w*|resol\w*|revers\w*|any ?more|no longer|treated|bypass|bariatric|sleeve|until|before|prior to|following|new|(?:un|well[- ]|poorly[- ])controlled|controlled|flare|cannot|can't|unable|not true|wrong|incorrect|metformin|insulin|glipizide|glyburide|glimepiride|semaglutide|ozempic|trulicity|jardiance|januvia)\b/i;
+/** Does this sentence let another test stand in for this one, or ask for both? "FIT is not a substitute" does not. */
+const NOT_A_CHOICE =
+  /\b(?:do|does|should|must|is|are|would|will|can) not\b(?! (?:want|tolerate|finish|complete))|\bnot (?:a |an |be )?(?:substitute|alternative|option|enough|needed|recommended|appropriate|used?)\b|\b(?:never|don't|isn't|aren't|shouldn't|indications?|positive|abnormal|prior|previous(?:ly)?|in the past|last|referred|history)\b/i;
+const CHOICE =
+  /\b(?:instead|alternativ\w*|option)\b|\b(?:could|can|may) (?:also )?be (?:used|done|considered)\b|\bif\b.{0,40}\b(?:she|he|they|you|patient|pt)\b.{0,20}\b(?:cannot|can't|unable|declines?|refuses?|prefers?|(?:does|do|did) not (?:want|tolerate|finish|complete))\b/i;
+const letsAnother = (line: string, key: string, sisters: string[]): boolean => {
+  const named = (words: string) => sisters.some((t) => namesTest(t, words));
+  if (!named(line) || NOT_A_CHOICE.test(line)) return false;
+  const swap = line.match(/\b(?:instead of|rather than|in place of)\b(.{0,30})/i);
+  if (swap) return !named(swap[1]);
+  const parts = line.split(/\b(?:or|and|and\/or)\b|[/&]/i);
+  return CHOICE.test(line) || parts.some((p, i) => i > 0 && ((namesTest(key, parts[i - 1]) && named(p)) || (named(parts[i - 1]) && namesTest(key, p))));
+};
+/** The words for a condition in a line about the family: see whose(). */
+const CONDITION: Record<string, RegExp> = {
+  ...SAID_AS,
+  breast_cancer: /\bbreast\b.{0,12}\b(?:ca|cancer|carcinoma|malignan\w*|tumou?r)\b|\bca (?:of )?(?:the )?breast\b|\bdcis\b/i,
+  colorectal_cancer: /\b(?:colon|colorectal|rectal|bowel)\b.{0,8}\b(?:ca|cancer|carcinoma|malignan\w*|tumou?r)\b|\bcrc\b/i,
+  lung_cancer: /\blung\b.{0,12}\b(?:ca|cancer|carcinoma|malignan\w*|tumou?r)\b/i,
+  cervical_cancer: /\bcervical\b.{0,8}\b(?:ca|cancer|carcinoma)\b/i,
+  inflammatory_bowel_disease: /\b(?:ulcerative colitis|crohn'?s?|ibd|inflammatory bowel)\b/i,
+  colon_cancer_syndrome: /\b(?:lynch|hnpcc|fap|polyposis)\b/i,
+  brca: /\bbrca\w*/i,
+};
+const KIN = new RegExp(`\\b(?:${RELATIVE}|relatives?|parents?|siblings?|maternal|paternal)\\b`, "i");
+const OWN = /\b(?:personal(?! or family| and family)|pmh|past medical|her own|his own|she|he|pt|patient)\b/i;
+/**
+ * "Breast cancer 2009, no family history" is the patient's own cancer. So the part of the line that names the
+ * condition says whose it is, not a family word somewhere else in it. Null: this line does not settle it.
+ */
+function whose(key: string, line: string): "patient" | "family" | null {
+  const name = CONDITION[key];
+  if (!name || !(FAMILY.test(line) || KIN.test(line)) || !name.test(line)) return null;
+  const parts = line.split(/(?<=[,;.])\s+/);
+  const family = (words: string) => FAMILY.test(words) || KIN.test(words);
+  let inFamily = false;
+  let own = false;
+  parts.forEach((part, i) => {
+    const fresh = i === 0 || /[.;]$/.test(parts[i - 1]);
+    if (family(part) && !(OWN.test(part) && !FAMILY.test(part) && !new RegExp(`\\b(?:${RELATIVE})\\b.{0,20}${name.source}`, "i").test(part))) inFamily = true;
+    else if (OWN.test(part) || (fresh && /\b(?:history|hx) of\b|\bh\/o\b/i.test(part))) inFamily = false;
+    if (!name.test(part) || inFamily) return;
+    // "Breast cancer, mother" and "diabetes, hypertension in her mother": a bare name, then whose it is.
+    const bareName = !/\d/.test(part) && !OWN.test(part) && !/\b(?:history|hx|h\/o|left|right|treated|type)\b/i.test(part);
+    const next = parts[i + 1] ?? "";
+    if (
+      bareName &&
+      (/\b(?:in|for|on) (?:(?:her|his|the|a|maternal|paternal) )*/i.test(next) ||
+        new RegExp(`^\\W*(?:maternal |paternal )?(?:${RELATIVE})\\b[^a-z]*(?:(?:and|at|age|aged|in|her|his|maternal|paternal|${RELATIVE})\\b[^a-z]*)*$`, "i").test(next)) &&
+      KIN.test(next)
+    )
+      return;
+    own = true;
+  });
+  return own ? "patient" : "family";
+}
+/**
+ * "No abnormal mammogram, past breast cancer": the "no" is about the mammogram. It only counts for the condition when
+ * it stands in the same part of the sentence, or when the read agrees and the part is a bare item in a list.
+ */
+function noIsElsewhere(key: string, line: string, readSaysNo: boolean): boolean {
+  const name = CONDITION[key];
+  if (!name || !name.test(line)) return false;
+  const NO = /\b(?:no|not|none|never|denie[sd]|without|neg(?:ative)?|absent|excluded|ruled out|doesn't|didn't)\b/i;
+  return line.split(/(?<=[,;.])\s+/).some((part) => {
+    if (NO.test(part)) return name.test(part) && /\b(?:biops(?:y|ies)|mammograms?|surger(?:y|ies)|tests?|tested|screen\w*|treat\w*)\s+for\b/i.test(part);
+    if (FAMILY.test(part) || KIN.test(part)) return false;
+    if (/^\W*(?:(?:known|past|prior|previous|personal|positive|remote)\s+)*(?:history|hx)\W*$/i.test(part)) return true;
+    return name.test(part) && (!readSaysNo || /\b(?:history|hx|h\/o|known|past|prior|previous|personal|pmh)\b/i.test(part));
+  });
+}
 /** A test a specialist repeats on a schedule: "follow up in 3 years" in its letter is that schedule. */
 const ON_A_SCHEDULE = new Set(["colonoscopy", "ct_colonography", "flex_sigmoidoscopy", "mammogram", "breast_ultrasound", "breast_mri", "pap", "hpv", "ldct", "dxa", "aorta_ultrasound"]);
 /** "Return in 3 months" is the next visit. It does not say when to repeat a test. */
@@ -718,9 +791,7 @@ export function buildMentions(chart: Pick<Chart, "patient" | "pages" | "reviewDa
       // "Repeat colonoscopy or CT colonography", "repeat co-test": the page leaves a choice, so it does not ask for this test alone.
       const asking = repeatText ? [repeatText, ...linesWith(page, repeatText)] : [];
       const elsewhere = repeatText && (kindOfDoc === "letter" || kindOfDoc === "report") ? page.split(/\n|(?<=\.)\s/) : [];
-      const repeatChoice =
-        asking.some((l) => /\bco-?test/i.test(l) || /\b(?:declin\w*|refus\w*)\b/i.test(l) || (/\b(?:repeat|next|again|due|or|and)\b/i.test(l) && sisters.some((t) => namesTest(t, l)))) ||
-        elsewhere.some((l) => /\b(?:or|instead|alternativ\w*|option|if|unless|could|may)\b/i.test(l) && sisters.some((t) => namesTest(t, l)));
+      const repeatChoice = asking.some((l) => /\bco-?test|\b(?:declin\w*|refus\w*)\b/i.test(l)) || [...asking, ...elsewhere].some((l) => letsAnother(l, key, sisters));
       // "Return in 3 months" in a visit note is the next visit. "Follow up in 3 years" in a GI letter is the repeat.
       const inLetter = kindOfDoc === "report" || kindOfDoc === "letter";
       const years = /\b(?:years?|yrs?|y)\b/i.test(repeatText ?? "");
@@ -827,7 +898,7 @@ export function buildMentions(chart: Pick<Chart, "patient" | "pages" | "reviewDa
         names.length === 1 &&
         !/\b(?:but|except|until|however|although|since|then|now|other than|besides|prior to)\b/i.test(part) &&
         new RegExp(
-          `\\b(?:no|denies|denied|negative for|without|never had)\\s+(?:(?:a|any|known|personal|prior|past|previous|history|hx|h\\/o|evidence|diagnosis|of)\\s+)*${names[0].replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`,
+          `\\b(?:no|denies|denied|negative for|without|never had|does not have|doesn't have|never (?:been )?diagnosed with)\\s+(?:(?:a|any|known|personal|prior|past|previous|history|hx|h\\/o|evidence|diagnosis|of)\\s+)*${names[0].replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`,
           "i",
         ).test(part);
       const denied = deniedIn(part, written) || deniedIn(written, written) || wholeLine;
@@ -851,14 +922,22 @@ export function buildMentions(chart: Pick<Chart, "patient" | "pages" | "reviewDa
       // "No diabetic nephropathy" rules out the kidney trouble. People say it about patients who have diabetes.
       const onlyTrouble = key === "diabetes" && /\bdiabetic (?!patient|diet|or\b|and\b)[a-z]{3,}/i.test(part) && !/\bdiabetes\b|\bt?[12]?dm\b|\bnot (?:a )?diabetic\b/i.test(part);
       const line = `${sentence} ${linesWith(text.get(at.page) ?? "", at.quote ?? written).join(" ")}`;
-      const takenBack = key === "diabetes" ? HAD_DIABETES.test(sentence) : /_cancer$|_high_grade$/.test(key) && !plainDenial(sentence, line);
+      const takenBack =
+        key === "diabetes"
+          ? HAD_DIABETES.test(sentence) || noIsElsewhere(key, sentence, x.state === "ruled_out")
+          : /_cancer$|_high_grade$|^inflammatory_bowel/.test(key) && (!plainDenial(sentence, line) || noIsElsewhere(key, sentence, x.state === "ruled_out"));
       const state = !onlyTrouble && !takenBack && (denied || listed || (x.state === "ruled_out" && !labelOnly && !acrossComma)) ? "ruled_out" : "has";
       const inANo = onlyTrouble && (denied || listed || x.state === "ruled_out");
       // "No family history of breast cancer, she was treated in 2009": the second half is about the patient.
       const ownToo =
         /_cancer$|_high_grade$/.test(key) &&
         /,[^.;]*\b(?:she|he|pt|patient|her own|his own)\b[^.;]*\b(?:treated|diagnosed|cancer|surgery|lumpectom\w*|mastectom\w*|chemo\w*|radiation|leep|cone)\b/i.test(sentence);
-      const forOther = ownToo ? null : relative(at.page, at.quote, s(x.for_other, 80));
+      const given = s(x.for_other, 80);
+      const toldOther = given && !/^(?:the )?patient$|^self$/i.test(given);
+      const owner = toldOther ? null : whose(key, sentence);
+      // "Breast cancer in her mother", "breast cancer, mother at 52".
+      const kin = owner === "family" && !/\b(?:she|he|they|patient|pt)\b/i.test(sentence) ? (sentence.match(KIN)?.[0].toLowerCase() ?? "family") : null;
+      const forOther = ownToo || owner === "patient" ? null : (relative(at.page, at.quote, given) ?? kin);
       // "Screen for diabetes", "hepatitis C exposure" and "osteoporosis screening: overdue" are not a diagnosis.
       const said = `${written} ${at.quote ?? ""}`;
       if (

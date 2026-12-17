@@ -2,7 +2,7 @@
 
 An open-source app that reads a patient's chart (past notes, outside reports, labs, letters, scanned pages) and finds the screenings and tests that are due, with the words on the page behind every answer. Built on the [Sully API](https://sully.ai/api). [Sully Text to JSON](https://docs.sully.ai/text-to-json.md) pulls every screening, test, order, refusal and related diagnosis, each with its date, page and exact quote. Plain code decides each rule: **Due, Up to date, Doesn't apply, Declined or Needs a look**. [Sully M1](https://docs.sully.ai/sully-m1.md) writes one line on why each gap is open and one line for the patient, and plain code checks both. A clinician confirms each gap, closes it with proof, or marks it declined.
 
-**Try it:** [live demo](https://sullybuild.vercel.app/care-gap) (one click to log in; capped at about 60 live Sully requests a day, after that the sample patients replay a recorded run).
+**Try it:** [live demo](https://sullybuild.vercel.app/care-gap) (one click to log in; capped at about 60 live Sully requests a day, after that the sample patients replay a recorded run), [video walkthrough](https://youtu.be/cfpYe4fZUis).
 
 **The AI never decides whether something is due.** It reads and it writes. The rules are in one file you can edit.
 
@@ -126,11 +126,21 @@ Two more sets, each run once with the same rules:
 
 The first-held-out charts were written after the first version of the code. Later fixes were checked against them and against the hard charts, so neither set is unseen any more. These numbers show that the app does what we built it to do on charts we wrote. They do not show how often it is right on real ones.
 
-**Runs differ, because Text to JSON does not read a page the same way every time.** Run 1 filed the line "Labs today: pending." as a diabetes history, so four diabetes rules went to a person. On the shorthand chart it marked two tests as reported by the patient, so they went to a person too. All 6 wrong answers in these runs went to a person, and none closed a gap. The judge rejected one line, and it was right: "Return in 3 months" had been read as a repeat of the A1c. We fixed that after these runs, along with what two last reviews and the demo recording found (see "How well it works"). Then we ran the 8 samples live once more on the final code: [96 of 96 answers, 13 of 13 reasons, 0 of 37 lines rejected](app/eval/RESULTS-after-fixes.md). The held-out and hard charts were not run again. On earlier runs the judge rejected up to 5 lines in a run. Some of those were real mistakes, and we fixed them.
+**Runs differ, because Text to JSON does not read a page the same way every time.** Run 1 filed the line "Labs today: pending." as a diabetes history, so four diabetes rules went to a person. On the shorthand chart it marked two tests as reported by the patient, so they went to a person too. All 6 wrong answers in these runs went to a person, and none closed a gap. The judge rejected one line, and it was right: "Return in 3 months" had been read as a repeat of the A1c. We fixed that. On earlier runs the judge rejected up to 5 lines in a run. Some of those were real mistakes, and we fixed them.
+
+**After those runs, the last reviews still found wordings that closed a gap or offered the wrong test.** They are in the list below. We fixed them and ran all 16 charts live again on the final code ([full output](app/eval/RESULTS-after-fixes.md)):
+
+| | Right answers | Closed by mistake | Planted reasons | Lines not supported |
+|---|---|---|---|---|
+| The 8 samples | 96 of 96 | 0 | 13 of 13 | 0 of 37 |
+| 4 charts first held out | 47 of 48 | 0 | 5 of 6 | 1 of 17 |
+| 4 hard charts | 48 of 48 | 0 | 9 of 9 | 0 of 25 |
+
+The wrong answer and the missed reason have one cause: this time Text to JSON marked two tests in one chart as the patient's own account, so both went to a person. The line the judge rejected said no eye exam is recorded. The page mentions one, in the same line as the next visit, and Text to JSON returned only the visit.
 
 A chart of 4 or 5 pages costs about **$0.05** and takes about 10 seconds: one Text to JSON request ($0.05) and less than a cent of M1. Longer charts add one request for about every 3 full pages. A very long page is read in parts, never cut off. After you change a rule, restart the server, then send `POST /api/charts/[id]/read` to check a chart again: the pages stay cached, so it costs only M1.
 
-There are also 1,865 offline checks (`npm test`, no keys needed): 820 charts written to fool the app, which must stay open, 427 everyday ones, which must be answered, and 618 other checks of dates, rules, exports and hard wordings. On top of that, [`tests/mixed.ts`](app/tests/mixed.ts) builds 17,160 lines: findings next to normal-sounding words for each test, and 96 sentences that only sound like a refusal. None of them reads as normal or as a refusal. That file tests how one line is read, with the facts already right. It does not test whole charts.
+There are also 1,931 offline checks (`npm test`, no keys needed): 850 charts written to fool the app, which must stay open, 443 everyday ones, which must be answered, and 638 other checks of dates, rules, exports and hard wordings. On top of that, [`tests/mixed.ts`](app/tests/mixed.ts) builds 17,160 lines: findings next to normal-sounding words for each test, and 96 sentences that only sound like a refusal. None of them reads as normal or as a refusal. That file tests how one line is read, with the facts already right. It does not test whole charts.
 
 Full output: [run 1](app/eval/RESULTS-run-1.md), [run 2](app/eval/RESULTS.md), [held-out charts](app/eval/HELDOUT.md), [hard charts](app/eval/HARD.md). The same team wrote the charts and the answers, so this is a smoke test, not validation.
 
@@ -141,6 +151,7 @@ What testing fixed along the way:
 - **Each new review still found wording that closes a gap.** The third one closed 52 of 114 charts with the facts read right, and 41 of 60 with a wrong or empty read: "hysterectomy for abnormal Pap smears", "declined colonoscopy, agreeable to Cologuard", "3 polyps removed" on the line below the test. So refusals, surgeries and the lines below a test now work the same way as results: only known words pass. On our own next list, 10 of 49 closed on the first run. On the last review's list, 10 of 62 closed, and 28 of 77 everyday charts went to a person or stayed due when they should have been answered. We fixed most of these, and that list now gives 2 and 9. What is left is under Known limits. **Expect new wording to get through, and keep a person checking the closed gaps too.**
 - **A stool test is not a repeat colonoscopy.** A letter asked for another colonoscopy after polyps, and the message to the patient offered "a colonoscopy or a stool test". Now the message, the draft order and the close form name only the test that was asked for. The same goes for a colonoscopy that could not be finished, and a stool test or a refused stool test that came later does not change it.
 - **"No" can be said about someone who had it.** "No evidence of breast cancer recurrence" was read as "never had breast cancer", and that kept the standard schedule. Now a cancer or a high-grade lesion is ruled out only when every word in the sentence is one a plain denial uses. "After her 2014 cone biopsy", "recurrence" or any word the app does not know sends it to a person.
+- **"No family history" hid the patient's own cancer.** "Personal history of breast cancer, no family history" was filed under the family and dropped. Now the part of the sentence that names the condition says whose it is. The same goes for a "no": in "No abnormal mammogram, past breast cancer" it is about the mammogram.
 - **"Declined" is a strong word.** "Has never refused a colonoscopy" was read as a refusal. Now the label and the words must both say that this patient said no to this test, and "not today" or "yes to the stool test" is not a no.
 - **Two pages, one colonoscopy.** A list said the next one was due in 2032, the letter said in 3 years, and on one read the list won. Now the soonest date counts.
 - **The same chart can be read two ways.** On one fresh read, "Hepatitis C antibody: REACTIVE" came back as a diagnosis instead of a test, and that closed the gap. Now the words on the page decide, not the label: a result is never a diagnosis, and a surgery only closes a gap when the page says what was removed. This is why the eval has a run with nothing cached.
@@ -156,6 +167,7 @@ What testing fixed along the way:
 - Only 12 rules, and only average-risk schedules. Family history does not change a rule. A past cancer, a known gene or colitis goes to a person.
 - Only tests named in `config/rules.json` count. A normal aorta on a CT does not close the ultrasound rule.
 - For women 66 and over, the app does not check that past cervical screening was enough to stop.
+- A plain "no history of breast cancer" is believed. Any word the app does not know in that sentence sends it to a person, so some ordinary denials need a look. "No diabetes now" is read as no diabetes.
 - It can only find what is in the chart you load. A test done elsewhere shows as due.
 - A fact that Text to JSON misses on one read can be found on the next. Read the pages before you sign.
 - It is careful on purpose. A result with one word it does not know goes to a person, so some normal results need a look too. Add the words to `KNOWN` in [`app/lib/results.ts`](app/lib/results.ts).

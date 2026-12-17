@@ -9,7 +9,7 @@
      "document_type": "Office Visit Note",
      "date_of_service": "2024-10-22",
      "doc_kind": "visit_note",
-     "author": "Priya Raman, MD",
+     "author": "Priya Raman, MD, Family Medicine",
      "facility": "LAKEVIEW FAMILY HEALTH"
     },
     {
@@ -39,7 +39,7 @@
      "document_type": "Office Visit Note",
      "date_of_service": "2025-11-03",
      "doc_kind": "visit_note",
-     "author": "Priya Raman, MD",
+     "author": "Priya Raman, MD, Family Medicine",
      "facility": "LAKEVIEW FAMILY HEALTH"
     }
    ],
@@ -47,9 +47,9 @@
     {
      "page": 1,
      "test": "colonoscopy",
-     "written": "Colonoscopy ordered today, referral sent to Lakeview GI",
+     "written": "Colonoscopy ordered today, referral sent to Lakeview GI.",
      "status": "ordered",
-     "date": "this visit",
+     "date": "10/22/2024",
      "result": null,
      "repeat": null,
      "incomplete": false,
@@ -60,7 +60,7 @@
     {
      "page": 1,
      "test": "pap",
-     "written": "Pap and HPV co-test up to date (05/2023)",
+     "written": "Pap and HPV co-test up to date (05/2023).",
      "status": "done",
      "date": "05/2023",
      "result": null,
@@ -73,7 +73,7 @@
     {
      "page": 1,
      "test": "hpv",
-     "written": "Pap and HPV co-test up to date (05/2023)",
+     "written": "Pap and HPV co-test up to date (05/2023).",
      "status": "done",
      "date": "05/2023",
      "result": null,
@@ -86,20 +86,20 @@
     {
      "page": 1,
      "test": "colonoscopy",
-     "written": "Brother had a colonoscopy in 2023 with two polyps removed",
+     "written": "Brother had a colonoscopy in 2023 with two polyps removed.",
      "status": "done",
      "date": "2023",
      "result": "two polyps removed",
      "repeat": null,
      "incomplete": false,
      "reporter": "patient",
-     "for_other": "Brother",
+     "for_other": "brother",
      "quote": "Brother had a colonoscopy in 2023 with two polyps removed."
     },
     {
      "page": 2,
      "test": "mammogram",
-     "written": "Digital screening mammogram, both breasts, with tomosynthesis",
+     "written": "Digital screening mammogram, both breasts, with tomosynthesis.",
      "status": "done",
      "date": "08/19/2025",
      "result": "BI-RADS 1, negative",
@@ -112,7 +112,7 @@
     {
      "page": 3,
      "test": "pap",
-     "written": "Pap test result: Negative for intraepithelial lesion or malignancy",
+     "written": "Pap test result: Negative for intraepithelial lesion or malignancy.",
      "status": "done",
      "date": "05/16/2023",
      "result": "Negative for intraepithelial lesion or malignancy",
@@ -125,7 +125,7 @@
     {
      "page": 3,
      "test": "hpv",
-     "written": "High-risk HPV: Not detected",
+     "written": "High-risk HPV: Not detected.",
      "status": "done",
      "date": "05/16/2023",
      "result": "Not detected",
@@ -137,21 +137,8 @@
     },
     {
      "page": 4,
-     "test": "colonoscopy",
-     "written": "never heard from the GI office about the test we talked about last year",
-     "status": "missed",
-     "date": null,
-     "result": null,
-     "repeat": null,
-     "incomplete": false,
-     "reporter": "patient",
-     "for_other": null,
-     "quote": "never heard from the GI office about the test we talked about"
-    },
-    {
-     "page": 4,
      "test": "hcv_antibody",
-     "written": "Hepatitis C antibody nonreactive, 06/2019",
+     "written": "Hepatitis C antibody nonreactive, 06/2019.",
      "status": "done",
      "date": "06/2019",
      "result": "nonreactive",
@@ -207,11 +194,11 @@
   }
  },
  "lines": {
-  "3979eeea2d831a54": {
+  "cf3a956699c56052": {
    "notes": [
     {
      "gap": "G1",
-     "text": "No colonoscopy or stool test is recorded. Colonoscopy was ordered October 22, 2024 with no result on file. A 2023 colonoscopy in the visit note belongs to the patient's brother and does not count."
+     "text": "No colonoscopy or stool test is recorded. Colonoscopy was ordered October 22, 2024 with no result returned; a 2023 colonoscopy in the visit note belongs to the patient's brother and does not count."
     }
    ],
    "messages": [

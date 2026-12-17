@@ -36,7 +36,7 @@
      "page": 4,
      "patient_name": "Robert Haynes",
      "dob": "1952-04-11",
-     "document_type": "Ultrasound Abdominal Aorta Report",
+     "document_type": "Ultrasound Abdominal Aorta",
      "date_of_service": "2019-09-05",
      "doc_kind": "report",
      "author": "Ana Delgado, MD, Radiology",
@@ -56,19 +56,6 @@
    "tests": [
     {
      "page": 2,
-     "test": "a1c",
-     "written": "Hemoglobin A1c 6.8 % today",
-     "status": "done",
-     "date": "this visit",
-     "result": "6.8 %",
-     "repeat": "A1c in 6 months",
-     "incomplete": false,
-     "reporter": "record",
-     "for_other": null,
-     "quote": "Hemoglobin A1c 6.8 % today."
-    },
-    {
-     "page": 2,
      "test": "colonoscopy",
      "written": "Last colonoscopy 03/2024, no dysplasia",
      "status": "done",
@@ -78,7 +65,20 @@
      "incomplete": false,
      "reporter": "record",
      "for_other": null,
-     "quote": "Last colonoscopy 03/2024, no dysplasia."
+     "quote": "Last colonoscopy 03/2024, no dysplasia"
+    },
+    {
+     "page": 2,
+     "test": "a1c",
+     "written": "Hemoglobin A1c 6.8 % today",
+     "status": "done",
+     "date": "this visit",
+     "result": "6.8 %",
+     "repeat": "A1c in 6 months",
+     "incomplete": false,
+     "reporter": "record",
+     "for_other": null,
+     "quote": "Hemoglobin A1c 6.8 % today"
     },
     {
      "page": 2,
@@ -91,38 +91,38 @@
      "incomplete": false,
      "reporter": "record",
      "for_other": null,
-     "quote": "Foot exam today with monofilament: normal sensation, pulses 2+, no sores."
+     "quote": "Foot exam today with monofilament: normal sensation, pulses 2+, no sores"
     },
     {
      "page": 3,
      "test": "dilated_eye_exam",
-     "written": "Dilated fundus exam, both eyes. No diabetic retinopathy.",
+     "written": "Dilated fundus exam, both eyes",
      "status": "done",
      "date": "01/20/2026",
-     "result": "No diabetic retinopathy. Mild cataracts.",
+     "result": "No diabetic retinopathy. Mild cataracts",
      "repeat": "Return in 1 year",
      "incomplete": false,
      "reporter": "record",
      "for_other": null,
-     "quote": "Dilated fundus exam, both eyes. Impression: No diabetic retinopathy."
+     "quote": "Dilated fundus exam, both eyes"
     },
     {
      "page": 4,
      "test": "aorta_ultrasound",
-     "written": "Maximum aortic diameter 2.1 cm. No abdominal aortic aneurysm.",
+     "written": "ULTRASOUND ABDOMINAL AORTA",
      "status": "done",
      "date": "09/05/2019",
-     "result": "Maximum aortic diameter 2.1 cm. No abdominal aortic aneurysm.",
+     "result": "Maximum aortic diameter 2.1 cm. No abdominal aortic aneurysm",
      "repeat": null,
      "incomplete": false,
      "reporter": "record",
      "for_other": null,
-     "quote": "Findings: Maximum aortic diameter 2.1 cm."
+     "quote": "Maximum aortic diameter 2.1 cm"
     },
     {
      "page": 5,
      "test": "egfr",
-     "written": "Creatinine, serum 0.98; eGFR 79",
+     "written": "eGFR 79",
      "status": "done",
      "date": "04/08/2026",
      "result": "79",
@@ -176,8 +176,8 @@
      "item": "diabetes",
      "state": "has",
      "for_other": null,
-     "written": "Type 2 diabetes, at goal. Continue metformin.",
-     "quote": "Type 2 diabetes, at goal. Continue metformin."
+     "written": "Type 2 diabetes, at goal",
+     "quote": "Type 2 diabetes, at goal"
     },
     {
      "page": 2,
@@ -185,7 +185,7 @@
      "state": "has",
      "for_other": null,
      "written": "Ulcerative colitis, quiet",
-     "quote": "Ulcerative colitis, quiet."
+     "quote": "Ulcerative colitis, quiet"
     }
    ],
    "smoking": [
@@ -205,14 +205,14 @@
      "packs_per_day": null,
      "years": null,
      "quit": null,
-     "quote": "Indication: Screening. Former smoker."
+     "quote": "Indication: Screening. Former smoker"
     }
    ],
    "bmi": [
     {
      "page": 2,
      "value": 27.9,
-     "quote": "BMI 27.9."
+     "quote": "BMI 27.9"
     }
    ]
   }
@@ -222,7 +222,7 @@
    "notes": [
     {
      "gap": "G1",
-     "text": "Chart shows inflammatory bowel disease with \"Ulcerative colitis, quiet\" in the visit note, so the standard screening schedule may not apply. A clinician must settle the appropriate surveillance approach."
+     "text": "The chart shows inflammatory bowel disease, so the standard screening schedule may not apply and a clinician must decide the appropriate approach. The visit note records 'Ulcerative colitis, quiet,' and the screening rule was written for people without this condition."
     }
    ],
    "messages": []

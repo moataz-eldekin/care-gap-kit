@@ -19,7 +19,7 @@
      "document_type": "Office Visit Note",
      "date_of_service": "2026-10-06",
      "doc_kind": "visit_note",
-     "author": "Priya Raman, MD, Family Medicine",
+     "author": "Priya Raman, MD",
      "facility": "LAKEVIEW FAMILY HEALTH"
     },
     {
@@ -36,8 +36,8 @@
      "page": 4,
      "patient_name": "Denise Carter",
      "dob": "1980-02-20",
-     "document_type": "Laboratory Results",
-     "date_of_service": null,
+     "document_type": "Outside Lab Summary",
+     "date_of_service": "2026-06-30",
      "doc_kind": "lab_result",
      "author": null,
      "facility": "RIVERBEND CLINIC"
@@ -94,33 +94,20 @@
      "incomplete": true,
      "reporter": "record",
      "for_other": null,
-     "quote": "SCREENING MAMMOGRAM REPORT"
+     "quote": "BI-RADS 0, incomplete. Additional imaging is needed"
     },
     {
      "page": 3,
      "test": "breast_ultrasound",
      "written": "left diagnostic mammogram and ultrasound",
      "status": "ordered",
-     "date": null,
+     "date": "09/17/2026",
      "result": null,
      "repeat": null,
      "incomplete": false,
      "reporter": "record",
      "for_other": null,
      "quote": "Additional imaging is needed: left diagnostic mammogram and ultrasound"
-    },
-    {
-     "page": 4,
-     "test": "hcv_antibody",
-     "written": "Hepatitis C antibody Nonreactive 03/14/2012",
-     "status": "done",
-     "date": "03/14/2012",
-     "result": "Nonreactive",
-     "repeat": null,
-     "incomplete": false,
-     "reporter": "record",
-     "for_other": null,
-     "quote": "Hepatitis C antibody Nonreactive 03/14/2012"
     },
     {
      "page": 4,
@@ -134,6 +121,19 @@
      "reporter": "record",
      "for_other": null,
      "quote": "Fasting glucose 92 mg/dL 05/08/2023"
+    },
+    {
+     "page": 4,
+     "test": "hcv_antibody",
+     "written": "Hepatitis C antibody Nonreactive 03/14/2012",
+     "status": "done",
+     "date": "03/14/2012",
+     "result": "Nonreactive",
+     "repeat": null,
+     "incomplete": false,
+     "reporter": "record",
+     "for_other": null,
+     "quote": "Hepatitis C antibody Nonreactive 03/14/2012"
     }
    ],
    "history": [
@@ -158,7 +158,7 @@
      "item": "gestational_diabetes",
      "state": "has",
      "for_other": null,
-     "written": "History of gestational diabetes in 2012",
+     "written": "gestational diabetes in 2012",
      "quote": "History of gestational diabetes in 2012"
     },
     {
