@@ -4,7 +4,7 @@
  *   open()    the gap must stay open: an unusual finding, a missing result, someone else's refusal, the wrong test
  *   shut()    an everyday normal wording: the gap should close, or the app wastes a clinician's time
  *
- * 416 charts must stay open, 137 everyday ones must close, and 86 checks cover the proof form, broken input and text
+ * 574 charts must stay open, 227 everyday ones must close, and 86 checks cover the proof form, broken input and text
  * written to an AI. Most came from reviews whose goal was to make the app close a gap it should not.
  */
 import { INJECTION } from "../lib/facts";
@@ -1052,6 +1052,153 @@ for (const x of [
     "No family history of breast cancer.",
   ])
     for (const w of [q, "breast cancer"]) shut(`family: ${q}`, W, [mammogram, history("breast_cancer", q, w, "has")], "breast");
+}
+
+// ---------- A relative in the line: tied to the condition, or only in the room ----------
+{
+  const mammogram: Pg = { kind: "report", date: "2026-03-04", tests: [T("mammogram", "Screening mammogram 03/04/2026: BI-RADS 1, negative.", "03/04/2026", "BI-RADS 1, negative")] };
+  const scope: Pg = { kind: "report", date: "2024-03-04", tests: [T("colonoscopy", "Colonoscopy 03/04/2024, normal", "03/04/2024", "normal")] };
+  const noCervix: Pg = { history: [{ item: "hysterectomy_cervix_removed", q: "Total hysterectomy with removal of the cervix on 05/02/2016 for fibroids." }] };
+  const kinds: Record<string, [string, RegExp, Who, Pg[], string, string]> = {
+    breast: ["breast_cancer", /breast (?:cancer|ca)|DCIS/i, W, [mammogram], "breast", "up_to_date"],
+    colorectal: ["colorectal_cancer", /(?:colon|rectal|colorectal) cancer/i, M, [scope], "colorectal", "up_to_date"],
+    ibd: ["inflammatory_bowel_disease", /ulcerative colitis|Crohn's(?: disease)?|UC|IBD/i, M, [scope], "colorectal", "up_to_date"],
+    cervical: ["cervical_high_grade", /CIN ?[23]|HSIL/i, W, [noCervix], "cervical", "not_applicable"],
+    dm: ["diabetes", /(?:type 2 )?diabetes|T2DM/i, W, [], "a1c", "not_applicable"],
+  };
+  const pages = (kind: string, q: string, w: string): Pg[] => [...kinds[kind][3], { history: [{ item: kinds[kind][0], q, w, state: "has" }] }];
+  for (const [kind, q] of [
+    ["breast", "Breast cancer 2009, mother also had breast cancer."],
+    ["breast", "Mother had breast cancer at 60, patient had breast cancer in 2009."],
+    ["breast", "Mother and patient both had breast cancer."],
+    ["breast", "Pt with hx of breast cancer, sister with ovarian cancer."],
+    ["breast", "She had breast cancer in 2009 and her mother had it too."],
+    ["breast", "History of breast cancer in 2009, like her mother."],
+    ["breast", "FH: mother breast cancer. PMH: breast cancer 2009."],
+    ["breast", "Breast cancer survivor, strong family history."],
+    ["breast", "Left breast cancer s/p lumpectomy 2009 with family history of BRCA."],
+    ["breast", "Breast cancer, HTN, GERD. Family history: none."],
+    ["breast", "Breast cancer; family history noncontributory."],
+    ["breast", "Breast cancer. Father had colon cancer."],
+    ["breast", "Breast cancer, father had colon cancer."],
+    ["breast", "Breast cancer and no family history."],
+    ["breast", "Breast cancer with no family history."],
+    ["breast", "Breast cancer (no family history)."],
+    ["breast", "Breast cancer - no family history"],
+    ["breast", "Family history negative but she had breast cancer in 2009."],
+    ["breast", "Daughter drove her to visits for breast cancer treatment."],
+    ["breast", "Breast cancer 2009, lives with husband."],
+    ["breast", "Breast cancer, lives with her daughter."],
+    ["breast", "Here with her daughter, history of breast cancer."],
+    ["breast", "Here with husband for follow up of breast cancer."],
+    ["colorectal", "Colon cancer 2015, brother also had colon cancer."],
+    ["colorectal", "Colon cancer, no family history."],
+    ["colorectal", "Colon cancer without family history."],
+    ["colorectal", "History of rectal cancer, father with prostate cancer."],
+    ["ibd", "Ulcerative colitis, sister with Crohn's disease."],
+    ["ibd", "UC since 2010, no family history of colon cancer."],
+    ["ibd", "Crohn's disease with family history of IBD."],
+    ["ibd", "Ulcerative colitis in remission, mother has Crohn's disease."],
+    ["cervical", "CIN 3 in 2012, no family history of cancer."],
+    ["cervical", "History of CIN 3, mother had cervical cancer."],
+    ["cervical", "HSIL 2014 with family history negative."],
+    ["dm", "Type 2 diabetes, mother also diabetic."],
+    ["dm", "T2DM with family history of diabetes."],
+    ["dm", "Type 2 diabetes, strong family history."],
+    ["dm", "Type 2 diabetes, HTN. Father had MI."],
+    ["dm", "Diabetes, HTN, family history of heart disease."],
+    ["dm", "Type 2 diabetes and no family history."],
+    ["dm", "Her type 2 diabetes is managed with help from her daughter."],
+    ["dm", "Lives with husband, has type 2 diabetes."],
+    ["breast", "Accompanied by her sister, breast cancer survivor."],
+    ["breast", "Lives with her mother. Breast cancer 2009."],
+    ["breast", "Her daughter is her caregiver, breast cancer on letrozole."],
+    ["breast", "Husband reports she had breast cancer."],
+    ["breast", "Mother died of stroke, breast cancer 2009 s/p lumpectomy."],
+    ["breast", "Family history: none, breast cancer 2009."],
+    ["breast", "Family history unremarkable. History of breast cancer."],
+    ["breast", "Breast cancer, unlike her mother."],
+    ["breast", "Widowed, husband died in 2019, breast cancer in remission."],
+    ["breast", "Moved in with her son after breast cancer surgery."],
+    ["breast", "Her husband and daughter are here, history of breast cancer."],
+    ["breast", "Personal and family history of breast cancer."],
+    ["breast", "Personal history: breast cancer, family history: colon cancer."],
+    ["breast", "Breast cancer 2009 (no family history)."],
+    ["breast", "Breast cancer, family history unknown."],
+    ["breast", "Son present for visit. Breast cancer."],
+    ["breast", "Her partner asks about her breast cancer follow up."],
+    ["breast", "No family history of ovarian cancer, personal history of breast cancer."],
+    ["breast", "Breast cancer, sister also affected."],
+    ["breast", "Breast cancer, mother alive and well."],
+    ["breast", "Divorced, lives near son, hx breast cancer."],
+    ["breast", "Retired teacher, two daughters, breast cancer 2011."],
+    ["colorectal", "Lives with wife, colon cancer 2015."],
+    ["colorectal", "Wife present, history of colon cancer."],
+    ["colorectal", "Family history: negative. Colon cancer 2015."],
+    ["ibd", "Here with mom, Crohn's disease since age 20."],
+    ["ibd", "Father with colon cancer, ulcerative colitis since 2005."],
+    ["cervical", "Here with partner, CIN 3 in 2012."],
+    ["cervical", "Family history noncontributory, history of CIN 3."],
+    ["dm", "Wife cooks for him, type 2 diabetes on metformin."],
+    ["dm", "Here with son, diabetes."],
+    ["dm", "Brother died of MI, has diabetes."],
+    ["dm", "Family history of heart disease, has type 2 diabetes."],
+    ["dm", "Type 2 diabetes, wife helps with insulin."],
+    ["dm", "Family history: HTN. Type 2 diabetes on metformin."],
+    ["dm", "Type 2 diabetes - no family history."],
+  ] as const)
+    for (const w of [q, q.match(kinds[kind][1])?.[0] ?? q]) open(`the patient's own: ${q}`, kinds[kind][2], pages(kind, q, w), kinds[kind][4]);
+  for (const [kind, q] of [
+    ["breast", "Mother: breast cancer at 60"],
+    ["breast", "Mother had breast cancer at 60."],
+    ["breast", "Family history of breast cancer in mother."],
+    ["breast", "Family history: mother breast cancer, father colon cancer."],
+    ["breast", "FH: breast cancer (mother, 60)."],
+    ["breast", "Breast cancer in her mother at 60."],
+    ["breast", "Breast cancer - mother, age 52."],
+    ["breast", "Maternal aunt with breast cancer."],
+    ["breast", "Her sister was treated for breast cancer in 2009."],
+    ["breast", "Two relatives had breast cancer."],
+    ["breast", "FHx: HTN, breast cancer, diabetes"],
+    ["breast", "Positive family history of breast cancer, sister at 45."],
+    ["breast", "Patient's mother had breast cancer."],
+    ["breast", "She reports her mother had breast cancer."],
+    ["breast", "She has a family history of breast cancer."],
+    ["breast", "Grandmother died of breast cancer."],
+    ["colorectal", "Father: colon cancer at 70"],
+    ["colorectal", "Brother had colon cancer at 50, patient is worried."],
+    ["colorectal", "Family history of colon cancer, father at 70."],
+    ["ibd", "Sister has Crohn's disease."],
+    ["ibd", "Son with ulcerative colitis."],
+    ["dm", "Mother: type 2 diabetes"],
+    ["dm", "Family history of diabetes, mother and brother."],
+    ["dm", "Father had diabetes, HTN."],
+    ["dm", "FH: diabetes in both parents."],
+    ["dm", "Both parents have diabetes."],
+    ["breast", "Mother, sister: breast cancer."],
+    ["breast", "Mother (60) breast cancer."],
+    ["breast", "Family hx: mom breast cancer 2005."],
+    ["breast", "Her mother's breast cancer was found at 50."],
+    ["breast", "FH positive for breast cancer."],
+    ["breast", "Family history negative for breast cancer."],
+    ["breast", "Both her mother and her aunt had breast cancer."],
+    ["breast", "Breast cancer runs in the family."],
+    ["breast", "Breast cancer on her mother's side."],
+    ["breast", "Mother had HTN and breast cancer."],
+    ["breast", "Family history significant for breast cancer in her maternal aunt."],
+    ["breast", "Breast cancer: mother."],
+    ["colorectal", "Father died of colon cancer at 71."],
+    ["colorectal", "Dad with colon cancer."],
+    ["colorectal", "Family history includes colon cancer."],
+    ["dm", "Mother has HTN, diabetes."],
+    ["dm", "Diabetes in father."],
+    ["dm", "Father: MI, diabetes."],
+    ["dm", "Mother with type 2 diabetes and HTN."],
+  ] as const)
+    for (const w of [q, q.match(kinds[kind][1])?.[0] ?? q]) shut(`a relative's: ${q}`, kinds[kind][2], pages(kind, q, w), kinds[kind][4], kinds[kind][5]);
+  // "Lives with her husband, has smoked": she is the smoker.
+  for (const q of ["Lives with her husband, has smoked 1 pack a day for 35 years.", "Here with her son, has smoked 35 pack-years."])
+    open(q, W, [{ smoking: [{ q, status: "current", py: 35 }] }], "lung");
 }
 
 // ---------- Closing a gap by hand ----------

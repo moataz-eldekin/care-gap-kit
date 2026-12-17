@@ -56,25 +56,12 @@
    "tests": [
     {
      "page": 1,
-     "test": "foot_exam",
-     "written": "Complete foot exam done today: pulses present, monofilament intact at all sites, skin intact.",
-     "status": "done",
-     "date": "this visit",
-     "result": "pulses present, monofilament intact at all sites, skin intact",
-     "repeat": null,
-     "incomplete": false,
-     "reporter": "record",
-     "for_other": null,
-     "quote": "Complete foot exam done today: pulses present, monofilament intact at all sites, skin intact."
-    },
-    {
-     "page": 1,
      "test": "a1c",
-     "written": "A1c was 8.1 % on 03/02/2026. Needs repeat labs.",
+     "written": "A1c was 8.1 % on 03/02/2026",
      "status": "done",
      "date": "03/02/2026",
      "result": "8.1 %",
-     "repeat": "Needs repeat labs",
+     "repeat": null,
      "incomplete": false,
      "reporter": "record",
      "for_other": null,
@@ -94,30 +81,30 @@
      "quote": "Never had a colonoscopy."
     },
     {
+     "page": 1,
+     "test": "foot_exam",
+     "written": "Complete foot exam done today",
+     "status": "done",
+     "date": "this visit",
+     "result": "pulses present, monofilament intact at all sites, skin intact",
+     "repeat": null,
+     "incomplete": false,
+     "reporter": "record",
+     "for_other": null,
+     "quote": "Complete foot exam done today: pulses present, monofilament"
+    },
+    {
      "page": 2,
      "test": "a1c",
      "written": "Hemoglobin A1c 8.1 H 4.8-5.6 %",
      "status": "done",
      "date": "03/02/2026",
-     "result": "8.1",
+     "result": "8.1 %",
      "repeat": null,
      "incomplete": false,
      "reporter": "record",
      "for_other": null,
      "quote": "Hemoglobin A1c           8.1       H      4.8-5.6 %"
-    },
-    {
-     "page": 2,
-     "test": "egfr",
-     "written": "Creatinine, serum 1.02 0.76-1.27 mg/dL; eGFR 86 >59 mL/min/1.73",
-     "status": "done",
-     "date": "03/02/2026",
-     "result": "86",
-     "repeat": null,
-     "incomplete": false,
-     "reporter": "record",
-     "for_other": null,
-     "quote": "Creatinine, serum        1.02             0.76-1.27 mg/dL"
     },
     {
      "page": 2,
@@ -148,7 +135,7 @@
     {
      "page": 3,
      "test": "uacr",
-     "written": "Albumin/Creatinine Ratio, Urine 12 0-29 mg/g creat",
+     "written": "Albumin/Creatinine Ratio, Urine 12",
      "status": "done",
      "date": "07/15/2026",
      "result": "12",
@@ -161,20 +148,20 @@
     {
      "page": 4,
      "test": "dilated_eye_exam",
-     "written": "Both pupils dilated. Retina examined. No diabetic retinopathy in either eye. Repeat dilated exam in 1 year.",
+     "written": "Dilated eye exam, No diabetic retinopathy in either eye",
      "status": "done",
      "date": "05/20/2026",
      "result": "No diabetic retinopathy in either eye",
-     "repeat": "Repeat dilated exam in 1 year",
+     "repeat": "in 1 year",
      "incomplete": false,
      "reporter": "record",
      "for_other": null,
-     "quote": "Impression: No diabetic retinopathy in either eye. Repeat dilated exam in 1 year."
+     "quote": "No diabetic retinopathy in either eye. Repeat dilated exam in 1 year."
     },
     {
      "page": 5,
      "test": "hcv_antibody",
-     "written": "Hepatitis C antibody: nonreactive, 04/18/2022.",
+     "written": "Hepatitis C antibody: nonreactive, 04/18/2022",
      "status": "done",
      "date": "04/18/2022",
      "result": "nonreactive",
@@ -191,7 +178,7 @@
      "item": "diabetes",
      "state": "has",
      "for_other": null,
-     "written": "Type 2 diabetes since 2017",
+     "written": "type 2 diabetes since 2017",
      "quote": "55-year-old man with type 2 diabetes since 2017."
     }
    ],
@@ -210,7 +197,7 @@
     {
      "page": 1,
      "value": 34.5,
-     "quote": "BMI 34.5"
+     "quote": "BMI 34.5."
     }
    ]
   }
@@ -228,7 +215,7 @@
     },
     {
      "gap": "G3",
-     "text": "The last hemoglobin A1c was March 2, 2026; it ran out September 2, 2026."
+     "text": "The last hemoglobin A1c was March 2, 2026, and it ran out September 2, 2026."
     },
     {
      "gap": "G4",

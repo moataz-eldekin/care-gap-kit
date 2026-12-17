@@ -84,6 +84,32 @@
      "quote": "A1c 5.5 % on 03/12/2025."
     },
     {
+     "page": 1,
+     "test": "hcv_antibody",
+     "written": "Hepatitis C: no result on file",
+     "status": "missed",
+     "date": null,
+     "result": null,
+     "repeat": null,
+     "incomplete": false,
+     "reporter": "record",
+     "for_other": null,
+     "quote": "Hepatitis C: no result on file."
+    },
+    {
+     "page": 1,
+     "test": "aorta_ultrasound",
+     "written": "Abdominal aorta: no result on file",
+     "status": "missed",
+     "date": null,
+     "result": null,
+     "repeat": null,
+     "incomplete": false,
+     "reporter": "record",
+     "for_other": null,
+     "quote": "Abdominal aorta: no result on file."
+    },
+    {
      "page": 2,
      "test": "a1c",
      "written": "Hemoglobin A1c 5.5 %",
@@ -120,7 +146,7 @@
      "incomplete": false,
      "reporter": "record",
      "for_other": null,
-     "quote": "Impression: Lung-RADS 1, negative. Continue annual low-dose CT screening in 12 months."
+     "quote": "Lung-RADS 1, negative. Continue annual low-dose CT screening"
     },
     {
      "page": 4,
@@ -152,7 +178,7 @@
     {
      "page": 2,
      "value": 29.4,
-     "quote": "BMI 29.4"
+     "quote": "BMI 29.4."
     }
    ]
   }
@@ -162,19 +188,19 @@
    "notes": [
     {
      "gap": "G1",
-     "text": "The last FIT stool test was October 2, 2024 and expired October 2, 2025; the chart is missing a current colorectal cancer screening result."
+     "text": "The last FIT stool test was October 2, 2024 and expired October 2, 2025; the chart has no newer colorectal cancer screening result."
     },
     {
      "gap": "G2",
-     "text": "The last low-dose chest CT was November 5, 2025 and expired November 5, 2026; the chart is missing a current lung cancer screening result."
+     "text": "The last low-dose chest CT was November 5, 2025 and expired November 5, 2026; the chart has no newer lung cancer screening result."
     },
     {
      "gap": "G3",
-     "text": "No aortic ultrasound appears in the chart; an abdominal aortic aneurysm screening has never been recorded."
+     "text": "No abdominal aortic aneurysm ultrasound appears in the chart; the record is missing this screening entirely."
     },
     {
      "gap": "G4",
-     "text": "No hepatitis C antibody test appears in the chart; hepatitis C screening has never been recorded."
+     "text": "No hepatitis C antibody test appears in the chart; the record is missing this screening entirely."
     }
    ],
    "messages": [
@@ -192,7 +218,7 @@
     },
     {
      "gap": "G4",
-     "text": "You are due for a one-time hepatitis C blood test."
+     "text": "It is time for a one-time hepatitis C blood test."
     }
    ]
   }

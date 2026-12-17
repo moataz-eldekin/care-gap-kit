@@ -7,10 +7,10 @@
      "patient_name": "Marisol Vega",
      "dob": "1974-07-30",
      "document_type": "Reminder List",
-     "date_of_service": null,
+     "date_of_service": "2026-12-01",
      "doc_kind": "history",
      "author": null,
-     "facility": "LAKEVIEW FAMILY HEALTH"
+     "facility": "Lakeview Family Health"
     },
     {
      "page": 2,
@@ -20,7 +20,7 @@
      "date_of_service": "2026-09-10",
      "doc_kind": "visit_note",
      "author": "Priya Raman, MD, Family Medicine",
-     "facility": "LAKEVIEW FAMILY HEALTH"
+     "facility": "Lakeview Family Health"
     },
     {
      "page": 3,
@@ -30,7 +30,7 @@
      "date_of_service": "2016-04-18",
      "doc_kind": "letter",
      "author": "Helen Marsh, MD, Gynecology",
-     "facility": "MIDSTATE WOMEN'S HEALTH"
+     "facility": "Midstate Women's Health"
     },
     {
      "page": 4,
@@ -40,7 +40,7 @@
      "date_of_service": "2026-02-24",
      "doc_kind": "lab_result",
      "author": null,
-     "facility": "LAKEVIEW CLINICAL LABORATORY"
+     "facility": "Lakeview Clinical Laboratory"
     }
    ],
    "tests": [
@@ -98,19 +98,6 @@
     },
     {
      "page": 2,
-     "test": "a1c",
-     "written": "Hemoglobin A1c 7.4 % (09/10/2026).",
-     "status": "done",
-     "date": "09/10/2026",
-     "result": "7.4 %",
-     "repeat": "Recheck A1c in 6 months.",
-     "incomplete": false,
-     "reporter": "record",
-     "for_other": null,
-     "quote": "Hemoglobin A1c 7.4 % (09/10/2026)."
-    },
-    {
-     "page": 2,
      "test": "eye_exam_other",
      "written": "Got new glasses in July 2026 after an eye exam at the mall optical shop, no drops used.",
      "status": "done",
@@ -124,12 +111,25 @@
     },
     {
      "page": 2,
+     "test": "a1c",
+     "written": "Hemoglobin A1c 7.4 % (09/10/2026).",
+     "status": "done",
+     "date": "09/10/2026",
+     "result": "7.4 %",
+     "repeat": "Recheck A1c in 6 months",
+     "incomplete": false,
+     "reporter": "record",
+     "for_other": null,
+     "quote": "Hemoglobin A1c 7.4 % (09/10/2026)."
+    },
+    {
+     "page": 2,
      "test": "foot_exam",
-     "written": "Last complete foot exam was 06/03/2025, normal.",
+     "written": "Last complete foot exam was 06/03/2025, normal. Do at next visit.",
      "status": "done",
      "date": "06/03/2025",
      "result": "normal",
-     "repeat": "Do at next visit.",
+     "repeat": "Do at next visit",
      "incomplete": false,
      "reporter": "record",
      "for_other": null,
@@ -138,7 +138,7 @@
     {
      "page": 4,
      "test": "egfr",
-     "written": "eGFR 86",
+     "written": "Creatinine, serum 0.81 / eGFR 86",
      "status": "done",
      "date": "02/24/2026",
      "result": "86",
@@ -146,7 +146,7 @@
      "incomplete": false,
      "reporter": "record",
      "for_other": null,
-     "quote": "eGFR                              86               >59 mL/min/1.73"
+     "quote": "eGFR 86 >59 mL/min/1.73"
     },
     {
      "page": 4,
@@ -159,7 +159,7 @@
      "incomplete": false,
      "reporter": "record",
      "for_other": null,
-     "quote": "Albumin/Creatinine Ratio, Urine   18               0-29 mg/g creat"
+     "quote": "Albumin/Creatinine Ratio, Urine 18 0-29 mg/g creat"
     }
    ],
    "history": [
@@ -169,7 +169,7 @@
      "state": "has",
      "for_other": null,
      "written": "Type 2 diabetes",
-     "quote": "52-year-old woman with type 2 diabetes."
+     "quote": "52-year-old woman with type 2 diabetes"
     },
     {
      "page": 3,
@@ -177,15 +177,7 @@
      "state": "has",
      "for_other": null,
      "written": "total abdominal hysterectomy for fibroids and heavy bleeding. The cervix was removed with the uterus.",
-     "quote": "total abdominal hysterectomy for fibroids and heavy bleeding. The cervix was removed"
-    },
-    {
-     "page": 3,
-     "item": "cervical_high_grade",
-     "state": "ruled_out",
-     "for_other": null,
-     "written": "no history of cervical dysplasia",
-     "quote": "She has no history of cervical dysplasia."
+     "quote": "total abdominal hysterectomy for fibroids"
     }
    ],
    "smoking": [
@@ -196,14 +188,14 @@
      "packs_per_day": null,
      "years": null,
      "quit": null,
-     "quote": "Social history: Never smoker."
+     "quote": "Never smoker."
     }
    ],
    "bmi": [
     {
      "page": 2,
      "value": 33,
-     "quote": "BMI 33.0."
+     "quote": "BMI 33.0"
     }
    ]
   }
@@ -213,11 +205,11 @@
    "notes": [
     {
      "gap": "G1",
-     "text": "The last mammogram was October 8, 2024 and expired October 8, 2026. The chart has no newer mammogram result."
+     "text": "The last mammogram was October 8, 2024 and expired October 8, 2026. The chart has no newer mammogram."
     },
     {
      "gap": "G2",
-     "text": "No dilated eye exam is documented. The July 2026 mall optical visit used no drops and does not count as a dilated exam."
+     "text": "No dilated eye exam is documented. The July 2026 mall optical shop visit used no drops and does not count."
     },
     {
      "gap": "G3",

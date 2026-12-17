@@ -295,41 +295,64 @@ const CONDITION: Record<string, RegExp> = {
   colorectal_cancer: /\b(?:colon|colorectal|rectal|bowel)\b.{0,8}\b(?:ca|cancer|carcinoma|malignan\w*|tumou?r)\b|\bcrc\b/i,
   lung_cancer: /\blung\b.{0,12}\b(?:ca|cancer|carcinoma|malignan\w*|tumou?r)\b/i,
   cervical_cancer: /\bcervical\b.{0,8}\b(?:ca|cancer|carcinoma)\b/i,
-  inflammatory_bowel_disease: /\b(?:ulcerative colitis|crohn'?s?|ibd|inflammatory bowel)\b/i,
+  inflammatory_bowel_disease: /\b(?:ulcerative colitis|uc|crohn'?s?|ibd|inflammatory bowel)\b/i,
   colon_cancer_syndrome: /\b(?:lynch|hnpcc|fap|polyposis)\b/i,
   brca: /\bbrca\w*/i,
 };
 const KIN = new RegExp(`\\b(?:${RELATIVE}|relatives?|parents?|siblings?|maternal|paternal)\\b`, "i");
-const OWN = /\b(?:personal(?! or family| and family)|pmh|past medical|her own|his own|she|he|pt|patient)\b/i;
+/** Words that bring the line back to the patient. */
+const PATIENT_WORDS = new RegExp(
+  `\\b(?:she|he|they|her(?! (?:maternal |paternal )?(?:${RELATIVE}))|him|patient|pt|personal|pmh|past medical|here|present|reports?|states?|says|said|notes?|asks?|worried|concerned|drove|brought|helps?)\\b`,
+  "i",
+);
+/** A part that reads like the patient's own history: "breast cancer 2009 s/p lumpectomy", "history of breast cancer". */
+const OWN_MARK = /\b(?:19|20)\d{2}\b|\bs\/p\b|\bstatus post\b|\b(?:left|right|survivor|treated|remission|lumpectomy|mastectomy|colectomy|leep)\b|\b(?:history|hx) of\b|\bh\/o\b/i;
+const lastMatch = (re: RegExp, text: string): RegExpMatchArray | undefined => [...text.matchAll(new RegExp(re.source, "gi"))].pop();
 /**
- * "Breast cancer 2009, no family history" is the patient's own cancer. So the part of the line that names the
- * condition says whose it is, not a family word somewhere else in it. Null: this line does not settle it.
+ * Whose condition is it? A relative counts only when the line ties the condition to them: "mother had X", "X in her
+ * mother", "family history of X". "Here with her daughter, history of X" and "X, no family history" are the patient's.
+ * When in doubt it is the patient's, so the gap goes to a person. Null: this line does not settle it.
  */
-function whose(key: string, line: string): "patient" | "family" | null {
-  const name = CONDITION[key];
-  if (!name || !(FAMILY.test(line) || KIN.test(line)) || !name.test(line)) return null;
-  const parts = line.split(/(?<=[,;.])\s+/);
-  const family = (words: string) => FAMILY.test(words) || KIN.test(words);
-  let inFamily = false;
-  let own = false;
-  parts.forEach((part, i) => {
-    const fresh = i === 0 || /[.;]$/.test(parts[i - 1]);
-    if (family(part) && !(OWN.test(part) && !FAMILY.test(part) && !new RegExp(`\\b(?:${RELATIVE})\\b.{0,20}${name.source}`, "i").test(part))) inFamily = true;
-    else if (OWN.test(part) || (fresh && /\b(?:history|hx) of\b|\bh\/o\b/i.test(part))) inFamily = false;
-    if (!name.test(part) || inFamily) return;
-    // "Breast cancer, mother" and "diabetes, hypertension in her mother": a bare name, then whose it is.
-    const bareName = !/\d/.test(part) && !OWN.test(part) && !/\b(?:history|hx|h\/o|left|right|treated|type)\b/i.test(part);
-    const next = parts[i + 1] ?? "";
-    if (
-      bareName &&
-      (/\b(?:in|for|on) (?:(?:her|his|the|a|maternal|paternal) )*/i.test(next) ||
-        new RegExp(`^\\W*(?:maternal |paternal )?(?:${RELATIVE})\\b[^a-z]*(?:(?:and|at|age|aged|in|her|his|maternal|paternal|${RELATIVE})\\b[^a-z]*)*$`, "i").test(next)) &&
-      KIN.test(next)
-    )
-      return;
-    own = true;
-  });
-  return own ? "patient" : "family";
+function whose(key: string, line: string, written: string): "patient" | "family" | null {
+  // Hepatitis C and osteoporosis close a screening gap, so for those any relative in the line still counts.
+  if (!CONDITION[key] || key === "hepatitis_c" || key === "osteoporosis") return null;
+  if (!FAMILY.test(line) && !KIN.test(line) && !/\bin (?:the |her |his )?family\b/i.test(line)) return null;
+  const literal = written && written.length < 60 && !FAMILY.test(written) && !KIN.test(written) ? new RegExp(written.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i") : null;
+  const name = CONDITION[key].test(line) ? CONDITION[key] : literal?.test(line) ? literal : null;
+  if (!name) return null;
+  const tied = (before: string, after: string): boolean => {
+    // Only the same sentence can tie them.
+    before = before.split(/[.;]\s+/).pop() ?? "";
+    after = after.split(/[.;](?:\s|$)/)[0];
+    const part = `${before.split(",").pop()} ${after.split(",")[0]}`;
+    // "Brother died of MI, has diabetes": a new verb after the comma starts over.
+    const listed = (gap: string) => !/[a-z]{3,}[^,]*,\s*(?:now |also )?(?:has|had)\b/i.test(gap) && (!gap.includes(",") || !OWN_MARK.test(part) || KIN.test(before.split(",").pop() ?? ""));
+    const fh = lastMatch(FAMILY, before);
+    if (fh) {
+      const gap = before.slice(fh.index! + fh[0].length);
+      const both = /\bpersonal\s*(?:and|or|&|\/|,)\s*$/i.test(before.slice(0, fh.index));
+      const closed = /\b(?:negative|neg|none|nil|unknown|unremarkable|non-?contributory)\b(?! for\b)/i.test(gap);
+      if (!both && !closed && !PATIENT_WORDS.test(gap) && listed(gap)) return true;
+    }
+    const kin = lastMatch(KIN, before);
+    if (kin) {
+      const gap = before.slice(kin.index! + kin[0].length);
+      const passing = /\b(?:with|by|from)\s+(?:(?:her|his|their|the|a|an|adult)\s+)*$/i.test(before.slice(0, kin.index));
+      const link =
+        /^(?:'s|’s)?\s*(?:\([^)]*\)\s*)?(?:,?\s*(?:age|aged|at)?\s*\d+\s*,?\s*)?(?:$|[:(-]|,\s*$|(?:who |both |also |each )*(?:had|has|have|with|w\/|died|dx|diagnosed|treated|was|were|is|got|developed|survived|positive|\+)(?=\W|$))/i;
+      if (!passing && link.test(gap) && !PATIENT_WORDS.test(gap) && listed(gap)) return true;
+    }
+    // "X in her mother", "X (mother, 60)", "X: sister at 45", "X runs in the family", "X family history: sister".
+    const who = `(?:(?:her|his|the|a|an|both|one|two|maternal|paternal|first-degree|1st degree)\\s+)*(?:${RELATIVE}|relatives?|parents?|siblings?|maternal|paternal)s?\\b`;
+    return (
+      new RegExp(`^\\s*(?:in|on|for)\\s+${who}`, "i").test(after) ||
+      new RegExp(`^\\s*[(:,-]+\\s*${who}(?:'s side)?(?:\\W+(?:at|age|aged|in|and|dx|diagnosed|her|his|maternal|paternal|side|\\d+|${RELATIVE})\\b)*\\W*$`, "i").test(after) ||
+      /^\s*(?:(?:runs|is) )?in (?:the |her |his )?family\b/i.test(after) ||
+      new RegExp(`^\\s*[(:]?\\s*${FAMILY.source}`, "i").test(after)
+    );
+  };
+  const spots = [...line.matchAll(new RegExp(`(?:${name.source})\\w*`, "gi"))];
+  return spots.every((m) => tied(line.slice(0, m.index), line.slice(m.index + m[0].length))) ? "family" : "patient";
 }
 /**
  * "No abnormal mammogram, past breast cancer": the "no" is about the mammogram. It only counts for the condition when
@@ -934,9 +957,8 @@ export function buildMentions(chart: Pick<Chart, "patient" | "pages" | "reviewDa
         /,[^.;]*\b(?:she|he|pt|patient|her own|his own)\b[^.;]*\b(?:treated|diagnosed|cancer|surgery|lumpectom\w*|mastectom\w*|chemo\w*|radiation|leep|cone)\b/i.test(sentence);
       const given = s(x.for_other, 80);
       const toldOther = given && !/^(?:the )?patient$|^self$/i.test(given);
-      const owner = toldOther ? null : whose(key, sentence);
-      // "Breast cancer in her mother", "breast cancer, mother at 52".
-      const kin = owner === "family" && !/\b(?:she|he|they|patient|pt)\b/i.test(sentence) ? (sentence.match(KIN)?.[0].toLowerCase() ?? "family") : null;
+      const owner = toldOther ? null : whose(key, sentence, written);
+      const kin = owner === "family" ? (sentence.match(KIN)?.[0].toLowerCase() ?? "family") : null;
       const forOther = ownToo || owner === "patient" ? null : (relative(at.page, at.quote, given) ?? kin);
       // "Screen for diabetes", "hepatitis C exposure" and "osteoporosis screening: overdue" are not a diagnosis.
       const said = `${written} ${at.quote ?? ""}`;
@@ -997,7 +1019,9 @@ export function buildMentions(chart: Pick<Chart, "patient" | "pages" | "reviewDa
       if (!b) continue;
       const { kindOfDoc: _k, ...at } = b;
       void _k;
-      if (!at.found || relative(at.page, at.quote, null)) continue;
+      // "Lives with husband, has smoked a pack a day": the husband is only company.
+      const company = new RegExp(`\\b(?:with|by|from)\\s+(?:(?:her|his|the|a)\\s+)?(?:${RELATIVE}),\\s+(?:has|had|have)\\b`, "i").test(sentenceOf(at.page, at.quote));
+      if (!at.found || (!company && relative(at.page, at.quote, null))) continue;
       const ppd = number(x.packs_per_day);
       const years = number(x.years);
       const quitText = s(x.quit, 80);

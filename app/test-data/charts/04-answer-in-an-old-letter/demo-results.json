@@ -26,7 +26,7 @@
      "page": 3,
      "patient_name": "Walter Kim",
      "dob": "1963-01-18",
-     "document_type": "Letter",
+     "document_type": "Colonoscopy Report",
      "date_of_service": "2022-04-20",
      "doc_kind": "letter",
      "author": "Omar Haddad, MD, Gastroenterology",
@@ -109,33 +109,33 @@
     {
      "page": 3,
      "test": "colonoscopy",
-     "written": "screening colonoscopy on April 14, 2022",
+     "written": "screening colonoscopy on April 14, 2022. The prep was good and the exam was complete to the cecum. I removed three small polyps. Pathology shows tubular adenomas with no high-grade change.",
      "status": "done",
      "date": "April 14, 2022",
-     "result": "I removed three small polyps. Pathology shows tubular adenomas with no high-grade change.",
-     "repeat": "in 3 years",
+     "result": "three small polyps. Pathology shows tubular adenomas with no high-grade change",
+     "repeat": "repeat the colonoscopy in 3 years",
      "incomplete": false,
      "reporter": "record",
      "for_other": null,
-     "quote": "screening colonoscopy on April 14, 2022"
+     "quote": "screening colonoscopy on April 14, 2022."
     },
     {
      "page": 4,
      "test": "ldct",
-     "written": "LOW-DOSE CT CHEST, LUNG CANCER SCREENING",
+     "written": "LOW-DOSE CT CHEST, LUNG CANCER SCREENING, Exam date: 06/09/2026, Lung-RADS 2, benign appearance.",
      "status": "done",
      "date": "06/09/2026",
-     "result": "Lung-RADS 2, benign appearance.",
-     "repeat": "in 12 months",
+     "result": "Lung-RADS 2, benign appearance",
+     "repeat": "Continue annual screening with low-dose CT in 12 months",
      "incomplete": false,
      "reporter": "record",
      "for_other": null,
-     "quote": "Lung-RADS 2, benign appearance. Continue annual screening with low-dose CT in 12 months."
+     "quote": "Lung-RADS 2, benign appearance."
     },
     {
      "page": 5,
      "test": "a1c",
-     "written": "Hemoglobin A1c 6.6",
+     "written": "Hemoglobin A1c 6.6 H 4.8-5.6 %",
      "status": "done",
      "date": "01/27/2026",
      "result": "6.6",
@@ -162,7 +162,7 @@
      "page": 5,
      "test": "hcv_rna",
      "written": "Follow with HCV RNA test.",
-     "status": "suggested",
+     "status": "ordered",
      "date": null,
      "result": null,
      "repeat": null,
@@ -188,7 +188,7 @@
     {
      "page": 2,
      "value": 28.8,
-     "quote": "BMI 28.8"
+     "quote": "BMI 28.8."
     }
    ]
   }

@@ -38,7 +38,7 @@
      "dob": "1955-10-05",
      "document_type": "Order Summary",
      "date_of_service": "2025-10-14",
-     "doc_kind": "other",
+     "doc_kind": "visit_note",
      "author": null,
      "facility": "LAKEVIEW FAMILY HEALTH"
     }
@@ -46,21 +46,8 @@
    "tests": [
     {
      "page": 1,
-     "test": "hcv_antibody",
-     "written": "hepatitis C blood test years ago and it was fine",
-     "status": "done",
-     "date": "years ago",
-     "result": "fine",
-     "repeat": null,
-     "incomplete": false,
-     "reporter": "patient",
-     "for_other": null,
-     "quote": "Patient reports she had a hepatitis C blood test years ago and it was fine"
-    },
-    {
-     "page": 1,
      "test": "mammogram",
-     "written": "offered a mammogram today. Patient declined",
+     "written": "Breast cancer screening: offered a mammogram today. Patient declined",
      "status": "declined",
      "date": "this visit",
      "result": null,
@@ -68,7 +55,7 @@
      "incomplete": false,
      "reporter": "record",
      "for_other": null,
-     "quote": "offered a mammogram today. Patient declined, says she finds it painful"
+     "quote": "Breast cancer screening: offered a mammogram today. Patient declined"
     },
     {
      "page": 1,
@@ -84,17 +71,30 @@
      "quote": "DXA was ordered last fall. No report yet."
     },
     {
+     "page": 1,
+     "test": "hcv_antibody",
+     "written": "Patient reports she had a hepatitis C blood test years ago and it was fine.",
+     "status": "done",
+     "date": "years ago",
+     "result": "fine",
+     "repeat": null,
+     "incomplete": false,
+     "reporter": "patient",
+     "for_other": null,
+     "quote": "Patient reports she had a hepatitis C blood test years ago and it was fine."
+    },
+    {
      "page": 2,
      "test": "colonoscopy",
-     "written": "Poor prep with solid stool in the left colon. The scope was advanced to the splenic flexure only. The exam was not completed.",
+     "written": "Poor prep with solid stool in the left colon. The scope was advanced to the splenic flexure only.",
      "status": "done",
      "date": "11/12/2025",
      "result": "Poor prep with solid stool in the left colon. The scope was advanced to the splenic flexure only.",
-     "repeat": "Repeat colonoscopy with a two-day prep",
+     "repeat": "Repeat colonoscopy with a two-day prep.",
      "incomplete": true,
      "reporter": "record",
      "for_other": null,
-     "quote": "Poor prep with solid stool in the left colon. The scope was advanced to the splenic flexure only."
+     "quote": "Poor prep with solid stool in the left colon. The scope was advanced to the splenic flexure only. The exam was not completed."
     },
     {
      "page": 3,
@@ -142,8 +142,8 @@
      "item": "hepatitis_c",
      "state": "ruled_out",
      "for_other": null,
-     "written": "hepatitis C blood test years ago and it was fine",
-     "quote": "Patient reports she had a hepatitis C blood test years ago and it was fine"
+     "written": "Patient reports she had a hepatitis C blood test years ago and it was fine.",
+     "quote": "Patient reports she had a hepatitis C blood test years ago and it was fine."
     }
    ],
    "smoking": [
@@ -161,25 +161,25 @@
     {
      "page": 1,
      "value": 26.2,
-     "quote": "BMI 26.2"
+     "quote": "BMI 26.2."
     }
    ]
   }
  },
  "lines": {
-  "5b89b5a3cc45f1e6": {
+  "252ca662190043e7": {
    "notes": [
     {
      "gap": "G1",
-     "text": "The hepatitis C antibody note reflects the patient's own account, not a confirmed result; there is no lab report in the chart. Someone must settle whether documented screening exists."
+     "text": "The hepatitis C antibody test is noted only as the patient's self-report in the visit note, with no lab result in the chart. A clinician must settle whether documented screening exists."
     },
     {
      "gap": "G2",
-     "text": "The last valid colonoscopy was May 2014 and expired May 31, 2024. The November 12, 2025 colonoscopy does not count due to poor prep and incomplete scope to the splenic flexure only."
+     "text": "The last valid colonoscopy was May 2014 and expired May 31, 2024. The November 12, 2025 colonoscopy does not count due to poor prep with incomplete scope advancement to the splenic flexure only."
     },
     {
      "gap": "G3",
-     "text": "No bone density scan result is in the chart. A bone density scan was ordered October 14, 2025, but no report has been returned."
+     "text": "No bone density scan result is in the chart. A bone density scan was ordered October 14, 2025, but no report has been received."
     }
    ],
    "messages": [
@@ -189,7 +189,7 @@
     },
     {
      "gap": "G3",
-     "text": "It is time for a bone density scan; we ordered one on October 14, 2025, and we do not have a report yet."
+     "text": "It is time for a bone density scan; we ordered one on October 14, 2025, and have no report yet."
     }
    ]
   }
